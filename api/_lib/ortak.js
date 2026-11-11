@@ -37,6 +37,7 @@ async function kur(db) {
     `ALTER TABLE atama ADD COLUMN IF NOT EXISTS ilerle BOOLEAN NOT NULL DEFAULT false`,
     `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS kaynak TEXT NOT NULL DEFAULT 'hasta'`,
     `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS no INT`,
+    `ALTER TABLE terapist ADD COLUMN IF NOT EXISTS surum INT NOT NULL DEFAULT 0`,
     `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS dosya_no TEXT`,
     `UPDATE hasta h SET no = s.rn FROM (SELECT id, row_number() OVER (PARTITION BY terapist_id ORDER BY id) AS rn FROM hasta) s WHERE h.id = s.id AND h.no IS NULL`,
     `CREATE TABLE IF NOT EXISTS deneme (anahtar TEXT NOT NULL, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`
@@ -86,7 +87,19 @@ const guvenli = () => (process.env.VERCEL ? "; Secure" : "");
 export function oturumAc(ad, veri, gun) { const son = Date.now() + gun * 864e5; return `${ad}=${encodeURIComponent(imzala({ ...veri, son }))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${gun * 86400}${guvenli()}`; }
 export function oturumKapat(ad) { return `${ad}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${guvenli()}`; }
 export function terapistOturum(req) { const v = coz(cerezOku(req, "at_t")); return v && v.tid ? v : null; }
+// Şifre değişince (surum artar) eski oturumlar geçersiz olur; silinmiş hesabın oturumu da geçersizdir.
+export async function terapistAktif(req) {
+  const o = terapistOturum(req); if (!o) return null;
+  const r = await sorgu("SELECT surum FROM terapist WHERE id=$1", [o.tid]);
+  return r.length && r[0].surum === (o.s || 0) ? o : null;
+}
 export function hastaOturum(req) { const v = coz(cerezOku(req, "at_h")); return v && v.hid ? v : null; }
+// Terapist giriş kodunu yenileyince o kodla açılmış bütün hasta oturumları kapanır.
+export async function hastaAktif(req) {
+  const o = hastaOturum(req); if (!o) return null;
+  const r = await sorgu("SELECT id, rumuz, kod FROM hasta WHERE id=$1", [o.hid]);
+  return r.length && r[0].kod === o.k ? r[0] : null;
+}
 
 // ---- şifre ----
 export function sifreOzet(sifre) { const tuz = crypto.randomBytes(16); const h = crypto.scryptSync(sifre, tuz, 64); return tuz.toString("hex") + ":" + h.toString("hex"); }
@@ -97,7 +110,7 @@ const ABC = "ABCDEFGHJKLMNPRSTUVYZ23456789";
 export function yeniKod() { let s = ""; const b = crypto.randomBytes(8); for (let i = 0; i < 8; i++) s += ABC[b[i] % ABC.length]; return s.slice(0, 4) + "-" + s.slice(4); }
 
 // ---- kaba kuvvet denemelerine sınır ----
-export function ipAl(req) { return String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim(); }
+export function ipAl(req) { return String(req.headers["x-vercel-forwarded-for"] || req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim(); }
 export async function denemeSiniri(anahtar, limit, dakika) {
   await sorgu("DELETE FROM deneme WHERE tarih < now() - interval '1 day'");
   const r = await sorgu(`SELECT count(*)::int AS n FROM deneme WHERE anahtar=$1 AND tarih > now() - ($2 || ' minutes')::interval`, [anahtar, String(dakika)]);
@@ -115,6 +128,8 @@ export async function sonucKaydet(hid, g, kaynak) {
   const d = sayi(g.d, 500), e = sayi(g.e, 500), y = sayi(g.y, 500), yy = sayi(g.yy, 500), madde = sayi(g.madde, 500), oz = kaynak === "hasta" ? sayi(g.oz, 500) : 0;
   if (kaynak === "terapist" && !(d + e + y + yy)) return true;            // hiç puanlanmamış seans kaydedilmez
   const ayrinti = Array.isArray(g.ayrinti) ? g.ayrinti.slice(0, 200).map(x => ({ m: String(x.m || "").slice(0, 80), p: ["D","E","Y","YY"].includes(x.p) ? x.p : null, i: sayi(x.i, 9), oz: !!x.oz })) : null;
+  const gunluk = await sorgu("SELECT count(*)::int AS n FROM sonuc WHERE hasta_id=$1 AND tarih > now() - interval '1 day'", [hid]);
+  if (gunluk[0].n >= 300) return true;                                // aşırı kayıt (kötüye kullanım) sessizce yok sayılır
   const son = await sorgu("SELECT 1 FROM sonuc WHERE hasta_id=$1 AND etkinlik=$2 AND seviye=$3 AND d=$4 AND e=$5 AND y=$6 AND yy=$7 AND tarih > now() - interval '10 seconds'", [hid, g.etkinlik, g.seviye, d, e, y, yy]);
   if (son.length) return true;                                          // çift gönderimi engelle
   await sorgu(`INSERT INTO sonuc (hasta_id, etkinlik, seviye, madde, d, e, y, yy, alinan, beklenen, sure_sn, ayrinti, oz, kaynak)

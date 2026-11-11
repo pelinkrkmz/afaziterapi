@@ -66,7 +66,7 @@ var ETK = [
 /* ---------- Yardımcılar ---------- */
 var S = {view:"tanitim", karisik:true, kat:null, kayit:[], filtre:"hepsi"};
 var app = document.getElementById("app");
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function slug(w){
   var m={"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"};
   return w.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g,function(c){return m[c];}).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

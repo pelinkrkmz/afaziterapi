@@ -1,12 +1,12 @@
 // Terapistin hastaları: listeleme, ekleme, güncelleme, silme, kod yenileme, etkinlik atama ve istatistik.
 // Her sorgu terapist_id ile sınırlanır; terapist yalnızca kendi hastalarını görür.
-import { sarmala, sorgu, govde, yanit, hata, terapistOturum, yeniKod, metin, ETKINLIKLER, SEVIYELER, AFAZI, sonucKaydet, simdikiSeviye } from "./_lib/ortak.js";
+import { sarmala, sorgu, govde, yanit, hata, terapistAktif, yeniKod, metin, ETKINLIKLER, SEVIYELER, AFAZI, sonucKaydet, simdikiSeviye } from "./_lib/ortak.js";
 
 async function sahip(tid, hid) { const r = await sorgu("SELECT * FROM hasta WHERE id=$1 AND terapist_id=$2", [hid, tid]); return r[0] || null; }
 async function benzersizKod() { for (;;) { const k = yeniKod(); const r = await sorgu("SELECT 1 FROM hasta WHERE kod=$1", [k]); if (!r.length) return k; } }
 
 export default sarmala(async (req, res) => {
-  const o = terapistOturum(req); if (!o) return hata(res, 401, "Oturum kapandı. Tekrar giriş yapın.");
+  const o = await terapistAktif(req); if (!o) return hata(res, 401, "Oturum kapandı. Tekrar giriş yapın.");
   const tid = o.tid, url = new URL(req.url, "http://x"), hid = parseInt(url.searchParams.get("id") || "0", 10);
 
   if (req.method === "GET" && !hid) {
