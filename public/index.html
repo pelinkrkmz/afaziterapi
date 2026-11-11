@@ -549,7 +549,8 @@ small.dn{color:var(--muted);font-weight:600}
 .qact{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 22px 6px;background:#F7F9FB}
 .qbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .qshow{display:inline-flex;align-items:center;gap:10px;border:0;background:#5B8FD6;color:#fff;font:inherit;font-size:19px;font-weight:700;padding:14px 30px;border-radius:10px;cursor:pointer;box-shadow:0 8px 18px -10px rgba(59,130,196,.8);min-height:54px}
-.qshow:hover{background:#4A7FC7}.qshow .i{width:20px;height:20px}
+.qshow:hover:not(:disabled){background:#4A7FC7}.qshow:disabled{background:#A9C2E6;box-shadow:none;cursor:default}
+.qsure{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.3);font-size:15px;font-variant-numeric:tabular-nums}.qshow .i{width:20px;height:20px}
 .qhint{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #D6DEE8;background:#fff;color:#334155;font:inherit;font-size:16px;font-weight:700;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:54px}
 .qhint:disabled{opacity:.45;cursor:default}.qhint .i{width:18px;height:18px}
 .qnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 22px 22px;background:#F7F9FB}

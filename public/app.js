@@ -633,7 +633,7 @@ function vOturum(){
       '<div class="qr"><div class="qm"><span>Zorluk: '+LVAD[S.lv]+'</span><span>Soru: '+(S.i+1)+' / '+n+'</span></div><div class="qbar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(S.i+1)+'"><i style="width:'+((S.i+1)/n*100)+'%"></i></div></div></div>'+
     (S.sesYok&&(e.dinle||it.dinle)?'<p class="uyari">Bu cihazda Türkçe okuma sesi bulunamadı. Metni bir yakınınız sesli okusun.</p>':'')+
     '<div class="qbody">'+sahne(it)+'</div>'+
-    '<div class="qact">'+mikPaneli(it)+'<div class="qbtns">'+ipBtn+(cevapVar?'<button class="qshow" data-act="cevap">'+(S.acik?"Cevabı gizle":"Cevabı Göster")+ic("eye")+'</button>':'')+'</div>'+ozPaneli(it)+'</div>'+
+    '<div class="qact">'+mikPaneli(it)+'<div class="qbtns">'+ipBtn+(cevapVar?(function(){var k=cevapBekle();return '<button class="qshow" id="qshow" data-act="cevap"'+(k?' disabled aria-disabled="true"':'')+'>'+(S.acik?"Cevabı gizle":"Cevabı Göster")+ic("eye")+(k?'<span class="qsure" id="qsure">'+k+'</span>':'')+'</button>';})():'')+'</div>'+ozPaneli(it)+'</div>'+
     '<div class="qnav"><button class="qprev" data-act="onceki"'+(S.i===0?" disabled":"")+'>'+ic("arrowL")+'Önceki</button><button class="qnext" data-act="sonraki">'+(son?"Bitir":"Sonraki")+ic("arrowR")+'</button></div>'+
   '</div>'+(hm&&S.cikSor?cikModal():'')+'</main>';
 }
@@ -653,15 +653,35 @@ function vKaynak(){
 }
 
 var VIEWS={tanitim:vTanitim,testler:vTestler,seviye:vSeviye,liste:vListe,oturum:vOturum,bitis:vBitis,kaynaklar:vKaynak};
+/* Hasta modunda “Cevabı Göster” soru açıldıktan 10 saniye sonra kullanılabilir (önce kendisi denesin). */
+var CEVAP_BEKLE=10;
+function cevapBekle(){
+  if(!S.hastaModu||S.acik) return 0;
+  var it=S.items&&S.items[S.i]; if(!it||(S.puan[S.i]||{}).k) return 0;
+  return Math.max(0,Math.ceil(CEVAP_BEKLE-(Date.now()-(S.soruZaman||0))/1000));
+}
+var cbSayac=null;
+function cevapSayaci(){
+  if(cbSayac){clearInterval(cbSayac);cbSayac=null;}
+  if(S.view!=="oturum"||!cevapBekle()) return;
+  cbSayac=setInterval(function(){
+    var b=document.getElementById("qshow"), k=cevapBekle();
+    if(!b||S.view!=="oturum"){clearInterval(cbSayac);cbSayac=null;return;}
+    var sp=document.getElementById("qsure");
+    if(k){if(sp)sp.textContent=k;}
+    else{b.disabled=false;b.removeAttribute("aria-disabled");if(sp)sp.remove();clearInterval(cbSayac);cbSayac=null;}
+  },250);
+}
 function render(scroll){
   var t=app.querySelector(".tabs"), sx=t?t.scrollLeft:0;
   app.innerHTML=VIEWS[S.view]();
   var t2=app.querySelector(".tabs"); if(t2&&!scroll) t2.scrollLeft=sx;
   if(scroll){try{window.scrollTo(0,0);}catch(e){}}
+  cevapSayaci();
 }
 function go(v){durdur();if(v!=="oturum"&&v!=="bitis")seansKaydet(true);S.view=v;render(true);}
 function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
-function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;dinlemeBitir();S.dinliyor=false;S.duyulan="";S.sesMesaj="";S.sesOk=null;S.kendim=false;}
+function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;S.soruZaman=Date.now();dinlemeBitir();S.dinliyor=false;S.duyulan="";S.sesMesaj="";S.sesOk=null;S.kendim=false;}
 function basla(l,keep){
   var p=pool(l,null); if(p.length<SORU) return;
   seansKaydet(true);
@@ -698,7 +718,7 @@ var ACT={
   kendim:function(){S.kendim=true;S.acik=true;render();},
   dinle:function(){var it=S.items[S.i];konus(it.dinle||it.metin||"");},
   metin:function(){S.metinAcik=true;render();},
-  cevap:function(){var it=S.items[S.i];S.acik=!S.acik;if(S.acik){S.tamam[S.i]=1;if(it.tip!=="goster"&&!S.cozuldu&&S.kontrol!==true)S.gosterildi=true;
+  cevap:function(){var it=S.items[S.i];if(!S.acik&&cevapBekle())return;S.acik=!S.acik;if(S.acik){S.tamam[S.i]=1;if(it.tip!=="goster"&&!S.cozuldu&&S.kontrol!==true)S.gosterildi=true;
       if(sesModu(it)&&!S.kendim&&!(S.puan[S.i]||{}).k){dinlemeBitir();S.puan[S.i]={k:"Y",ses:S.duyulan||"",ip:S.ipucu,gosterdi:true};}}render();},
   puan:function(k){var p=S.puan[S.i]||{};if(p.k===k&&!p.oto)S.puan[S.i]={k:null,mod:p.mod};else{S.puan[S.i]={k:k,oto:false,mod:p.mod};S.tamam[S.i]=1;}render();},
   mod:function(k){var p=S.puan[S.i]||{k:null};p.mod=p.mod===k?null:k;S.puan[S.i]=p;render();},
