@@ -304,6 +304,7 @@ document.addEventListener("input",function(ev){if(ev.target&&ev.target.id==="h_k
 
 window.AfaziPanel={
   baslik:baslik,
+  terapistMi:function(){return !!P.terapist;},
   sonucGonder:function(v){v.islem="sonuc";P.sonSonuc={etkinlik:v.etkinlik,d:v.d,e:v.e,madde:v.madde};P.bekleyen=api("POST","/api/hasta",v);return P.bekleyen;},
   seansGonder:function(hid,v){v.islem="seans";P.bekleyen=api("POST","/api/hastalar?id="+hid,v);return P.bekleyen;},
   baslat:function(){

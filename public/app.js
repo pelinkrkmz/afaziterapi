@@ -653,10 +653,10 @@ function vKaynak(){
 }
 
 var VIEWS={tanitim:vTanitim,testler:vTestler,seviye:vSeviye,liste:vListe,oturum:vOturum,bitis:vBitis,kaynaklar:vKaynak};
-/* Hasta modunda “Cevabı Göster” soru açıldıktan 10 saniye sonra kullanılabilir (önce kendisi denesin). */
+/* “Cevabı Göster” soru açıldıktan 10 saniye sonra kullanılabilir (önce kendisi denesin). Giriş yapmış terapist için bekleme yoktur. */
 var CEVAP_BEKLE=10;
 function cevapBekle(){
-  if(!S.hastaModu||S.acik) return 0;
+  if(S.acik||(window.AfaziPanel&&window.AfaziPanel.terapistMi&&window.AfaziPanel.terapistMi())) return 0;   // terapist beklemez
   var it=S.items&&S.items[S.i]; if(!it||(S.puan[S.i]||{}).k) return 0;
   return Math.max(0,Math.ceil(CEVAP_BEKLE-(Date.now()-(S.soruZaman||0))/1000));
 }
