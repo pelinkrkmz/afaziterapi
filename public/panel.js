@@ -33,6 +33,7 @@ var AYDINLATMA='<details class="kvkk"><summary>Kişisel verilerin korunması hak
   '<p><b>Amaç:</b> Dil ve konuşma terapisinin planlanması ve ilerlemenin izlenmesi.</p>'+
   '<p><b>Saklama:</b> Veriler terapist hastayı ya da kendi hesabını silene kadar saklanır; silinince bağlı tüm sonuçlar da silinir.</p>'+
   '<p><b>Yurt dışına aktarım:</b> Veriler şifreli bağlantıyla, Türkiye dışında, Almanya’nın Frankfurt kentindeki sunucularda (Vercel ve Neon altyapısı) tutulur. Bu nedenle KVKK uyarınca hastanın ya da yasal temsilcisinin yurt dışına aktarım için de açık rıza vermesi gerekir.</p>'+
+  '<p><b>Ses tanıma:</b> Hasta sözlü cevabını mikrofona söylediğinde ses, doğru olup olmadığını kontrol etmek için tarayıcının ses tanıma hizmetine (Chrome ve Edge’de Google, Safari’de Apple) gönderilir. Ses kaydı bu sitede saklanmaz; yalnızca duyulan metin sonuçla birlikte terapiste gösterilir.</p>'+
   '<p><b>Haklar:</b> İlgili kişi 6698 sayılı KVKK’nın 11. maddesindeki haklarını veri sorumlusuna başvurarak kullanabilir.</p>'+
   '<p>Hastanın gerçek adını, T.C. kimlik numarasını ya da iletişim bilgisini rumuz alanına yazmayın.</p></div></details>';
 
@@ -119,13 +120,13 @@ function ilerleme(){
     '<p class="ozet1"><b>'+fs.length+'</b> çalışma · ortalama başarı <b>'+(top.b?"%"+yuzde(top.a,top.b):"–")+'</b> · toplam <b>'+sure(top.sure)+'</b></p>'+
     '<div class="pn-card"><h3 class="fd">Başarı, çalışma çalışma</h3>'+cizgi(fs)+'</div>'+
     '<div class="pn-card"><h3 class="fd">Çalışmalara göre</h3><div class="tw"><table class="pt pn-t"><thead><tr><th>Çalışma</th><th>Seviye</th><th>Kaç kez</th><th>Son sonuç</th><th>Ortalama başarı</th></tr></thead><tbody>'+ozet+'</tbody></table></div></div>'+
-    '<div class="pn-card"><h3 class="fd">Tüm çalışmalar</h3><p class="hintx">Soru soru görmek için bir satıra dokunun. “Yardımla doğru”: ipucu kullanarak ya da ikinci denemede bulunan cevap. “Kendi işaretledi”: sözlü ya da yazılı cevabı hasta kendisi doğru/yanlış diye işaretledi.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Tarih</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Başarı</th><th>Süre</th><th></th></tr></thead><tbody>'+son+'</tbody></table></div></div>';
+    '<div class="pn-card"><h3 class="fd">Tüm çalışmalar</h3><p class="hintx">Soru soru görmek için bir satıra dokunun. “Yardımla doğru”: ipucu kullanarak ya da ikinci denemede bulunan cevap. Sözlü cevaplar mikrofonla dinlenip otomatik kontrol edilir; hastanın söylediği de görünür. “Kendi işaretledi”: mikrofon kullanılamadığında ya da yazılı cevaplarda hasta cevabını kendisi işaretledi.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Tarih</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Başarı</th><th>Süre</th><th></th></tr></thead><tbody>'+son+'</tbody></table></div></div>';
 }
 function maddeler(s){
   var a=s.ayrinti||[];
   if(!a.length) return '<p class="hintx">Bu çalışma için soru ayrıntısı yok.</p>';
   var ad={D:"Doğru",E:"Yardımla doğru",Y:"Yanlış",YY:"Boş geçti"};
-  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"–")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+'</li>';}).join("")+'</ol>';
+  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"–")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+(m.s?'<span class="mi soy">Söylediği: “'+e(m.s)+'”</span>':'')+'</li>';}).join("")+'</ol>';
 }
 /* Başarı yüzdesi çizgi grafiği (SVG) */
 function cizgi(ss){
@@ -183,7 +184,7 @@ function vTHesap(){
 function vHGiris(){
   return A.header()+'<main class="box page pn-narrow"><div class="pn-card hasta-g"><h1 class="fd">Hoş geldiniz</h1><p class="lead2">Terapistinizin verdiği kodu yazın.</p>'+
     '<form id="hform" novalidate><label for="h_k" class="sr">Giriş kodu</label><input id="h_k" value="'+e(F.h_k||"")+'" class="kodin" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234">'+bilgi()+
-    '<button class="b fill lg" type="submit">Giriş</button></form></div></main>';
+    '<button class="b fill lg" type="submit">Giriş</button></form></div><button class="link hc" data-act="hGeri">Çalışmalara dön</button></main>';
 }
 function vHOda(){
   var as=P.atama.map(function(a){var x=A.etkOf(a.etkinlik);if(!x)return "";var n=A.AfaziTest.pool(a.seviye,null,x.id).length>=30;
@@ -226,15 +227,17 @@ function goP(v){A.S.panel=true;A.S.hastaModu=false;A.go(v);}
 /* ---------- Eylemler ---------- */
 var ACT={
   girisler:function(){temizle();A.S.panel=false;A.go("girisler");},
-  tGirisAc:function(){temizle();if(P.terapist){hastalariYukle().then(function(){goP("tPanel");});}else goP("tGiris");try{history.replaceState(null,"","#terapist");}catch(x){}},
+  tGirisAc:function(){temizle();if(!P.terapist)P.girisSekme="giris";if(P.terapist){hastalariYukle().then(function(){goP("tPanel");});}else goP("tGiris");try{history.replaceState(null,"","#terapist");}catch(x){}},
   hGirisAc:function(){temizle();A.S.panel=false;A.S.hastaModu=true;if(P.hasta)A.go("hastaOda");else A.go("hGiris");try{history.replaceState(null,"","#hasta");}catch(x){}},
+  hGeri:function(){temizle();A.S.hastaModu=false;A.go("testler");try{history.replaceState(null,"","#");}catch(x){}},
+  uyeOl:function(){P.girisSekme="kayit";temizle();goP("tGiris");try{history.replaceState(null,"","#terapist");}catch(x){}},
   tSekmeG:function(){P.girisSekme="giris";P.hata="";P.mesaj="";A.render();},
   tSekmeK:function(){P.girisSekme="kayit";P.hata="";P.mesaj="";A.render();},
   tPanel:function(){temizle();P.kod="";P.onay=null;hastalariYukle().then(function(){goP("tPanel");});},
   tYeniAc:function(){temizle();P.kod="";if(!P.afaziTurleri.length)hastalariYukle().then(function(){goP("tYeni");});else goP("tYeni");},
   tHastaAc:function(id){temizle();P.kod="";P.sekme="ilerleme";P.etkFiltre="";P.onay=null;hastaYukle(id).then(function(){goP("tHasta");});},
   tSekme:function(id){temizle();P.sekme=id;P.onay=null;A.render();},
-  tCikis:function(){api("POST","/api/terapist",{islem:"cikis"}).then(function(){P.terapist=null;P.hastalar=[];A.S.panel=false;A.go("tanitim");});},
+  tCikis:function(){api("POST","/api/terapist",{islem:"cikis"}).then(function(){P.terapist=null;P.hastalar=[];A.S.panel=false;A.go("testler");});},
   kopyala:function(k){try{navigator.clipboard.writeText(k).then(function(){P.mesaj="Kod kopyalandı.";A.render();},function(){P.mesaj="Kopyalanamadı; kodu elle yazın.";A.render();});}catch(x){P.mesaj="Kopyalanamadı; kodu elle yazın.";A.render();}},
   hafta:function(){var d=new Date(Date.now()+6*864e5);var el=document.getElementById("a_bitis");if(el)el.value=d.toISOString().slice(0,10);},
   bitisSil:function(){var el=document.getElementById("a_bitis");if(el)el.value="";},
@@ -269,7 +272,7 @@ var ACT={
     filtreli().forEach(function(s){(s.ayrinti||[]).forEach(function(m,i){L.push([hno(h),h.rumuz,tarih(s.tarih,true),etkAd(s.etkinlik),A.LVAD[s.seviye],kaynakAd(s),i+1,m.m,m.p?ad[m.p]:"Puansız",m.i||0,m.oz?"Evet":"Hayır"]);});});
     indir(dosyaAdi(h,"maddeler"),L);},
   yazdir:function(){window.print();},
-  hCikis:function(){api("POST","/api/hasta",{islem:"cikis"}).then(function(){P.hasta=null;A.S.hastaModu=false;A.go("tanitim");try{history.replaceState(null,"","#");}catch(x){}});}
+  hCikis:function(){api("POST","/api/hasta",{islem:"cikis"}).then(function(){P.hasta=null;A.S.hastaModu=false;A.go("testler");try{history.replaceState(null,"","#");}catch(x){}});}
 };
 function hastaGetir(){return api("GET","/api/hasta").then(function(j){P.hasta=j.hasta||null;P.atama=j.atama||[];P.gecmis=j.gecmis||[];});}
 
@@ -288,7 +291,7 @@ document.addEventListener("submit",function(ev){
     if(val("s_y")!==val("s_y2")){P.hata="Yeni şifreler birbirini tutmuyor.";A.render();return;}
     api("POST","/api/terapist",{islem:"sifre",sifre:val("s_e"),yeni:val("s_y")}).then(function(j){if(j.hata)P.hata=j.hata;else P.mesaj="Şifreniz değiştirildi.";A.render();});
   } else if(f.id==="hsform"){
-    api("POST","/api/terapist",{islem:"hesapSil",sifre:val("hs_s")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}P.terapist=null;P.hastalar=[];P.onay=null;A.S.panel=false;A.go("tanitim");});
+    api("POST","/api/terapist",{islem:"hesapSil",sifre:val("hs_s")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}P.terapist=null;P.hastalar=[];P.onay=null;A.S.panel=false;A.go("testler");});
   } else if(f.id==="hform"){
     api("POST","/api/hasta",{islem:"giris",kod:val("h_k")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}hastaGetir().then(function(){A.S.hastaModu=true;A.go("hastaOda");});});
   }
@@ -317,8 +320,9 @@ window.AfaziPanel={
       A.S.api=!t.hata&&!hs.hata;
       if(!A.S.api){A.render();return;}
       P.terapist=t.terapist; P.kayitKoduGerekli=!!t.kayitKoduGerekli; P.hasta=hs.hasta; P.atama=hs.atama||[]; P.gecmis=hs.gecmis||[];
-      if(h==="terapist"){ACT.tGirisAc();return;}
-      if(h==="hasta"||P.hasta){A.S.hastaModu=true;A.go(P.hasta?"hastaOda":"hGiris");return;}
+      if(P.hasta&&h!=="terapist"){A.S.hastaModu=true;A.go("hastaOda");return;}
+      if(h==="terapist"||P.terapist){ACT.tGirisAc();return;}
+      if(h==="hasta"){A.S.hastaModu=true;A.go("hGiris");return;}
       A.render();
     });
     A.render();

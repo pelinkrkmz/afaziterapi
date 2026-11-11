@@ -127,7 +127,7 @@ export async function sonucKaydet(hid, g, kaynak) {
   if (!ETKINLIKLER.has(g.etkinlik) || !SEVIYELER.has(g.seviye)) return false;
   const d = sayi(g.d, 500), e = sayi(g.e, 500), y = sayi(g.y, 500), yy = sayi(g.yy, 500), madde = sayi(g.madde, 500), oz = kaynak === "hasta" ? sayi(g.oz, 500) : 0;
   if (kaynak === "terapist" && !(d + e + y + yy)) return true;            // hiç puanlanmamış seans kaydedilmez
-  const ayrinti = Array.isArray(g.ayrinti) ? g.ayrinti.slice(0, 200).map(x => ({ m: String(x.m || "").slice(0, 80), p: ["D","E","Y","YY"].includes(x.p) ? x.p : null, i: sayi(x.i, 9), oz: !!x.oz })) : null;
+  const ayrinti = Array.isArray(g.ayrinti) ? g.ayrinti.slice(0, 200).map(x => ({ m: String(x.m || "").slice(0, 80), p: ["D","E","Y","YY"].includes(x.p) ? x.p : null, i: sayi(x.i, 9), oz: !!x.oz, ...(x.s ? { s: metin(x.s, 80) } : {}) })) : null;
   const gunluk = await sorgu("SELECT count(*)::int AS n FROM sonuc WHERE hasta_id=$1 AND tarih > now() - interval '1 day'", [hid]);
   if (gunluk[0].n >= 300) return true;                                // aşırı kayıt (kötüye kullanım) sessizce yok sayılır
   const son = await sorgu("SELECT 1 FROM sonuc WHERE hasta_id=$1 AND etkinlik=$2 AND seviye=$3 AND d=$4 AND e=$5 AND y=$6 AND yy=$7 AND tarih > now() - interval '10 seconds'", [hid, g.etkinlik, g.seviye, d, e, y, yy]);

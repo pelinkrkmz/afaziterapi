@@ -64,7 +64,7 @@ var ETK = [
 ];
 
 /* ---------- Yardımcılar ---------- */
-var S = {view:"tanitim", karisik:true, kat:null, kayit:[], filtre:"hepsi"};
+var S = {view:"testler", karisik:true, kat:null, kayit:[], filtre:"hepsi"};
 var app = document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function slug(w){
@@ -89,6 +89,11 @@ function ilkKelime(c){return c.replace(/\s*\(.*\)/,"").split(",")[0].trim().spli
 var ANAHTAR={A:"arı",B:"balık",C:"ceket","Ç":"çiçek",D:"dede",E:"elma",F:"fil",G:"gemi","Ğ":"dağ",H:"halı",I:"ılık","İ":"inek",J:"jilet",K:"kedi",L:"limon",M:"masa",N:"nar",O:"okul","Ö":"ördek",P:"para",R:"radyo",S:"su","Ş":"şapka",T:"top",U:"uçak","Ü":"üzüm",V:"vazo",Y:"yol",Z:"zil"};
 var KATIP={yiyecekler:"Yiyecek ya da içecek",insanlar:"Bir kişi",ev:"Evde kullanılan bir eşya",meslekler:"Bir meslek",kiyafetler:"Giyilen ya da takılan bir şey",hayvanlar:"Bir hayvan",tasitlar:"Bir taşıt",bakim:"Kişisel bakımda kullanılan bir eşya",doga:"Doğada bulunan bir şey",nesneler:"Günlük kullanılan bir eşya"};
 function sesIpucu(c){var w=ilkKelime(c);return [{t:"İlk ses: <b>"+esc(upperTr(w.charAt(0)))+"…</b>"},{t:"İlk hece: <b>"+esc(upperTr(heceler(w)[0]))+"…</b>"}];}
+/* Harf, rakam ya da hecenin sesli okunuşu */
+function okunus(x){x=String(x);var k=x.toLocaleLowerCase("tr");
+  if(/^\d+$/.test(x)) return sayiYazi(x);
+  if(x.length===1&&HARFAD[k]) return HARFAD[k][0];
+  return k;}
 function sembolIpucu(x){
   x=String(x);
   if(/^\d+$/.test(x)) return x.length>1?[{t:"Rakam rakam: <b>"+x.split("").join(" · ")+"</b>"}]:[];
@@ -105,7 +110,8 @@ function ipuclari(it){
     if(it.dizi){var d=it.cevap.split(",").map(function(x){return x.trim();});return [{t:"Birlikte başlayın: <b>"+esc(d.slice(0,2).join(", "))+" …</b>"}];}
     if(it.sure){var o=it.cevap.split(",").map(function(x){return x.trim();});return [{t:"Örneğin: <b>"+esc(o[0])+"</b>"},{t:"Bir örnek daha: <b>"+esc(o[1]||o[0])+"</b>"}];}
     if(it.harf){var f=it.cevap.split(",")[0].trim();return [{t:"Örnek bir kelimenin başı: <b>"+esc(heceler(f)[0])+"…</b>"}];}
-    if(e.id==="harfrakam") return sembolIpucu(it.cevap);
+    if(e.id==="harfrakam") return [{t:"🔊 Sesli okundu; dinleyin ve tekrar edin",ses:5,m:okunus(it.cevap)}].concat(sembolIpucu(it.cevap));
+    if(e.id==="sozcukoku") return [{t:"🔊 Sesli okundu; dinleyin ve tekrar edin",ses:5,m:it.cevap.toLocaleLowerCase("tr")}].concat([{t:"Hece hece: <b>"+esc(it.cevap.split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+"</b>"}]);
     if(e.id==="sozcukoku") return [{t:"İlk hece: <b>"+esc(heceler(it.cevap.split(" ")[0])[0])+"…</b>"},{t:"Hece hece: <b>"+esc(it.cevap.split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+"</b>"}];
     if(e.id==="bakarak") return [];
     if(e.id==="diktehar") return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:/^\d+$/.test(it.cevap)?"Rakamlar tek tek söylendi":(it.cevap.length===1?"Anahtar kelimeyle söylendi (ör. “B, balıktaki B”)":"Harfler tek tek söylendi"),ses:3}];
@@ -153,6 +159,85 @@ function konus(t,hiz){
   if(!window.speechSynthesis.getVoices().length) setTimeout(function(){if(!window.speechSynthesis.getVoices().length&&!S.sesYok){S.sesYok=true;if(S.view==="oturum")render();}},1500);
   try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=hiz||0.85;
     var v=window.speechSynthesis.getVoices().filter(function(x){return /^tr/i.test(x.lang);})[0]; if(v)u.voice=v; window.speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- Konuşma tanıma: sözlü cevabı dinler ve doğru/yanlış kontrol eder ----------
+ * Tarayıcının ses tanıma hizmeti kullanılır (Chrome/Edge: Google, Safari: Apple). Ses dosyası siteye kaydedilmez;
+ * yalnızca duyulan metin, terapistin görmesi için sonuçla birlikte saklanır. Desteklenmeyen tarayıcıda
+ * hasta cevabını kendisi işaretler. */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var SOZLU={otomatik:1,tekrar:1,yanitlayarak:1,harfrakam:1,sozcukoku:1,pragmatik:1,cumle:1,fonolojik:1,resim:1,eylem:1,spontane:1,kategorik:1};
+function sesModu(it){var e=etk();return !!(SR&&!S.srYok&&it.tip==="goster"&&SOZLU[e.id]&&!it.yaz);}
+var HARFAD={a:["a"],b:["be","bey"],c:["ce","cey"],"ç":["çe"],d:["de"],e:["e"],f:["fe"],g:["ge"],"ğ":["yumuşak ge","yumuşak g"],h:["he","ha","hı"],"ı":["ı"],i:["i"],j:["je"],k:["ke","ka","kı"],l:["le"],m:["me"],n:["ne"],o:["o"],"ö":["ö"],p:["pe"],r:["re"],s:["se"],"ş":["şe"],t:["te"],u:["u"],"ü":["ü"],v:["ve"],y:["ye"],z:["ze"]};
+var BIRLER=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],ONLAR=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+function sayiYazi(n){n=parseInt(n,10);if(n===0)return "sıfır";var s="";
+  if(n>=1000){var b=Math.floor(n/1000);s+=(b>1?sayiYazi(b)+" ":"")+"bin ";n%=1000;}
+  if(n>=100){var y=Math.floor(n/100);s+=(y>1?BIRLER[y]+" ":"")+"yüz ";n%=100;}
+  s+=ONLAR[Math.floor(n/10)]+" "+BIRLER[n%10];return s.replace(/\s+/g," ").trim();}
+function norm(t){return String(t||"").toLocaleLowerCase("tr").replace(/\d+/g,function(d){return " "+sayiYazi(d)+" ";}).replace(/[^a-zçğıöşüâîû\s]/g," ").replace(/\s+/g," ").trim();}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;if(!m)return n;if(!n)return m;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++)d[0][j]=j;
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function benzer(a,b){if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.length);}
+function kelimeVar(w,ws,esik){return ws.some(function(x){return benzer(w,x)>=esik||(w.length>3&&x.indexOf(w)===0);});}
+/* Söylenen metin beklenen cevaba uyuyor mu? */
+function dogruMu(it,duyulan){
+  var e=etk(), d=norm(duyulan), dw=d.split(" ").filter(Boolean);
+  if(!d) return false;
+  if(it.serbest) return dw.length>=2;                                      // serbest cevap: anlamlı bir şey söyledi mi
+  if(e.id==="kategorik") return dw.length>=3;                               // sözel akıcılık: en az birkaç kelime
+  var c=String(it.cevap||"");
+  if(e.id==="harfrakam"&&c.length===1&&isNaN(c)){                           // tek harf: harfin kendisi ya da adı
+    var ad=(HARFAD[c.toLocaleLowerCase("tr")]||[]).concat([c.toLocaleLowerCase("tr")]);
+    return ad.some(function(a){return d===a||dw[0]===a||benzer(d,a)>=0.75;});
+  }
+  var adaylar=c.split(/\s*[\/;]\s*/).map(norm).filter(Boolean);
+  return adaylar.some(function(b){
+    var bw=b.split(" ");
+    if(it.dizi||bw.length>2){                                               // dizi ve cümle: kelimelerin en az %80'i
+      var t=bw.filter(function(w){return kelimeVar(w,dw,0.75);}).length; return t/bw.length>=0.8;
+    }
+    if(benzer(d,b)>=0.8) return true;
+    if(bw.every(function(w){return kelimeVar(w,dw,0.8);})) return true;
+    if(it.eylem){var kok=bw[bw.length-1].replace(/m[ae]k$/,"");return kok.length>=2&&dw.some(function(x){return x.indexOf(kok)===0||benzer(x.slice(0,kok.length),kok)>=0.8;});}
+    return false;
+  });
+}
+var tanima=null;
+function dinlemeBasla(){
+  if(!SR||S.dinliyor) return;
+  try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(x){}
+  var r=new SR(); tanima=r; r.lang="tr-TR"; r.interimResults=false; r.maxAlternatives=5; r.continuous=!!(S.items[S.i].serbest||etk().id==="kategorik"||S.items[S.i].dizi);
+  var alts=[], i0=S.i;
+  r.onresult=function(ev){for(var i=ev.resultIndex;i<ev.results.length;i++){var res=ev.results[i];for(var j=0;j<res.length;j++)alts.push(res[j].transcript);} if(r.continuous){var top=[];for(var k=0;k<ev.results.length;k++)top.push(ev.results[k][0].transcript);alts.unshift(top.join(" "));}};
+  r.onerror=function(ev){S.dinliyor=false; if(ev.error==="not-allowed"||ev.error==="service-not-allowed"||ev.error==="audio-capture"){S.srYok=true;S.sesMesaj="Mikrofona izin verilmedi. Cevabınızı kendiniz işaretleyebilirsiniz.";} else if(ev.error==="network"){S.sesMesaj="Ses tanıma için internet bağlantısı gerekiyor. Tekrar deneyin.";} else if(ev.error==="no-speech"){S.sesMesaj="Sizi duyamadım. Mikrofona dokunup tekrar söyleyin.";} if(S.i===i0)render();};
+  r.onend=function(){S.dinliyor=false;tanima=null;if(S.i!==i0||S.view!=="oturum")return;
+    if(alts.length) sesSonuc(alts); else if(!S.sesMesaj) S.sesMesaj="Sizi duyamadım. Mikrofona dokunup tekrar söyleyin.";
+    render();};
+  S.dinliyor=true; S.sesMesaj=""; S.duyulan="";
+  try{r.start();}catch(x){S.dinliyor=false;S.sesMesaj="Mikrofon başlatılamadı. Tekrar deneyin.";}
+  render();
+  if(r.continuous) setTimeout(function(){if(tanima===r)try{r.stop();}catch(x){}},it_sure());
+}
+function it_sure(){var it=S.items[S.i];return (it.sure?it.sure:it.serbest?30:20)*1000;}
+function dinlemeBitir(){if(tanima)try{tanima.stop();}catch(x){}}
+function sesSonuc(alts){
+  var it=S.items[S.i], ok=alts.some(function(a){return dogruMu(it,a);}), d=alts.filter(function(a){return dogruMu(it,a);})[0]||alts[0];
+  S.duyulan=d;
+  if(ok){S.puan[S.i]={k:(S.ipucu||S.deneme)?"E":"D",ses:d,ip:S.ipucu};S.acik=true;S.sesOk=true;S.tamam[S.i]=1;}
+  else{S.deneme++;S.sesOk=false;
+    if(S.deneme>=3){S.puan[S.i]={k:"Y",ses:d,ip:S.ipucu};S.acik=true;S.tamam[S.i]=1;}}
+}
+function mikPaneli(it){
+  if(!sesModu(it)) return '';
+  var p=S.puan[S.i]||{}, bitti=!!p.k;
+  var m='';
+  if(S.dinliyor) m='<button class="mic on" data-act="dinlemeBitir" aria-label="Dinlemeyi bitir"><span class="dalga"></span>'+ic("sound")+'<span>Dinliyorum… Bitince dokunun</span></button>';
+  else if(!bitti) m='<button class="mic" data-act="dinlemeBasla" aria-label="Cevabı söyle"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>'+(S.deneme?"Tekrar söyle":"Söyle")+'</span></button>';
+  var g='';
+  if(p.k&&p.ses!==undefined) g=p.k==="Y"?'<p class="sfb no">Olmadı. Doğru cevap aşağıda.</p>':'<p class="sfb ok">Doğru! Çok güzel.</p>';
+  else if(S.deneme&&!S.dinliyor) g='<p class="sfb no">Duyduğum: “'+esc(S.duyulan)+'”. Bir daha deneyin'+(3-S.deneme>0?' ('+(3-S.deneme)+' hakkınız kaldı)':'')+'.</p><button class="link kend" data-act="kendim">Doğru söyledim ama yanlış duyuldu</button>';
+  if(S.sesMesaj&&!S.dinliyor) g+='<p class="sfb">'+esc(S.sesMesaj)+'</p>';
+  return '<div class="mikp">'+m+g+'</div>';
 }
 
 /* ---------- Soru havuzları ---------- */
@@ -254,7 +339,7 @@ function aktif(){var n=Date.now();if(S.sonEtk)S.aktifMs+=Math.min(n-S.sonEtk,120
 /* Hasta modunda sonucu terapiste gönderir; yarim=true ise yalnızca geçilen maddeler gönderilir. */
 function paket(yarim){
   aktif(); var o=ozet(),e=etk(),oz=0,ay=[];
-  S.items.forEach(function(it,i){var p=S.puan[i];if(yarim&&!p)return;p=p||{};if(p.oz&&p.k)oz++;ay.push({m:maddeOzet(it),p:p.k||null,i:p.ip||0,oz:!!p.oz&&!p.atla});});
+  S.items.forEach(function(it,i){var p=S.puan[i];if(yarim&&!p)return;p=p||{};if(p.oz&&p.k)oz++;ay.push({m:maddeOzet(it),p:p.k||null,i:p.ip||0,oz:!!p.oz&&!p.atla,s:p.ses?String(p.ses).slice(0,80):undefined});});
   return {o:o,v:{etkinlik:e.id,seviye:S.lv,madde:yarim?ay.length:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,oz:oz,sure:Math.round(S.aktifMs/1000),ayrinti:ay}};
 }
 function hastaGonder(yarim){
@@ -288,6 +373,7 @@ function ozEtiket(e,it){
 }
 function ozPaneli(it){
   if(it.tip!=="goster") return '';
+  if(sesModu(it)&&!S.kendim) return '';
   var p=S.puan[S.i]||{};
   if(!it.serbest&&!S.acik&&!p.k) return '';
   var e=etk(), t=ozEtiket(e,it);
@@ -332,10 +418,8 @@ function header(){
   if(S.panel) return window.AfaziPanel.baslik();
   return '<header class="top"><div class="box"><button class="logo" data-act="home" aria-label="AfaziTerapi tanıtım sayfası"><span class="mark">'+LOGO+'</span>'+
     '<span><span class="n">AfaziTerapi</span><br><span class="s">Dil ve konuşma çalışmaları</span></span></button>'+
-    '<div class="nav">'+(t?'<button class="b hide-s" data-act="kaydir" data-id="nasil">'+ic("book")+'Nasıl çalışır?</button>':'')+
-    (t||te?'':'<button class="b" data-act="testler">'+ic("list")+'Çalışmalar</button>')+
-    (t&&S.api?'<button class="b hide-s" data-act="girisler">'+ic("pulse")+'Giriş</button>':'')+
-    (t?'<button class="b fill" data-act="testler">'+ic("play")+'Başla</button>':'')+'</div></div></header>';
+    '<div class="nav">'+(te?'<button class="b hide-s" data-act="home">'+ic("book")+'Hakkında</button>':'<button class="b" data-act="testler">'+ic("list")+'Çalışmalar</button>')+
+    (S.api?'<button class="b" data-act="hGirisAc">'+ic("chat")+'<span class="hide-s">Hasta </span>girişi</button><button class="b line" data-act="tGirisAc">Giriş yap</button><button class="b fill" data-act="uyeOl">Üye ol</button>':'')+'</div></div></header>';
 }
 function cover(e){
   if(e.foto){var f=e.id==="eylem"?firstFoto("eylemler"):e.id==="resimli"?firstFoto("sahneler"):"foto/yiyecekler/cilek-1.jpg"; if(f) return '<img src="'+f+'" alt="">';}
@@ -395,7 +479,7 @@ function vTanitim(){
     '<li style="'+renk("B")+'"><span class="sn2">2</span><b>Ödev atar</b><p>Terapist hastanın hangi çalışmaları hangi seviyede yapacağını seçer. Hasta yalnızca bunları görür.</p></li>'+
     '<li style="'+renk("E")+'"><span class="sn2">3</span><b>Hasta kodla girer</b><p>Hasta '+(S.api?'<b>Giriş → Hasta</b>':'Giriş')+' bölümüne kodunu yazar ve çalışır. Sonuçlar terapistin paneline gider.</p></li></ol>'+
     (S.api?'<div class="acts c"><button class="b line lg" data-act="girisler">'+ic("pulse")+'Giriş yap</button></div>':'')+'</div></section>'+
-  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li><li><b>Serbest çalışmada</b> (Başla düğmesiyle, giriş yapmadan) hiçbir veri kaydedilmez; sonuçlar sayfa kapanınca silinir.</li><li><b>Terapist ya da hasta girişinde</b> çalışma sonuçları kaydedilir ve hastanın terapistine gösterilir. Hasta için ad soyad değil yalnızca rumuz, yaş ve afazi türü tutulur. Veriler şifreli bağlantıyla Almanya’daki sunucularda saklanır; hasta ya da yasal temsilcisinin açık rızası alınır.</li><li>En iyi sonuç için çalışmaları kısa ve düzenli oturumlar hâlinde, yorulmadan yapın.</li></ul>'+
+  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li><li><b>Serbest çalışmada</b> (Başla düğmesiyle, giriş yapmadan) hiçbir veri kaydedilmez; sonuçlar sayfa kapanınca silinir.</li><li><b>Sözlü cevaplar</b> mikrofonla dinlenir ve doğru olup olmadığı kontrol edilir. Bunun için ses, tarayıcının ses tanıma hizmetine (Google ya da Apple) gönderilir; ses kaydı bu sitede saklanmaz.</li><li><b>Terapist ya da hasta girişinde</b> çalışma sonuçları kaydedilir ve hastanın terapistine gösterilir. Hasta için ad soyad değil yalnızca rumuz, yaş ve afazi türü tutulur. Veriler şifreli bağlantıyla Almanya’daki sunucularda saklanır; hasta ya da yasal temsilcisinin açık rızası alınır.</li><li>En iyi sonuç için çalışmaları kısa ve düzenli oturumlar hâlinde, yorulmadan yapın.</li></ul>'+
     '<button class="b fill lg" data-act="testler">'+ic("play")+'Başla</button></div></div></section>'+
   '<footer class="box"><span>AfaziTerapi · Dil ve konuşma terapisi için dijital çalışmalar</span><button class="link" data-act="kaynaklar">Fotoğraf kaynakları ve lisansları</button></footer>';
 }
@@ -475,13 +559,15 @@ function sahne(it){
       if(it.sure) orta+='<div class="timer"><span class="tv" id="tv">'+(S.kalan==null?it.sure:S.kalan)+'</span><span>saniye</span><button class="b line" data-act="sure">'+ic("clock")+(S.sayac?"Durdur":(S.kalan===0?"Yeniden başlat":"Süreyi başlat"))+'</button></div>';
     } else if(it.dinle){
       ust='<p class="ins">'+esc(it.yonerge)+'</p>';
-      orta='<div class="listen"><button class="b fill lg" data-act="dinle">'+ic("sound")+'Dinle</button>'+(SES?'':'<p class="sn">Sesli okuma desteklenmiyor; metni terapist okusun.</p>')+'</div>';
+      orta='<div class="listen"><button class="b fill lg" data-act="dinle">'+ic("sound")+'Dinle</button>'+(SES?'':'<p class="sn">Sesli okuma desteklenmiyor; metni bir yakınınız okusun.</p>')+'</div>';
     }
     if(it.dinle&&!(!it.metin&&!it.foto&&!it.buyuk&&!it.oku&&!it.bosluk)) ust+=dinleBtn(it.dinle);
     var ans;
     if(it.bosluk&&S.acik) ans='';
     else if(it.bosluk&&S.ipucu) ans=ipucuGoster(it);
-    else if(it.serbest) ans='<span class="hint">'+(it.oku?"Hasta komutu yaptı mı? Puanı siz verin.":"Bu soruda tek doğru cevap yoktur; puanı siz verin.")+'</span>';
+    else if(it.serbest) ans='<span class="hint">'+(it.oku?"Komutu yapıp yapamadığınızı işaretleyin.":"Bu soruda tek doğru cevap yoktur.")+'</span>';
+    else if(S.acik&&it.buyuk&&etk().id==="harfrakam") ans='<span class="hint">Okunuşu</span><span class="word sm">'+esc(okunus(it.cevap))+'</span>';
+    else if(S.acik&&it.buyuk) ans='<span class="hint">Hece hece</span><span class="word sm">'+esc(it.cevap.toLocaleLowerCase("tr").split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+'</span>';
     else if(S.acik) ans=(it.ornek?'<span class="hint">Örnek cevaplar</span>':it.dizi?'<span class="hint">Beklenen dizi</span>':'')+'<span class="word'+(it.ornek||it.dizi||it.cevap.length>14?" sm":"")+'">'+esc(it.buyukCevap?it.cevap:(it.foto||it.harf||it.metin&&!it.ornek&&!it.dizi?upperTr(it.cevap):it.cevap))+'</span>';
     else if(S.ipucu) ans=ipucuGoster(it);
     else ans='<span class="hint">'+(it.foto?"Cevabı görmek için fotoğrafa dokunun":(it.dinle&&!it.metin?"Metni görmek için cevabı açın":""))+'</span>';
@@ -538,22 +624,18 @@ function sahne(it){
   return h;
 }
 function vOturum(){
-  var it=S.items[S.i], n=S.items.length, e=etk(), k=S.kat&&S.etk==="resim"?katOf(S.kat):null, tam=Object.keys(S.tamam).length;
-  var cevapVar=!(it.tip==="goster"&&it.serbest);
-  var hm=S.hastaModu;
-  return header()+'<main class="box page" style="'+renk(e.alan)+'"><div class="panel head"><div class="row1"><div>'+(hm?'<button class="b" data-act="hastaOda">'+ic("home")+'Ana ekran</button>':'<button class="b" data-act="seviye">'+ic("arrowL")+'Seviyeler</button>')+'</div>'+
-    (hm?'':'<div><span class="chip">'+LVAD[S.lv]+' seviye</span>'+(S.etk==="resim"?'<span class="chip am">'+esc(k?k.ad:"Tüm Kategoriler")+'</span>':'')+'<button class="b line" data-act="yeniden">'+ic("redo")+'Yeniden başlat</button></div>')+'</div>'+
-    '<div><h1 class="fd">'+esc(e.ad)+'</h1><p class="d">'+esc(e.uzun)+'</p></div>'+
-    '<div class="meter"><div class="nums"><span>Soru '+(S.i+1)+' / '+n+'</span><span>Tamamlanan: '+tam+'</span></div><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+tam+'"><i style="width:'+(tam/n*100)+'%"></i></div><p class="pc">Etkinlik ilerlemesi: %'+Math.round(tam/n*100)+'</p></div></div>'+
-
-    (S.sesYok&&(e.dinle||it.dinle)?'<p class="uyari">Bu cihazda Türkçe okuma sesi bulunamadı, bu yüzden “Dinle” düğmesi doğru çalışmayabilir. Metni bir yakınınız sesli okusun. Telefon ya da bilgisayar ayarlarından Türkçe metin okuma sesi yüklenebilir.</p>':'')+
-    '<div class="stage">'+sahne(it)+ozPaneli(it)+
-    '<div class="ctrl"><button class="b line" data-act="onceki"'+(S.i===0?" disabled":"")+'>'+ic("arrowL")+'Önceki</button>'+
-    (cevapVar?(function(){var ip=ipuclari(it).length;return ip?'<button class="b line" data-act="ipucu"'+(S.acik||S.ipucu>=ip||S.cozuldu||S.kontrol===true?" disabled":"")+'>'+ic("bulb")+'İpucu'+(ip>1?' ('+S.ipucu+'/'+ip+')':'')+'</button>':'';})()+
-    '<button class="b '+(it.tip==="goster"?"fill":"line")+'" data-act="cevap">'+ic("eye")+(S.acik?"Cevabı gizle":"Cevabı göster")+'</button>':'')+
-    (hm?'':'<button class="b line" data-act="karistir">'+ic("shuffle")+'Karıştır</button>')+
-    '<button class="b line" data-act="sonraki">'+(S.i===n-1?"Bitir":"Sonraki")+ic("arrowR")+'</button></div></div>'+
-    (hm?'':'<p class="foot">'+(e.alan==="H"?"Cevabınızı kâğıda yazın, sonra doğru cevapla karşılaştırıp işaretleyin.":"Cevabı yazmanız gerekmez; sesli söylemeniz yeterlidir.")+(S.seans?' Puanladığınız maddeler '+esc(S.seans.etiket)+' kaydına eklenir; işaretlemediğiniz maddeler sayılmaz.':' Sonuçlar kaydedilmez.')+'</p>')+(hm&&S.cikSor?cikModal():'')+'</main>';
+  var it=S.items[S.i], n=S.items.length, e=etk(), hm=S.hastaModu;
+  var cevapVar=!(it.tip==="goster"&&it.serbest), ipN=cevapVar?ipuclari(it).length:0, son=S.i===n-1;
+  var ipBtn=ipN?'<button class="qhint" data-act="ipucu"'+(S.acik||S.ipucu>=ipN||S.cozuldu||S.kontrol===true?" disabled":"")+'>'+ic("bulb")+'İpucu'+(ipN>1?' ('+S.ipucu+'/'+ipN+')':'')+'</button>':'';
+  return seansBar()+'<main class="qwrap" style="'+renk(e.alan)+'"><div class="qcard">'+
+    '<div class="qtop"><div class="ql"><span class="qlogo">Afazi<b>Terapi</b></span><button class="qhome" data-act="'+(hm?"hastaOda":"testler")+'">'+ic("home")+'Ana Sayfa</button></div>'+
+      '<div class="qc"><h1>'+esc(e.ad)+'</h1><p>'+esc(LVAD[S.lv])+' seviye</p></div>'+
+      '<div class="qr"><div class="qm"><span>Zorluk: '+LVAD[S.lv]+'</span><span>Soru: '+(S.i+1)+' / '+n+'</span></div><div class="qbar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(S.i+1)+'"><i style="width:'+((S.i+1)/n*100)+'%"></i></div></div></div>'+
+    (S.sesYok&&(e.dinle||it.dinle)?'<p class="uyari">Bu cihazda Türkçe okuma sesi bulunamadı. Metni bir yakınınız sesli okusun.</p>':'')+
+    '<div class="qbody">'+sahne(it)+'</div>'+
+    '<div class="qact">'+mikPaneli(it)+'<div class="qbtns">'+ipBtn+(cevapVar?'<button class="qshow" data-act="cevap">'+(S.acik?"Cevabı gizle":"Cevabı Göster")+ic("eye")+'</button>':'')+'</div>'+ozPaneli(it)+'</div>'+
+    '<div class="qnav"><button class="qprev" data-act="onceki"'+(S.i===0?" disabled":"")+'>'+ic("arrowL")+'Önceki</button><button class="qnext" data-act="sonraki">'+(son?"Bitir":"Sonraki")+ic("arrowR")+'</button></div>'+
+  '</div>'+(hm&&S.cikSor?cikModal():'')+'</main>';
 }
 function vBitis(){
   var e=etk(), n=S.items.length, tam=Object.keys(S.tamam).length, o=ozet();
@@ -579,7 +661,7 @@ function render(scroll){
 }
 function go(v){durdur();if(v!=="oturum"&&v!=="bitis")seansKaydet(true);S.view=v;render(true);}
 function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
-function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;}
+function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;dinlemeBitir();S.dinliyor=false;S.duyulan="";S.sesMesaj="";S.sesOk=null;S.kendim=false;}
 function basla(l,keep){
   var p=pool(l,null); if(p.length<SORU) return;
   seansKaydet(true);
@@ -611,13 +693,18 @@ var ACT={
   basla:function(l){basla(l);},
   yeniden:function(){basla(S.lv);},
   karistir:function(){var k=S.karisik;S.karisik=true;basla(S.lv,true);S.karisik=k;},
+  dinlemeBasla:function(){dinlemeBasla();},
+  dinlemeBitir:function(){dinlemeBitir();},
+  kendim:function(){S.kendim=true;S.acik=true;render();},
   dinle:function(){var it=S.items[S.i];konus(it.dinle||it.metin||"");},
   metin:function(){S.metinAcik=true;render();},
-  cevap:function(){S.acik=!S.acik;if(S.acik){S.tamam[S.i]=1;if(S.items[S.i].tip!=="goster"&&!S.cozuldu&&S.kontrol!==true)S.gosterildi=true;}render();},
+  cevap:function(){var it=S.items[S.i];S.acik=!S.acik;if(S.acik){S.tamam[S.i]=1;if(it.tip!=="goster"&&!S.cozuldu&&S.kontrol!==true)S.gosterildi=true;
+      if(sesModu(it)&&!S.kendim&&!(S.puan[S.i]||{}).k){dinlemeBitir();S.puan[S.i]={k:"Y",ses:S.duyulan||"",ip:S.ipucu,gosterdi:true};}}render();},
   puan:function(k){var p=S.puan[S.i]||{};if(p.k===k&&!p.oto)S.puan[S.i]={k:null,mod:p.mod};else{S.puan[S.i]={k:k,oto:false,mod:p.mod};S.tamam[S.i]=1;}render();},
   mod:function(k){var p=S.puan[S.i]||{k:null};p.mod=p.mod===k?null:k;S.puan[S.i]=p;render();},
   ipucu:function(){var it=S.items[S.i],l=ipuclari(it);if(S.ipucu>=l.length)return;var x=l[S.ipucu];S.ipucu++;
-    if(x.ses){var t=it.dinle||it.metin||"";
+    if(x.ses===5) konus(x.m,0.6);
+    else if(x.ses){var t=it.dinle||it.metin||"";
       if(x.ses===3) t=/^\d+$/.test(t)?t.split("").join(", "):(t.length===1&&ANAHTAR[t]?t+", "+ANAHTAR[t]+" kelimesindeki "+t:t.split("").join(", "));
       else if(x.ses===4) t=t.split(" ").join(" , ");
       else if(x.ses===2) t=t.split(" ").map(function(w){return heceler(w).join(" ");}).join(" , ");
@@ -643,7 +730,7 @@ var ACT={
   onceki:function(){if(S.i>0){S.i--;sifirla();render();}},
   oz:function(k){var it=S.items[S.i];
     if(k==="T") S.puan[S.i]={k:null,oz:true,ip:S.ipucu};
-    else S.puan[S.i]={k:k==="Y"?"Y":(S.ipucu?"E":"D"),oz:true,ip:S.ipucu};
+    else S.puan[S.i]={k:k==="Y"?"Y":(S.ipucu?"E":"D"),oz:true,ip:S.ipucu,ses:S.duyulan||undefined};
     S.tamam[S.i]=1; render();},
   sonraki:function(){kapat();S.tamam[S.i]=1;if(S.i<S.items.length-1){S.i++;sifirla();render();}else bitir();}
 };
