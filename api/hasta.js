@@ -8,7 +8,9 @@ export default sarmala(async (req, res) => {
     const o = { hid: ha.id }, h = [ha];
     const atama = await sorgu(`SELECT etkinlik, seviye, ilerle FROM atama WHERE hasta_id=$1 AND (bitis IS NULL OR bitis >= current_date) ORDER BY etkinlik`, [o.hid]);
     for (const a of atama) { a.seviye = await simdikiSeviye(o.hid, a); delete a.ilerle; }
-    return yanit(res, 200, { hasta: { rumuz: h[0].rumuz }, atama });
+    // Hastanın kendi istatistikleri için son oturumları (yalnızca kendi verisi)
+    const gecmis = await sorgu(`SELECT etkinlik, seviye, madde, d, e, y, yy, tarih FROM sonuc WHERE hasta_id=$1 ORDER BY tarih DESC LIMIT 200`, [o.hid]);
+    return yanit(res, 200, { hasta: { rumuz: h[0].rumuz }, atama, gecmis });
   }
   if (req.method !== "POST") return hata(res, 405, "Desteklenmeyen istek");
   const g = await govde(req);

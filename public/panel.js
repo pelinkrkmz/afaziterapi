@@ -40,7 +40,7 @@ var AYDINLATMA='<details class="kvkk"><summary>Kişisel verilerin korunması hak
 function baslik(){
   var t=P.terapist;
   return '<header class="top pn-top"><div class="box"><button class="logo" data-act="home" aria-label="Tanıtım sayfası"><span class="mark">'+A.LOGO+'</span><span><span class="n">AfaziTerapi</span><br><span class="s">Terapist paneli</span></span></button>'+
-    '<div class="nav">'+(t?'<button class="b" data-act="tPanel">'+ic("list")+'Hastalar</button><button class="b hide-s" data-act="testler">'+ic("play")+'Çalışmalar</button><button class="b hide-s" data-act="tHesap">Hesabım</button><button class="b line" data-act="tCikis">Çıkış</button>':'')+'</div></div></header>';
+    '<div class="nav">'+(t?'<button class="b" data-act="tPanel">'+ic("list")+'Hastalarım</button><button class="b hide-s" data-act="testler">'+ic("play")+'Çalışmalar</button><button class="b hide-s" data-act="tHesap">Hesabım</button><button class="b line" data-act="tCikis">Çıkış</button>':'')+'</div></div></header>';
 }
 
 /* ---------- Giriş seçimi ---------- */
@@ -66,17 +66,15 @@ function vTGiris(){
 
 /* ---------- Terapist: hasta listesi ---------- */
 function vTPanel(){
-  var hs=P.hastalar, aktif=hs.filter(function(h){return h.son&&(Date.now()-new Date(h.son))<7*864e5;}).length;
-  var bs=hs.filter(function(h){return h.basari!=null;}), ort=bs.length?Math.round(bs.reduce(function(n,h){return n+h.basari;},0)/bs.length):null;
-  var q=(P.ara||"").toLocaleLowerCase("tr"), gs=q?hs.filter(function(h){return (hno(h)+" "+h.rumuz+" "+(h.dosya_no||"")).toLocaleLowerCase("tr").indexOf(q)>=0;}):hs;
+  var hs=P.hastalar, q=(P.ara||"").toLocaleLowerCase("tr");
+  var gs=q?hs.filter(function(h){return (hno(h)+" "+h.rumuz+" "+(h.dosya_no||"")).toLocaleLowerCase("tr").indexOf(q)>=0;}):hs;
   var rows=gs.map(function(h){
-    return '<tr><td class="hn">'+hno(h)+'</td><td><button class="pn-link" data-act="tHastaAc" data-id="'+h.id+'"><b>'+e(h.rumuz)+'</b></button>'+(h.dosya_no?'<br><small class="dn">Dosya: '+e(h.dosya_no)+'</small>':'')+'</td><td>'+(h.yas||"–")+'</td><td>'+e(h.afazi||"–")+'</td>'+
-      '<td>'+(h.son?tarih(h.son):"Henüz yok")+'</td><td>'+h.oturum+'</td><td>'+(h.basari==null?"–":basariCubuk(h.basari))+'</td><td>'+h.atama+'</td>'+
-      '<td><button class="b line sm" data-act="tHastaAc" data-id="'+h.id+'">Aç'+ic("arrowR")+'</button></td></tr>';
+    return '<tr class="srow" data-act="tHastaAc" data-id="'+h.id+'" tabindex="0"><td class="hn">'+hno(h)+'</td><td><b>'+e(h.rumuz)+'</b>'+(h.dosya_no?'<br><small class="dn">Dosya: '+e(h.dosya_no)+'</small>':'')+'</td><td>'+e(h.afazi||"–")+'</td><td>'+(h.yas||"–")+'</td>'+
+      '<td>'+(h.son?tarih(h.son):"Henüz yok")+'</td><td>'+(h.basari==null?"–":basariCubuk(h.basari))+'</td><td class="ok2">'+ic("arrowR")+'</td></tr>';
   }).join("");
-  return baslik()+'<main class="box page"><div class="pn-head"><div><p class="eye">Terapist paneli</p><h1 class="fd">Merhaba, '+e(P.terapist.ad)+'</h1></div><button class="b fill" data-act="tYeniAc">'+ic("plus")+'Yeni hasta</button></div>'+bilgi()+
-    '<div class="kpis"><div class="kpi"><span>Hasta</span><b>'+hs.length+'</b></div><div class="kpi"><span>Son 7 günde çalışan</span><b>'+aktif+'</b></div><div class="kpi"><span>Ortalama başarı (30 gün, otomatik)</span><b>'+(ort==null?"–":"%"+ort)+'</b></div></div>'+
-    (hs.length?'<div class="pn-card"><div class="pn-filter" style="margin:0 0 12px"><label class="pn-f" for="ara">Ara</label><input id="ara" type="search" placeholder="Hasta no, rumuz ya da dosya no" value="'+e(P.ara||"")+'" style="flex:1;max-width:360px">'+(q&&!gs.length?'<span class="hintx">Eşleşen hasta yok.</span>':'')+'</div><div class="tw"><table class="pt pn-t"><thead><tr><th>Hasta No</th><th>Rumuz</th><th>Yaş</th><th>Afazi türü</th><th>Son çalışma</th><th>Oturum</th><th>Başarı (30 gün)*</th><th>Aktif ödev</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hintx">* Yalnızca sistemin otomatik puanladığı çalışmalar. Hastanın kendi değerlendirdiği sözlü çalışmalar hasta sayfasında ayrı gösterilir.</p></div>'
+  return baslik()+'<main class="box page"><div class="pn-head"><div><p class="eye">Terapist paneli</p><h1 class="fd">Hastalarım</h1></div><button class="b fill" data-act="tYeniAc">'+ic("plus")+'Yeni hasta</button></div>'+bilgi()+
+    (hs.length?'<div class="pn-card">'+(hs.length>6?'<div class="pn-filter" style="margin:0 0 12px"><label class="pn-f" for="ara">Ara</label><input id="ara" type="search" placeholder="Hasta no, rumuz ya da dosya no" value="'+e(P.ara||"")+'" style="flex:1;max-width:360px">'+(q&&!gs.length?'<span class="hintx">Eşleşen hasta yok.</span>':'')+'</div>':'')+
+      '<div class="tw"><table class="pt pn-t"><thead><tr><th>Hasta No</th><th>Rumuz</th><th>Afazi türü</th><th>Yaş</th><th>Son çalışma</th><th>Başarı (30 gün)</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'
       :'<div class="pn-card pn-empty"><b>Henüz hasta eklemediniz.</b><p>“Yeni hasta” ile rumuz, yaş ve afazi türünü girin. Sistem hastaya bir hasta numarası ve giriş kodu verir.</p><button class="b fill" data-act="tYeniAc">'+ic("plus")+'Yeni hasta</button></div>')+'</main>';
 }
 function basariCubuk(p){var r=p>=75?"#139A6B":p>=50?"#D98A06":"#E8604C";return '<span class="bar1"><i style="width:'+p+'%;background:'+r+'"></i></span> %'+p;}
@@ -100,35 +98,34 @@ function vTHasta(){
   var h=P.secili.hasta, sk=P.sekme;
   var tab=function(id,ad){return '<button class="'+(sk===id?"on":"")+'" data-act="tSekme" data-id="'+id+'">'+ad+'</button>';};
   var ic_=sk==="ilerleme"?ilerleme():sk==="atama"?atamaPanel():bilgiler();
-  return baslik()+'<main class="box page"><button class="b back2" data-act="tPanel">'+ic("arrowL")+'Hastalar</button>'+
-    '<div class="pn-head"><div><p class="eye">'+hno(h)+(h.dosya_no?" · Dosya "+e(h.dosya_no):"")+" · "+e(h.afazi||"")+(h.yas?" · "+h.yas+" yaş":"")+'</p><h1 class="fd">'+e(h.rumuz)+'</h1></div><div class="hb"><button class="b fill" data-act="seansBasla">'+ic("play")+'Seansta çalış</button><div class="kodk"><span>Giriş kodu</span><b>'+e(h.kod)+'</b></div></div></div>'+
-    '<div class="pn-tabs wide">'+tab("ilerleme","İlerleme")+tab("atama","Ödev atama")+tab("bilgi","Bilgiler")+'</div>'+bilgi()+ic_+'</main>';
+  return baslik()+'<main class="box page"><button class="b back2" data-act="tPanel">'+ic("arrowL")+'Hastalarım</button>'+
+    '<div class="pn-head"><div><p class="eye">'+hno(h)+(h.dosya_no?" · Dosya "+e(h.dosya_no):"")+" · "+e(h.afazi||"")+(h.yas?" · "+h.yas+" yaş":"")+'</p><h1 class="fd">'+e(h.rumuz)+'</h1></div><div class="kodk"><span>Giriş kodu</span><b>'+e(h.kod)+'</b></div></div>'+
+    '<div class="pn-tabs wide">'+tab("ilerleme","Sonuçlar")+tab("atama","Ödevler")+tab("bilgi","Bilgiler")+'</div>'+bilgi()+ic_+'</main>';
 }
-
 function ilerleme(){
   var ss=P.secili.sonuc.slice().reverse(), f=P.etkFiltre;
-  if(!ss.length) return '<div class="pn-card pn-empty"><b>Henüz sonuç yok.</b><p>Hasta kendisine atanan bir çalışmayı bitirdiğinde sonuçlar burada görünür.</p></div>';
+  if(!ss.length) return '<div class="pn-card pn-empty"><b>Henüz sonuç yok.</b><p>Hasta kendisine verilen bir ödevi bitirdiğinde sonuçlar burada görünür.</p></div>';
   var fs=f?ss.filter(function(s){return s.etkinlik===f;}):ss;
-  var topla=function(l){return l.reduce(function(o,s){o.n++;o.d+=s.d;o.e+=s.e;o.y+=s.y;o.yy+=s.yy;o.a+=s.alinan;o.b+=s.beklenen;o.sure+=s.sure_sn||0;return o;},{n:0,d:0,e:0,y:0,yy:0,a:0,b:0,sure:0});};
-  var top=topla(fs), ot=topla(fs.filter(function(s){return !s.oz;})), oz=topla(fs.filter(function(s){return s.oz;}));
   var etks=[];ss.forEach(function(s){if(etks.indexOf(s.etkinlik)<0)etks.push(s.etkinlik);});
+  var top=fs.reduce(function(o,s){o.a+=s.alinan;o.b+=s.beklenen;o.sure+=s.sure_sn||0;return o;},{a:0,b:0,sure:0});
+  // çalışma + seviye özeti
+  var oz={},sira=[];fs.forEach(function(s){var k=s.etkinlik+"|"+s.seviye;if(!oz[k]){oz[k]={n:0,a:0,b:0,son:null};sira.push(k);}oz[k].n++;oz[k].a+=s.alinan;oz[k].b+=s.beklenen;oz[k].son=s;});
+  var ozet=sira.map(function(k){var o=oz[k],p=k.split("|");return '<tr><td><span class="dot" style="'+alanRenk(p[0])+'"></span>'+e(etkAd(p[0]))+'</td><td>'+A.LVAD[p[1]]+'</td><td>'+o.n+'</td><td>'+(o.son.d+o.son.e)+' / '+o.son.madde+'</td><td><b>'+(o.b?"%"+yuzde(o.a,o.b):"–")+'</b></td></tr>';}).join("");
+  var son=fs.slice().reverse().slice(0,60).map(function(s){var ac=P.acikSonuc===s.id;
+    return '<tr class="srow'+(ac?" ac":"")+'" data-act="sonucAc" data-id="'+s.id+'" tabindex="0"><td>'+tarih(s.tarih,true)+'</td><td><span class="dot" style="'+alanRenk(s.etkinlik)+'"></span>'+e(etkAd(s.etkinlik))+(s.oz?' <span class="etk oz" title="Sözlü ya da yazılı cevapları hasta kendisi işaretledi">kendi işaretledi</span>':'')+'</td><td>'+A.LVAD[s.seviye]+'</td><td>'+(s.d+s.e)+' / '+s.madde+'</td><td><b>'+(s.beklenen?"%"+yuzde(s.alinan,s.beklenen):"–")+'</b></td><td>'+(s.sure_sn?sure(s.sure_sn):"–")+'</td><td class="ok2">'+(ac?"▲":"▼")+'</td></tr>'+
+      (ac?'<tr class="sdet"><td colspan="7">'+maddeler(s)+'</td></tr>':'');}).join("");
   var secim='<label class="pn-f" for="efil">Çalışma</label><select id="efil" data-ch="etkFiltre"><option value="">Tümü</option>'+etks.map(function(x){return '<option value="'+x+'"'+(x===f?" selected":"")+'>'+e(etkAd(x))+'</option>';}).join("")+'</select>';
-  var son=fs.slice().reverse().slice(0,60).map(function(s){var y=yuzde(s.alinan,s.beklenen),ac=P.acikSonuc===s.id;
-    return '<tr class="srow'+(ac?" ac":"")+'" data-act="sonucAc" data-id="'+s.id+'" tabindex="0"><td>'+tarih(s.tarih,true)+'</td><td><span class="dot" style="'+alanRenk(s.etkinlik)+'"></span>'+e(etkAd(s.etkinlik))+'</td><td>'+A.LVAD[s.seviye]+'</td><td>'+s.d+'</td><td>'+s.e+'</td><td>'+s.y+'</td><td>'+s.yy+'</td><td><b>'+(y==null?"–":"%"+y)+'</b></td><td>'+(s.kaynak==="terapist"?'<span class="etk tr">Terapist (seans)</span>':s.oz?'<span class="etk oz">Hasta kendisi</span>':s.beklenen?'<span class="etk ot">Otomatik (ev)</span>':'<span class="etk">Puansız</span>')+'</td><td>'+(s.sure_sn?sure(s.sure_sn):"–")+'</td><td class="ok2">'+(ac?"▲":"▼")+'</td></tr>'+
-      (ac?'<tr class="sdet"><td colspan="11">'+maddeler(s)+'</td></tr>':'');}).join("");
-  var kp=function(ad,o){return '<div class="kpi"><span>'+ad+'</span><b>'+(o.b?"%"+yuzde(o.a,o.b):"–")+'</b><small>'+o.n+' oturum</small></div>';};
-  return '<div class="pn-filter">'+secim+'<span class="sp"></span><button class="b line sm" data-act="csvOturum">'+ic("list")+'Excel’e aktar</button><button class="b line sm" data-act="csvMadde">Madde ayrıntısı (Excel)</button><button class="b line sm" data-act="yazdir">Yazdır / PDF</button></div>'+
-    '<div class="kpis">'+kp("Başarı · otomatik ya da terapist puanlı",ot)+kp("Başarı · hastanın kendi değerlendirmesi",oz)+'<div class="kpi"><span>Doğru / Eksik / Yanlış / Yanıtsız</span><b class="sm">'+top.d+' / '+top.e+' / '+top.y+' / '+top.yy+'</b></div><div class="kpi"><span>Etkin çalışma süresi</span><b>'+sure(top.sure)+'</b></div></div>'+
-    (oz.n?'<p class="uyari">Sözlü çalışmalarda (ör. Resim Adlandırma, Tekrarlama) sonucu hasta kendisi işaretler. Afazili hastalar hatalarını her zaman fark edemez; bu sonuçları seansta kontrol edin.</p>':'')+
-    '<div class="charts"><div class="pn-card"><h3 class="fd">Başarı yüzdesi, oturum oturum</h3>'+cizgi(fs)+'<p class="hintx">Dolu nokta: otomatik ya da terapist puanlı. Boş kare: hastanın kendi değerlendirmesi.</p></div><div class="pn-card"><h3 class="fd">Çalışma ve seviyeye göre cevaplar</h3>'+yigin(fs)+'</div></div>'+
-    '<div class="pn-card"><h3 class="fd">Oturumlar</h3><p class="hintx">Madde madde görmek için bir oturuma dokunun.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Tarih</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Eksik</th><th>Yanlış</th><th>Yanıtsız</th><th>Başarı</th><th>Puanlama</th><th>Süre</th><th></th></tr></thead><tbody>'+son+'</tbody></table></div>'+
-    '<p class="hintx">Başarı = (Doğru × 2 + Eksik × 1) / (Madde × 2). İpucuyla ya da ikinci denemede bulunan cevaplar Eksik, atlanan maddeler Yanıtsız sayılır. Süre yalnızca etkin çalışma süresidir.</p></div>';
+  return '<div class="pn-filter">'+secim+'<span class="sp" aria-hidden="true"></span><button class="b line sm" data-act="csvOturum">'+ic("list")+'Excel’e aktar</button></div>'+
+    '<p class="ozet1"><b>'+fs.length+'</b> çalışma · ortalama başarı <b>'+(top.b?"%"+yuzde(top.a,top.b):"–")+'</b> · toplam <b>'+sure(top.sure)+'</b></p>'+
+    '<div class="pn-card"><h3 class="fd">Başarı, çalışma çalışma</h3>'+cizgi(fs)+'</div>'+
+    '<div class="pn-card"><h3 class="fd">Çalışmalara göre</h3><div class="tw"><table class="pt pn-t"><thead><tr><th>Çalışma</th><th>Seviye</th><th>Kaç kez</th><th>Son sonuç</th><th>Ortalama başarı</th></tr></thead><tbody>'+ozet+'</tbody></table></div></div>'+
+    '<div class="pn-card"><h3 class="fd">Tüm çalışmalar</h3><p class="hintx">Soru soru görmek için bir satıra dokunun. “Yardımla doğru”: ipucu kullanarak ya da ikinci denemede bulunan cevap. “Kendi işaretledi”: sözlü ya da yazılı cevabı hasta kendisi doğru/yanlış diye işaretledi.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Tarih</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Başarı</th><th>Süre</th><th></th></tr></thead><tbody>'+son+'</tbody></table></div></div>';
 }
 function maddeler(s){
   var a=s.ayrinti||[];
-  if(!a.length) return '<p class="hintx">Bu oturum için madde ayrıntısı yok.</p>';
-  var ad={D:"Doğru",E:"Eksik",Y:"Yanlış",YY:"Yanıtsız"};
-  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"Puansız")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+(m.oz&&m.p?'<span class="mi">hasta işaretledi</span>':'')+'</li>';}).join("")+'</ol>';
+  if(!a.length) return '<p class="hintx">Bu çalışma için soru ayrıntısı yok.</p>';
+  var ad={D:"Doğru",E:"Yardımla doğru",Y:"Yanlış",YY:"Boş geçti"};
+  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"–")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+'</li>';}).join("")+'</ol>';
 }
 /* Başarı yüzdesi çizgi grafiği (SVG) */
 function cizgi(ss){
@@ -144,18 +141,6 @@ function cizgi(ss){
     return s.oz?'<rect x="'+(q[0]-r)+'" y="'+(q[1]-r)+'" width="'+2*r+'" height="'+2*r+'" class="gdo">'+t+'</rect>':'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" class="gd">'+t+'</circle>';}).join("");
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Oturumlara göre başarı yüzdesi">'+grid+'<path d="'+area+'" class="ga"/><path d="'+path+'" class="gp"/>'+dots+lbl+'</svg>';
 }
-/* Çalışma + seviye bazında yığılmış çubuk grafik (SVG) */
-function yigin(ss){
-  var g={},sira=[];ss.forEach(function(s){var k=s.etkinlik+"|"+s.seviye;if(!g[k]){g[k]={d:0,e:0,y:0,yy:0};sira.push(k);}g[k].d+=s.d;g[k].e+=s.e;g[k].y+=s.y;g[k].yy+=s.yy;});
-  sira=sira.slice(-8);
-  var W=640,rowH=34,L=210,R=56,H=sira.length*rowH+30,RN=[["d","#139A6B","Doğru"],["e","#E9A23B","Eksik"],["y","#E8604C","Yanlış"],["yy","#B8C2CF","Yanıtsız"]];
-  var bars=sira.map(function(k,i){var v=g[k],t=v.d+v.e+v.y+v.yy||1,x=L,yy=i*rowH+4,p=k.split("|");
-    var seg=RN.map(function(r){var w=(W-L-R)*v[r[0]]/t;var o='<rect x="'+x.toFixed(1)+'" y="'+yy+'" width="'+Math.max(0,w-1).toFixed(1)+'" height="22" rx="4" fill="'+r[1]+'"><title>'+r[2]+": "+v[r[0]]+'</title></rect>';x+=w;return o;}).join("");
-    return '<text x="'+(L-10)+'" y="'+(yy+16)+'" class="gt" text-anchor="end">'+e(etkAd(p[0]).slice(0,22))+" · "+A.LVAD[p[1]]+'</text>'+seg+'<text x="'+(W-R+8)+'" y="'+(yy+16)+'" class="gt">%'+Math.round(100*(v.d*2+v.e)/(2*t))+'</text>';}).join("");
-  var leg=RN.map(function(r,i){return '<rect x="'+(L+i*96)+'" y="'+(H-16)+'" width="12" height="12" rx="3" fill="'+r[1]+'"/><text x="'+(L+i*96+18)+'" y="'+(H-6)+'" class="gt">'+r[2]+'</text>';}).join("");
-  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Çalışma ve seviyeye göre cevap dağılımı">'+bars+leg+'</svg>';
-}
-
 function atamaPanel(){
   var at={};P.atama.forEach(function(a){at[a.etkinlik]=a;});
   var bitis=P.atama.length&&P.atama[0].bitis?P.atama[0].bitis:"", ilerle=P.atama.some(function(a){return a.ilerle;});
@@ -163,12 +148,12 @@ function atamaPanel(){
   var list=gr.map(function(g){
     var es=A.ETK.filter(function(x){return x.alan===g.k;});
     return '<div class="sect" style="'+A.renk(g.k)+'"><div class="sh"><span class="sk">'+ic(A.BIK[g.k])+'</span><div><h2 class="fd">'+e(A.kisa(g.ad))+'</h2></div></div><div class="arows">'+
-      es.map(function(x){var a=at[x.id],n=A.sayi(x),az=x.foto&&n&&n<60,soz=sozlu(x.id);return '<div class="arow'+(a?" on":"")+'"><label class="chk" for="a_'+x.id+'"><input type="checkbox" id="a_'+x.id+'" data-et="'+x.id+'"'+(a?" checked":"")+(n?"":" disabled")+'> <span><b>'+e(x.ad)+'</b>'+(n?'':' <small>(fotoğraf bekliyor)</small>')+(az?'<small class="wn">Şimdilik yalnızca '+n+' fotoğraflı madde var; hasta aynı fotoğrafları sık görür.</small>':'')+(soz==="serbest"?'<small class="wn">Evde ölçülemez: hasta yalnızca “Cevapladım”a basar. Seansta kullanın.</small>':soz==="oz"?'<small class="in">Sonucu hasta kendisi işaretler.</small>':'')+'</span></label>'+
+      es.map(function(x){var a=at[x.id],n=A.hazir(x);return '<div class="arow'+(a?" on":"")+'"><label class="chk" for="a_'+x.id+'"><input type="checkbox" id="a_'+x.id+'" data-et="'+x.id+'"'+(a?" checked":"")+(n?"":" disabled")+'> <span><b>'+e(x.ad)+'</b>'+(n?'':' <small>(fotoğraflar hazırlanıyor)</small>')+'</span></label>'+
         (a&&a.simdi&&a.simdi!==a.seviye?'<span class="simdi">Şu an: '+A.LVAD[a.simdi]+'</span>':'')+'<select id="s_'+x.id+'" aria-label="'+e(x.ad)+' seviyesi">'+A.LV.map(function(l){return '<option value="'+l+'"'+(a&&a.seviye===l?" selected":"")+'>'+A.LVAD[l]+'</option>';}).join("")+'</select></div>';}).join("")+'</div></div>';
   }).join("");
-  return '<div class="pn-card"><h3 class="fd">Bu hasta ne görsün?</h3><p class="sub">İşaretlediğiniz çalışmalar hastanın ekranında büyük kartlar olarak görünür; diğerleri gizlenir. Her biri için seviyeyi seçin.</p>'+
+  return '<div class="pn-card"><h3 class="fd">Bu hasta ne görsün?</h3><p class="sub">İşaretlediğiniz çalışmalar hastanın ekranında görünür; diğerleri gizlenir. Her çalışmada 30 soru vardır.</p>'+
     '<div class="pn-filter"><label class="pn-f" for="a_bitis">Son gün (isteğe bağlı)</label><input type="date" id="a_bitis" value="'+e(bitis)+'"><button class="b line sm" data-act="hafta">Bu hafta</button><button class="b line sm" data-act="bitisSil">Süresiz</button></div>'+
-    '<label class="chk" for="a_ilerle" style="margin-top:14px"><input type="checkbox" id="a_ilerle"'+(ilerle?" checked":"")+'> Hasta bir seviyeyi %80 ve üstü başarıyla bitirince sonraki oturumda bir üst seviyeye geçsin (en çok Zor). Yalnızca sistemin otomatik puanladığı çalışmalarda geçerlidir.</label></div>'+
+    '<label class="chk" for="a_ilerle" style="margin-top:14px"><input type="checkbox" id="a_ilerle"'+(ilerle?" checked":"")+'> Hasta bir seviyeyi %80 ve üstü başarıyla bitirince sonraki oturumda bir üst seviyeye geçsin (en çok Zor).</label></div>'+
     list+'<div class="savebar"><button class="b fill lg" data-act="atamaKaydet">Ödevleri kaydet</button></div>';
 }
 function bilgiler(){
@@ -180,13 +165,6 @@ function bilgiler(){
     '<div class="ctrl" style="justify-content:flex-start"><button class="b line" data-act="kopyala" data-id="'+e(h.kod)+'">Kopyala</button><button class="b line" data-act="kodYenile">Yeni kod oluştur</button></div></div>'+
     '<div class="pn-card pn-narrow2 tehlike"><h3 class="fd">Hastayı sil</h3><p class="sub">Hasta, atanan çalışmalar ve bütün sonuçlar kalıcı olarak silinir.</p>'+
     (P.onay==="sil"?'<div class="ctrl" style="justify-content:flex-start"><span class="hint">Emin misiniz? Bu işlem geri alınamaz.</span><button class="b del" data-act="hastaSil">Evet, kalıcı olarak sil</button><button class="b line" data-act="silVazgec">Vazgeç</button></div>':'<button class="b line del2" data-act="silSor">Hastayı sil</button>')+'</div>';
-}
-
-/* Çalışmanın evde nasıl puanlandığı: "oto" seçmeli, "oz" hasta işaretler, "serbest" puanlanmaz */
-function sozlu(id){
-  var t=window.AfaziTest, l=t.pool("kolay",null,id); if(!l.length) return "oto";
-  var g=l.filter(function(i){return i.tip==="goster";}); if(!g.length) return "oto";
-  return g.every(function(i){return i.serbest;})?"serbest":"oz";
 }
 
 /* ---------- Terapist: hesabım ---------- */
@@ -208,16 +186,30 @@ function vHGiris(){
     '<button class="b fill lg" type="submit">Giriş</button></form></div></main>';
 }
 function vHOda(){
-  var as=P.atama.map(function(a){var x=A.etkOf(a.etkinlik);if(!x)return "";var n=x?A.AfaziTest.pool(a.seviye,null,x.id).length:0;
+  var as=P.atama.map(function(a){var x=A.etkOf(a.etkinlik);if(!x)return "";var n=A.AfaziTest.pool(a.seviye,null,x.id).length>=30;
     return '<button class="hk" style="'+A.renk(x.alan)+'" data-act="hBasla" data-id="'+x.id+'|'+a.seviye+'"'+(n?"":" disabled")+'><span class="hki">'+ic(x.ik||A.BIK[x.alan])+'</span><span class="hkt"><b>'+e(x.ad)+'</b><span>'+e(x.ac)+'</span></span><span class="hkb">'+(n?ic("play")+"Başla":"Hazırlanıyor")+'</span></button>';}).join("");
   return A.header()+'<main class="box page hasta-oda"><h1 class="fd">Merhaba'+(P.hasta&&P.hasta.rumuz?", "+e(P.hasta.rumuz):"")+'</h1><p class="lead2">Bugün çalışmak istediğiniz karta dokunun.</p>'+
-    (as?'<div class="hks">'+as+'</div>':'<div class="pn-card pn-empty"><b>Şu an size atanmış çalışma yok.</b><p>Terapistiniz çalışma eklediğinde burada görünecek.</p></div>')+
-    '<button class="link hc" data-act="hCikis">Çıkış</button></main>';
+    (as?'<div class="hks">'+as+'</div>':'<div class="pn-card pn-empty"><b>Şu an size verilmiş ödev yok.</b><p>Terapistiniz ödev eklediğinde burada görünecek.</p></div>')+
+    istatistik()+'<button class="link hc" data-act="hCikis">Çıkış</button></main>';
+}
+/* Hastanın kendi ilerlemesi: sade, büyük yazılı */
+function istatistik(){
+  var g=P.gecmis||[]; if(!g.length) return '';
+  var hafta=g.filter(function(s){return Date.now()-new Date(s.tarih)<7*864e5;}).length;
+  var by={},sira=[];g.forEach(function(s){if(!by[s.etkinlik]){by[s.etkinlik]=[];sira.push(s.etkinlik);}by[s.etkinlik].push(s);});
+  var kartlar=sira.map(function(id){var l=by[id].slice(0,8).reverse(),son=l[l.length-1],x=A.etkOf(id);if(!x)return "";
+    var bars=l.map(function(s){var p=s.madde?Math.round(100*(s.d+s.e)/s.madde):0;return '<i style="height:'+Math.max(6,p)+'%" title="'+tarih(s.tarih)+': '+(s.d+s.e)+' / '+s.madde+'"></i>';}).join("");
+    return '<div class="ist" style="'+A.renk(x.alan)+'"><div class="it"><b>'+e(x.ad)+'</b><span>Son çalışma: <b>'+(son.d+son.e)+' / '+son.madde+'</b> doğru</span><span>'+by[id].length+' kez çalıştınız</span></div><div class="ib" aria-hidden="true">'+bars+'</div></div>';}).join("");
+  return '<section class="ilerlemem"><h2 class="fd">İlerlemem</h2><div class="isay"><div><b>'+hafta+'</b><span>bu hafta</span></div><div><b>'+g.length+'</b><span>toplam çalışma</span></div></div>'+kartlar+'</section>';
 }
 function vHBitis(){
-  return A.header()+'<main class="box page hasta-oda"><div class="pn-card pn-empty tebrik"><span class="yildiz">★</span><h1 class="fd">Tebrikler!</h1><p class="lead2">Çalışmayı tamamladınız.</p><button class="b fill lg" data-act="hastaOda">Ana ekrana dön</button></div></main>';
+  var s=P.sonSonuc, onceki=s&&(P.gecmis||[]).filter(function(x){return x.etkinlik===s.etkinlik;})[0];
+  var dogru=s?s.d+s.e:0, ond=onceki?onceki.d+onceki.e:null;
+  var kars=onceki?(dogru>ond?'<p class="lead2 iyi">Geçen seferden '+(dogru-ond)+' doğru fazla. Harika!</p>':dogru===ond?'<p class="lead2">Geçen seferle aynı. Böyle devam!</p>':'<p class="lead2">Geçen sefer '+ond+' doğru yapmıştınız. Tekrar ettikçe kolaylaşacak.</p>'):'';
+  return A.header()+'<main class="box page hasta-oda"><div class="pn-card pn-empty tebrik"><span class="yildiz">★</span><h1 class="fd">Tebrikler!</h1>'+
+    (s?'<p class="skor"><b>'+dogru+'</b> / '+s.madde+'</p><p class="lead2">soruyu doğru yaptınız.</p>'+kars:'<p class="lead2">Çalışmayı tamamladınız.</p>')+
+    '<button class="b fill lg" data-act="hastaOda">Ana ekrana dön</button></div></main>';
 }
-
 /* ---------- Veri yükleme ---------- */
 function filtreli(){var ss=P.secili.sonuc.slice().reverse();return P.etkFiltre?ss.filter(function(s){return s.etkinlik===P.etkFiltre;}):ss;}
 function kaynakAd(s){return s.kaynak==="terapist"?"Terapist (seans)":s.oz?"Hasta kendisi":s.beklenen?"Otomatik (ev)":"Puansız";}
@@ -262,7 +254,7 @@ var ACT={
     if(S.view==="oturum"&&!S.bitti&&!S.cikTamam){S.cikSor=true;A.render();return;}
     S.cikTamam=false;
     if(S.view==="oturum"&&!S.bitti&&Object.keys(S.puan).length) A.ACT._bitirSessiz();
-    hastaGetir().then(function(){S.hastaModu=true;S.panel=false;A.go("hastaOda");});},
+    (P.bekleyen||Promise.resolve()).then(hastaGetir).then(function(){S.hastaModu=true;S.panel=false;A.go("hastaOda");});},
   cikVazgec:function(){A.S.cikSor=false;A.render();},
   cikEvet:function(){var S=A.S;S.cikSor=false;S.cikTamam=true;A.ACT.hastaOda();},
   seansBasla:function(){var S=A.S,h=P.secili.hasta;temizle();S.seans={id:h.id,etiket:hno(h)+" "+h.rumuz};S.seansKayit=false;S.panel=false;S.hastaModu=false;A.go("testler");},
@@ -279,7 +271,7 @@ var ACT={
   yazdir:function(){window.print();},
   hCikis:function(){api("POST","/api/hasta",{islem:"cikis"}).then(function(){P.hasta=null;A.S.hastaModu=false;A.go("tanitim");try{history.replaceState(null,"","#");}catch(x){}});}
 };
-function hastaGetir(){return api("GET","/api/hasta").then(function(j){P.hasta=j.hasta||null;P.atama=j.atama||[];});}
+function hastaGetir(){return api("GET","/api/hasta").then(function(j){P.hasta=j.hasta||null;P.atama=j.atama||[];P.gecmis=j.gecmis||[];});}
 
 /* Form gönderimleri */
 document.addEventListener("submit",function(ev){
@@ -309,7 +301,7 @@ document.addEventListener("input",function(ev){if(ev.target&&ev.target.id==="h_k
 
 window.AfaziPanel={
   baslik:baslik,
-  sonucGonder:function(v){v.islem="sonuc";return api("POST","/api/hasta",v);},
+  sonucGonder:function(v){v.islem="sonuc";P.sonSonuc={etkinlik:v.etkinlik,d:v.d,e:v.e,madde:v.madde};P.bekleyen=api("POST","/api/hasta",v);return P.bekleyen;},
   seansGonder:function(hid,v){v.islem="seans";P.bekleyen=api("POST","/api/hastalar?id="+hid,v);return P.bekleyen;},
   baslat:function(){
     A=window.AfaziApp; A.AfaziTest=window.AfaziTest;
@@ -324,7 +316,7 @@ window.AfaziPanel={
       var t=r[0],hs=r[1];
       A.S.api=!t.hata&&!hs.hata;
       if(!A.S.api){A.render();return;}
-      P.terapist=t.terapist; P.kayitKoduGerekli=!!t.kayitKoduGerekli; P.hasta=hs.hasta; P.atama=hs.atama||[];
+      P.terapist=t.terapist; P.kayitKoduGerekli=!!t.kayitKoduGerekli; P.hasta=hs.hasta; P.atama=hs.atama||[]; P.gecmis=hs.gecmis||[];
       if(h==="terapist"){ACT.tGirisAc();return;}
       if(h==="hasta"||P.hasta){A.S.hastaModu=true;A.go(P.hasta?"hastaOda":"hGiris");return;}
       A.render();

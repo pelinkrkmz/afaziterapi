@@ -498,7 +498,7 @@ td.hn{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:va
 small.dn{color:var(--muted);font-weight:600}
 .hb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .simdi{font-size:12px;font-weight:800;color:#075985;background:#E0F2FE;padding:3px 8px;border-radius:999px;white-space:nowrap}
-.pn-filter .sp{flex:1}
+.pn-filter .sp{flex:1;display:block;background:none!important;border:0!important;padding:0!important;min-height:0!important;height:0}
 .acts.c{justify-content:center;display:flex;margin-top:22px}
 @media print{
   .top,.pn-tabs,.pn-filter,.back2,.hb .b,.savebar,.seansbar,.ok2,.hintx,.uyari,.pn-ok,.pn-err{display:none!important}
@@ -506,6 +506,23 @@ small.dn{color:var(--muted);font-weight:600}
   .pn-card,.kpi{box-shadow:none!important;break-inside:avoid}
   .page{padding-top:0!important}
 }
+
+.ozet1{margin-top:16px;font-size:17px;color:var(--soft);font-weight:600}.ozet1 b{color:var(--head)}
+.ilerlemem{margin-top:40px}
+.ilerlemem h2{font-size:28px;color:var(--head)}
+.isay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.isay div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.isay b{display:block;font-size:44px;font-weight:900;color:var(--teal800);line-height:1}
+.isay span{font-size:18px;font-weight:700;color:var(--soft)}
+.ist{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:16px 18px;margin-top:12px}
+.ist .it{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ist .it>b{font-size:21px;color:var(--head)}
+.ist .it span{font-size:17px;color:var(--soft);font-weight:600}
+.ist .ib{display:flex;align-items:flex-end;gap:5px;height:64px;width:150px;flex:none}
+.ist .ib i{flex:1;background:var(--c);border-radius:5px 5px 2px 2px;opacity:.85;min-height:6px}
+@media(max-width:520px){.ist{flex-direction:column;align-items:stretch}.ist .ib{width:100%;height:56px}}
+.skor{font-size:30px;font-weight:800;color:var(--soft);margin-top:10px}.skor b{font-size:64px;color:var(--teal800)}
+.lead2.iyi{color:#05603A;font-weight:800}
 /* Hasta */
 .top.hs .box{justify-content:center}
 .hasta-g{text-align:center;padding:36px 28px}
