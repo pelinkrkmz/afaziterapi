@@ -236,6 +236,18 @@ function otoPuan(k){var p=S.puan[S.i]; if(!p||p.oto||!p.k) S.puan[S.i]={k:k,oto:
 function kapat(){
   var it=S.items[S.i], p=S.puan[S.i];
   if((!p||!p.k)&&it.tip!=="goster") S.puan[S.i]={k:(S.gosterildi||S.deneme||Object.keys(S.yanlis).length)?"Y":"YY",oto:true,mod:p&&p.mod};
+  // Hasta modunda atlanan sözlü madde de "Yanıtsız" sayılır; serbest maddeler puanlanmaz.
+  else if(S.hastaModu&&(!p||!p.k)&&it.tip==="goster"&&!it.serbest) S.puan[S.i]={k:"YY",oz:true,atla:true,ip:S.ipucu};
+}
+/* Etkin çalışma süresi: iki dokunuş arası en çok 2 dakika sayılır, ekran açık bırakıldığında süre şişmez. */
+function aktif(){var n=Date.now();if(S.sonEtk)S.aktifMs+=Math.min(n-S.sonEtk,120000);S.sonEtk=n;}
+/* Hasta modunda sonucu terapiste gönderir; yarim=true ise yalnızca geçilen maddeler gönderilir. */
+function hastaGonder(yarim){
+  aktif(); var o=ozet(),e=etk(),oz=0,ay=[];
+  S.items.forEach(function(it,i){var p=S.puan[i];if(yarim&&!p)return;p=p||{};if(p.oz&&p.k)oz++;ay.push({m:maddeOzet(it),p:p.k||null,i:p.ip||0,oz:!!p.oz&&!p.atla});});
+  if(yarim&&!o.n&&!ay.length) return;
+  window.AfaziPanel&&window.AfaziPanel.sonucGonder({etkinlik:e.id,seviye:S.lv,madde:yarim?ay.length:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,oz:oz,sure:Math.round(S.aktifMs/1000),ayrinti:ay});
+  S.bitti=true;
 }
 function puanPaneli(it){
   var p=S.puan[S.i]||{}, h='<div class="skor"><div class="sg"><span class="sl">Terapist</span>';
@@ -526,17 +538,13 @@ function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
 function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;}
 function basla(l,keep){
   var p=pool(l,S.kat); if(!p.length) return;
-  S.lv=l; S.items=S.karisik?shuffle(p):p; S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); sifirla();
+  S.lv=l; S.items=S.karisik?shuffle(p):p; S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); S.aktifMs=0; S.sonEtk=Date.now(); sifirla();
   if(keep){S.view="oturum";render();} else go("oturum");
 }
 function maddeOzet(it){return String(it.soru||it.metin||it.bosluk||it.oku||it.buyuk||it.dinle||it.kelime||it.cevap||it.tam||"").slice(0,80);}
 function bitir(){
   var o=ozet(),e=etk();
-  if(S.hastaModu&&!S.bitti){
-    var ay=S.items.map(function(it,i){var p=S.puan[i]||{};return {m:maddeOzet(it),p:p.k||null,i:p.ip||0,oz:!!p.oz};});
-    window.AfaziPanel&&window.AfaziPanel.sonucGonder({etkinlik:e.id,seviye:S.lv,madde:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,sure:Math.round((Date.now()-(S.basZaman||Date.now()))/1000),ayrinti:ay});
-    S.bitti=true; go("hastaBitis"); return;
-  }
+  if(S.hastaModu&&!S.bitti){hastaGonder(false); go("hastaBitis"); return;}
   if(!S.bitti&&o.n){S.kayit.push({saat:new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}),ad:e.ad,alan:e.alan,alt:e.alt||"",lv:S.lv,beklenen:o.beklenen,alinan:o.alinan,D:o.D,E:o.E,Y:o.Y,YY:o.YY});}
   S.bitti=true; go("bitis");
 }
@@ -594,16 +602,18 @@ var ACT={
   sonraki:function(){kapat();S.tamam[S.i]=1;if(S.i<S.items.length-1){S.i++;sifirla();render();}else bitir();}
 };
 app.addEventListener("click",function(ev){
+  if(S.view==="oturum") aktif();
   var b=ev.target.closest("[data-act]"); if(!b||b.disabled) return;
   var f=ACT[b.getAttribute("data-act")]; if(f) f(b.getAttribute("data-id"));
 });
 app.addEventListener("change",function(ev){if(ev.target.id==="karisik") S.karisik=ev.target.checked;});
 document.addEventListener("keydown",function(ev){
   if(S.view!=="oturum") return;
+  aktif();
   if(ev.key==="ArrowRight"){ACT.sonraki();}
   else if(ev.key==="ArrowLeft"){ACT.onceki();}
 });
 window.AfaziTest={pool:pool,ETK:ETK,BOLUM:BOLUM,S:S};
-window.AfaziApp={S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
+window.AfaziApp={hastaGonder:hastaGonder,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
 if(window.AfaziPanel) window.AfaziPanel.baslat(); else render();
 })();

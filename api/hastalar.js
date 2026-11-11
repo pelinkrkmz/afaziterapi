@@ -13,15 +13,15 @@ export default sarmala(async (req, res) => {
     const r = await sorgu(`SELECT h.id, h.rumuz, h.yas, h.afazi, h.kod, h.olusturma,
         (SELECT max(tarih) FROM sonuc s WHERE s.hasta_id=h.id) AS son,
         (SELECT count(*)::int FROM sonuc s WHERE s.hasta_id=h.id) AS oturum,
-        (SELECT CASE WHEN sum(beklenen)>0 THEN round(100.0*sum(alinan)/sum(beklenen))::int END FROM sonuc s WHERE s.hasta_id=h.id AND s.tarih > now() - interval '30 days') AS basari,
+        (SELECT CASE WHEN sum(beklenen)>0 THEN round(100.0*sum(alinan)/sum(beklenen))::int END FROM sonuc s WHERE s.hasta_id=h.id AND s.oz=0 AND s.tarih > now() - interval '30 days') AS basari,
         (SELECT count(*)::int FROM atama a WHERE a.hasta_id=h.id AND (a.bitis IS NULL OR a.bitis >= current_date)) AS atama
       FROM hasta h WHERE h.terapist_id=$1 ORDER BY h.rumuz`, [tid]);
     return yanit(res, 200, { hastalar: r, afaziTurleri: AFAZI });
   }
   if (req.method === "GET" && hid) {
     const h = await sahip(tid, hid); if (!h) return hata(res, 404, "Hasta bulunamadı.");
-    const atama = await sorgu("SELECT etkinlik, seviye, to_char(bitis,'YYYY-MM-DD') AS bitis FROM atama WHERE hasta_id=$1", [hid]);
-    const sonuc = await sorgu(`SELECT id, etkinlik, seviye, madde, d, e, y, yy, alinan, beklenen, sure_sn, tarih, ayrinti
+    const atama = await sorgu("SELECT etkinlik, seviye, ilerle, to_char(bitis,'YYYY-MM-DD') AS bitis FROM atama WHERE hasta_id=$1", [hid]);
+    const sonuc = await sorgu(`SELECT id, etkinlik, seviye, madde, d, e, y, yy, alinan, beklenen, sure_sn, tarih, ayrinti, oz
       FROM sonuc WHERE hasta_id=$1 ORDER BY tarih DESC LIMIT 500`, [hid]);
     return yanit(res, 200, { hasta: { id: h.id, rumuz: h.rumuz, yas: h.yas, afazi: h.afazi, kod: h.kod, olusturma: h.olusturma }, atama, sonuc, afaziTurleri: AFAZI });
   }
@@ -47,7 +47,7 @@ export default sarmala(async (req, res) => {
       const liste = Array.isArray(g.atama) ? g.atama.slice(0, 60) : [];
       for (const a of liste) if (!ETKINLIKLER.has(a.etkinlik) || !SEVIYELER.has(a.seviye) || (a.bitis && !/^\d{4}-\d{2}-\d{2}$/.test(a.bitis))) return hata(res, 400, "Geçersiz atama.");
       await sorgu("DELETE FROM atama WHERE hasta_id=$1", [hid]);
-      for (const a of liste) await sorgu("INSERT INTO atama (hasta_id, etkinlik, seviye, bitis) VALUES ($1,$2,$3,$4)", [hid, a.etkinlik, a.seviye, a.bitis || null]);
+      for (const a of liste) await sorgu("INSERT INTO atama (hasta_id, etkinlik, seviye, bitis, ilerle) VALUES ($1,$2,$3,$4,$5)", [hid, a.etkinlik, a.seviye, a.bitis || null, !!a.ilerle]);
       return yanit(res, 200, { tamam: true });
     }
     const rumuz = metin(g.rumuz, 40), yas = g.yas ? parseInt(g.yas, 10) : null, afazi = AFAZI.includes(g.afazi) ? g.afazi : h.afazi;

@@ -3,13 +3,31 @@ import { sarmala, sorgu, govde, yanit, hata, oturumAc, oturumKapat, terapistOtur
 
 export default sarmala(async (req, res) => {
   if (req.method === "GET") {
-    const o = terapistOturum(req); if (!o) return yanit(res, 200, { terapist: null });
+    const o = terapistOturum(req); if (!o) return yanit(res, 200, { terapist: null, kayitKoduGerekli: !!process.env.KAYIT_KODU });
     const r = await sorgu("SELECT id, ad, eposta FROM terapist WHERE id=$1", [o.tid]);
-    return yanit(res, 200, { terapist: r[0] || null });
+    return yanit(res, 200, { terapist: r[0] || null, kayitKoduGerekli: !!process.env.KAYIT_KODU });
   }
   if (req.method !== "POST") return hata(res, 405, "Desteklenmeyen istek");
   const g = await govde(req); const islem = g.islem;
   if (islem === "cikis") return yanit(res, 200, { tamam: true }, [oturumKapat("at_t")]);
+
+  // Oturum gerektiren hesap işlemleri: şifre değiştirme, hesabı silme
+  if (islem === "sifre" || islem === "hesapSil") {
+    const o = terapistOturum(req); if (!o) return hata(res, 401, "Oturum kapandı. Tekrar giriş yapın.");
+    const ip = ipAl(req);
+    if (await denemeSiniri("t:" + ip, 20, 15)) return hata(res, 429, "Çok fazla deneme yapıldı. 15 dakika sonra tekrar deneyin.");
+    const r = await sorgu("SELECT * FROM terapist WHERE id=$1", [o.tid]); const t = r[0];
+    if (!t) return hata(res, 401, "Hesap bulunamadı.");
+    if (!sifreDogru(String(g.sifre || ""), t.sifre)) { await denemeYaz("t:" + ip); return hata(res, 401, "Mevcut şifre yanlış."); }
+    if (islem === "sifre") {
+      const yeni = String(g.yeni || "");
+      if (yeni.length < 10) return hata(res, 400, "Yeni şifre en az 10 karakter olmalı.");
+      await sorgu("UPDATE terapist SET sifre=$1 WHERE id=$2", [sifreOzet(yeni), t.id]);
+      return yanit(res, 200, { tamam: true });
+    }
+    await sorgu("DELETE FROM terapist WHERE id=$1", [t.id]);          // hastalar, atamalar ve sonuçlar da silinir
+    return yanit(res, 200, { tamam: true }, [oturumKapat("at_t")]);
+  }
 
   const eposta = metin(g.eposta, 120).toLowerCase(), sifre = String(g.sifre || "");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(eposta)) return hata(res, 400, "Geçerli bir e-posta yazın.");
@@ -21,7 +39,7 @@ export default sarmala(async (req, res) => {
     if (!ad) return hata(res, 400, "Adınızı yazın.");
     if (sifre.length < 10) return hata(res, 400, "Şifre en az 10 karakter olmalı.");
     if (!g.kosullar) return hata(res, 400, "Devam etmek için aydınlatma metnini onaylayın.");
-    if (process.env.KAYIT_KODU && g.kayitKodu !== process.env.KAYIT_KODU) { await denemeYaz("t:" + ip); return hata(res, 403, "Kayıt kodu yanlış."); }
+    if (process.env.KAYIT_KODU && String(g.kayitKodu || "").trim().toUpperCase() !== process.env.KAYIT_KODU.toUpperCase()) { await denemeYaz("t:" + ip); return hata(res, 403, "Davet kodu yanlış. Kodu site yöneticisinden alın."); }
     const var_ = await sorgu("SELECT 1 FROM terapist WHERE eposta=$1", [eposta]);
     if (var_.length) { await denemeYaz("t:" + ip); return hata(res, 409, "Bu e-postayla bir hesap var. Giriş yapın."); }
     const r = await sorgu("INSERT INTO terapist (eposta, ad, sifre) VALUES ($1,$2,$3) RETURNING id, ad, eposta", [eposta, ad, sifreOzet(sifre)]);

@@ -33,6 +33,8 @@ async function kur(db) {
        etkinlik TEXT NOT NULL, seviye TEXT NOT NULL, madde INT NOT NULL, d INT NOT NULL, e INT NOT NULL, y INT NOT NULL, yy INT NOT NULL,
        alinan INT NOT NULL, beklenen INT NOT NULL, sure_sn INT, ayrinti JSONB, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`,
     `CREATE INDEX IF NOT EXISTS sonuc_hasta ON sonuc (hasta_id, tarih)`,
+    `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS oz INT NOT NULL DEFAULT 0`,
+    `ALTER TABLE atama ADD COLUMN IF NOT EXISTS ilerle BOOLEAN NOT NULL DEFAULT false`,
     `CREATE TABLE IF NOT EXISTS deneme (anahtar TEXT NOT NULL, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`
   ];
   for (const q of ifadeler) await db.query(q);
