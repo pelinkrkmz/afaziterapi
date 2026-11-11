@@ -140,8 +140,17 @@ function fotoHavuz(l){var o=[];RESIM.forEach(function(k){ready(k,l).forEach(func
 
 /* ---------- Sesli okuma (tarayıcının Türkçe sesi) ---------- */
 var SES = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+function sesKontrol(){
+  if(!SES){S.sesYok=true;return;}
+  var v=window.speechSynthesis.getVoices(); if(!v.length) return;           // liste henüz yüklenmedi
+  S.sesYok=!v.some(function(x){return /^tr/i.test(x.lang);});
+}
+if(SES&&window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged",function(){var o=S.sesYok;sesKontrol();if(o!==S.sesYok&&S.view==="oturum")render();});
 function konus(t,hiz){
+  sesKontrol(); if(S.sesYok&&S.view==="oturum") render();
   if(!SES) return;
+  // Hiç ses yüklenmeyen cihazlarda liste boş kalır; kısa bir bekleyişten sonra yine boşsa uyar.
+  if(!window.speechSynthesis.getVoices().length) setTimeout(function(){if(!window.speechSynthesis.getVoices().length&&!S.sesYok){S.sesYok=true;if(S.view==="oturum")render();}},1500);
   try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=hiz||0.85;
     var v=window.speechSynthesis.getVoices().filter(function(x){return /^tr/i.test(x.lang);})[0]; if(v)u.voice=v; window.speechSynthesis.speak(u);}catch(e){}
 }
@@ -242,12 +251,22 @@ function kapat(){
 /* Etkin çalışma süresi: iki dokunuş arası en çok 2 dakika sayılır, ekran açık bırakıldığında süre şişmez. */
 function aktif(){var n=Date.now();if(S.sonEtk)S.aktifMs+=Math.min(n-S.sonEtk,120000);S.sonEtk=n;}
 /* Hasta modunda sonucu terapiste gönderir; yarim=true ise yalnızca geçilen maddeler gönderilir. */
-function hastaGonder(yarim){
+function paket(yarim){
   aktif(); var o=ozet(),e=etk(),oz=0,ay=[];
   S.items.forEach(function(it,i){var p=S.puan[i];if(yarim&&!p)return;p=p||{};if(p.oz&&p.k)oz++;ay.push({m:maddeOzet(it),p:p.k||null,i:p.ip||0,oz:!!p.oz&&!p.atla});});
-  if(yarim&&!o.n&&!ay.length) return;
-  window.AfaziPanel&&window.AfaziPanel.sonucGonder({etkinlik:e.id,seviye:S.lv,madde:yarim?ay.length:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,oz:oz,sure:Math.round(S.aktifMs/1000),ayrinti:ay});
+  return {o:o,v:{etkinlik:e.id,seviye:S.lv,madde:yarim?ay.length:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,oz:oz,sure:Math.round(S.aktifMs/1000),ayrinti:ay}};
+}
+function hastaGonder(yarim){
+  var p=paket(yarim); if(yarim&&!p.o.n&&!p.v.ayrinti.length) return;
+  window.AfaziPanel&&window.AfaziPanel.sonucGonder(p.v);
   S.bitti=true;
+}
+/* Terapist seansı: puanlanan maddeler hastanın kaydına eklenir (puanlanmayanlar sayılmaz). */
+function seansKaydet(yarim){
+  if(!S.seans||S.bitti||S.view!=="oturum") return false;
+  var p=paket(yarim); S.bitti=true; S.seansKayit=!!p.o.n;
+  if(p.o.n&&window.AfaziPanel) window.AfaziPanel.seansGonder(S.seans.id,p.v);
+  return S.seansKayit;
 }
 function puanPaneli(it){
   var p=S.puan[S.i]||{}, h='<div class="skor"><div class="sg"><span class="sl">Terapist</span>';
@@ -288,8 +307,17 @@ var LOGO='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 9
 var BIK={A:"chat",B:"sound",C:"redo",D:"image",E:"book",G:"list",F:"pulse",H:"pen",I:"eye",X:"bulb"};
 
 /* ---------- Ortak parçalar ---------- */
+function cikModal(){
+  return '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cikb"><div class="mbox"><h2 class="fd" id="cikb">Çalışmayı bitirmek istiyor musunuz?</h2><p>Şimdiye kadar yaptıklarınız kaydedilecek.</p>'+
+    '<div class="ctrl"><button class="b fill lg" data-act="cikVazgec">Hayır, devam et</button><button class="b line lg" data-act="cikEvet">Evet, bitir</button></div></div></div>';
+}
+function seansBar(){
+  if(!S.seans) return '';
+  return '<div class="seansbar"><div class="box"><span>'+ic("pulse")+'Seans: <b>'+esc(S.seans.etiket)+'</b> · Puanladığınız maddeler hastanın kaydına eklenir.</span><button class="b sm fill" data-act="seansBitir">Seansı bitir</button></div></div>';
+}
 function header(){
   var t=S.view==="tanitim", te=S.view==="testler";
+  if(S.seans&&!S.hastaModu) return '<header class="top"><div class="box"><span class="logo"><span class="mark">'+LOGO+'</span><span><span class="n">AfaziTerapi</span><br><span class="s">Seans</span></span></span><div class="nav">'+(te?'':'<button class="b" data-act="testler">'+ic("list")+'Çalışmalar</button>')+'</div></div></header>'+seansBar();
   if(S.hastaModu) return '<header class="top hs"><div class="box"><span class="logo"><span class="mark">'+LOGO+'</span><span><span class="n">AfaziTerapi</span></span></span></div></header>';
   if(S.panel) return window.AfaziPanel.baslik();
   return '<header class="top"><div class="box"><button class="logo" data-act="home" aria-label="AfaziTerapi tanıtım sayfası"><span class="mark">'+LOGO+'</span>'+
@@ -331,7 +359,7 @@ function vTanitim(){
     '<h1 class="fd">Her kelimeye<br><span>yeniden bir ses.</span></h1>'+
     '<p class="lead">AfaziTerapi, inme ya da beyin hasarından sonra konuşmakta, anlamakta, okumakta veya yazmakta zorlanan kişiler için hazırlanmış ücretsiz bir çalışma sitesidir. Terapi seanslarında ve evde, dil ve konuşma terapistinin yönlendirmesiyle kullanılır.</p>'+
     '<div class="acts"><button class="b fill lg" data-act="testler">'+ic("play")+'Başla</button><button class="b line lg" data-act="kaydir" data-id="nasil">'+ic("book")+'Nasıl çalışır?</button></div>'+
-    '<p class="mini">'+ETK.filter(hazir).length+' çalışma · 3 zorluk seviyesi · '+mat+' soru · Üyelik gerekmez</p></div>'+
+    '<p class="mini">'+ETK.filter(hazir).length+' çalışma · 3 zorluk seviyesi · '+mat+' soru · Serbest çalışma için üyelik gerekmez</p></div>'+
     '<div class="intro-v" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>'+
       col.map(function(f,i){return '<span class="phc p'+i+'"><img src="'+f+'" alt=""></span>';}).join("")+
       '<span class="bubble q1">Bu ne?</span><span class="bubble q2">Elma!</span></div></div></section>'+
@@ -349,10 +377,15 @@ function vTanitim(){
 
   '<section class="zone z1"><div class="box blk"><div class="who">'+
     '<div style="'+renk("A")+'"><span class="wi">'+ic("chat")+'</span><b>Hastalar için</b><p>Büyük yazılar, net fotoğraflar, sade ekran. Her soruda acele etmeden çalışılır.</p></div>'+
-    '<div style="'+renk("D")+'"><span class="wi">'+ic("pulse")+'</span><b>Terapistler için</b><p>Kademeli ipuçları, yanıt modunu işaretleme ve otomatik puanlama ile seanslarda kullanıma hazır.</p></div>'+
+    '<div style="'+renk("D")+'"><span class="wi">'+ic("pulse")+'</span><b>Terapistler için</b><p>Kademeli ipuçları ve otomatik puanlama. Terapist panelinde hastalarınızı ekleyin, ödev atayın, seans ve ev çalışmalarının sonuçlarını grafiklerle izleyin.</p></div>'+
     '<div style="'+renk("H")+'"><span class="wi">'+ic("home")+'</span><b>Aileler için</b><p>Terapistin önerdiği çalışmaları evde tekrar etmek için kolay kullanım.</p></div></div></div></section>'+
 
-  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li><li>Hiçbir kişisel veri kaydedilmez. Çalışma sonuçları yalnızca sayfa açıkken tutulur, sayfa kapanınca silinir.</li><li>En iyi sonuç için çalışmaları kısa ve düzenli oturumlar hâlinde, yorulmadan yapın.</li></ul>'+
+  '<section class="zone z1"><div class="box blk"><p class="eye c">Terapist ve hasta girişi</p><h2 class="fd c">Terapistiniz çalışmalarınızı takip edebilir</h2><ol class="steps">'+
+    '<li style="'+renk("D")+'"><span class="sn2">1</span><b>Terapist hastayı ekler</b><p>Terapist, davet koduyla açtığı hesabından hastayı ad soyad yerine bir rumuzla ekler. Sistem hastaya bir hasta numarası ve bir giriş kodu verir.</p></li>'+
+    '<li style="'+renk("B")+'"><span class="sn2">2</span><b>Ödev atar</b><p>Terapist hastanın hangi çalışmaları hangi seviyede yapacağını seçer. Hasta yalnızca bunları görür.</p></li>'+
+    '<li style="'+renk("E")+'"><span class="sn2">3</span><b>Hasta kodla girer</b><p>Hasta '+(S.api?'<b>Giriş → Hasta</b>':'Giriş')+' bölümüne kodunu yazar ve çalışır. Sonuçlar terapistin paneline gider.</p></li></ol>'+
+    (S.api?'<div class="acts c"><button class="b line lg" data-act="girisler">'+ic("pulse")+'Giriş yap</button></div>':'')+'</div></section>'+
+  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li><li><b>Serbest çalışmada</b> (Başla düğmesiyle, giriş yapmadan) hiçbir veri kaydedilmez; sonuçlar sayfa kapanınca silinir.</li><li><b>Terapist ya da hasta girişinde</b> çalışma sonuçları kaydedilir ve hastanın terapistine gösterilir. Hasta için ad soyad değil yalnızca rumuz, yaş ve afazi türü tutulur. Veriler şifreli bağlantıyla Almanya’daki sunucularda saklanır; hasta ya da yasal temsilcisinin açık rızası alınır.</li><li>En iyi sonuç için çalışmaları kısa ve düzenli oturumlar hâlinde, yorulmadan yapın.</li></ul>'+
     '<button class="b fill lg" data-act="testler">'+ic("play")+'Başla</button></div></div></section>'+
   '<footer class="box"><span>AfaziTerapi · Dil ve konuşma terapisi için dijital çalışmalar</span><button class="link" data-act="kaynaklar">Fotoğraf kaynakları ve lisansları</button></footer>';
 }
@@ -503,20 +536,21 @@ function vOturum(){
     '<div><h1 class="fd">'+esc(e.ad)+'</h1><p class="d">'+esc(e.uzun)+'</p></div>'+
     '<div class="meter"><div class="nums"><span>Soru '+(S.i+1)+' / '+n+'</span><span>Tamamlanan: '+tam+'</span></div><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+tam+'"><i style="width:'+(tam/n*100)+'%"></i></div><p class="pc">Etkinlik ilerlemesi: %'+Math.round(tam/n*100)+'</p></div></div>'+
     (S.etk==="resim"&&!hm?tabs("oturumkat",S.lv):'')+
+    (S.sesYok&&(e.dinle||it.dinle)?'<p class="uyari">Bu cihazda Türkçe okuma sesi bulunamadı, bu yüzden “Dinle” düğmesi doğru çalışmayabilir. Metni terapist ya da bir yakınınız sesli okusun. Telefon ya da bilgisayar ayarlarından Türkçe metin okuma sesi yüklenebilir.</p>':'')+
     '<div class="stage">'+sahne(it)+(hm?ozPaneli(it):puanPaneli(it))+
     '<div class="ctrl"><button class="b line" data-act="onceki"'+(S.i===0?" disabled":"")+'>'+ic("arrowL")+'Önceki</button>'+
     (cevapVar?(function(){var ip=ipuclari(it).length;return ip?'<button class="b line" data-act="ipucu"'+(S.acik||S.ipucu>=ip||S.cozuldu||S.kontrol===true?" disabled":"")+'>'+ic("bulb")+'İpucu'+(ip>1?' ('+S.ipucu+'/'+ip+')':'')+'</button>':'';})()+
     '<button class="b '+(it.tip==="goster"?"fill":"line")+'" data-act="cevap">'+ic("eye")+(S.acik?"Cevabı gizle":"Cevabı göster")+'</button>':'')+
     (hm?'':'<button class="b line" data-act="karistir">'+ic("shuffle")+'Karıştır</button>')+
     '<button class="b line" data-act="sonraki">'+(S.i===n-1?"Bitir":"Sonraki")+ic("arrowR")+'</button></div></div>'+
-    (hm?'':'<p class="foot">'+(e.alan==="H"?"Hasta cevabını kâğıda yazar; terapist kâğıda bakarak puanlar.":"Hasta cevabı yazmak zorunda değildir; sesli yanıt esastır.")+' Sonuçlar kaydedilmez.</p>')+'</main>';
+    (hm?'':'<p class="foot">'+(e.alan==="H"?"Hasta cevabını kâğıda yazar; terapist kâğıda bakarak puanlar.":"Hasta cevabı yazmak zorunda değildir; sesli yanıt esastır.")+(S.seans?' Puanladığınız maddeler '+esc(S.seans.etiket)+' kaydına eklenir; işaretlemediğiniz maddeler sayılmaz.':' Sonuçlar kaydedilmez.')+'</p>')+(hm&&S.cikSor?cikModal():'')+'</main>';
 }
 function vBitis(){
   var e=etk(), n=S.items.length, tam=Object.keys(S.tamam).length, o=ozet();
   return header()+'<main class="box page" style="'+renk(e.alan)+'"><div class="stage done"><p class="eye">'+esc(e.ad)+' · '+LVAD[S.lv]+' seviye</p><h1 class="fd">Çalışma tamamlandı</h1>'+
     '<div class="sonuc"><div><p class="bigN">'+tam+' / '+n+'</p><p class="sub" style="margin:0">soru tamamlandı</p></div>'+
     (o.n?'<div><p class="bigN alt">'+o.alinan+' / '+o.beklenen+'</p><p class="sub" style="margin:0">puan ('+o.D+' doğru, '+o.E+' eksik, '+(o.Y+o.YY)+' yanlış ya da yanıtsız)</p></div>':'')+'</div>'+
-    '<p class="sub" style="margin:0">Sonuçlar kaydedilmez; sayfa kapanınca silinir.</p>'+
+    '<p class="sub" style="margin:0">'+(S.seans?(S.seansKayit?'Sonuç '+esc(S.seans.etiket)+' kaydına eklendi.':'Hiçbir madde puanlanmadığı için kaydedilmedi.'):'Sonuçlar kaydedilmez; sayfa kapanınca silinir.')+'</p>'+
     '<div class="ctrl" style="justify-content:flex-start;margin-top:8px"><button class="b fill" data-act="yeniden">'+ic("redo")+'Yeniden başlat</button><button class="b line" data-act="seviye">Başka seviye</button><button class="b line" data-act="testler">'+ic("list")+'Başka çalışma</button></div></div></main>';
 }
 function vKaynak(){
@@ -533,11 +567,12 @@ function render(scroll){
   var t2=app.querySelector(".tabs"); if(t2&&!scroll) t2.scrollLeft=sx;
   if(scroll){try{window.scrollTo(0,0);}catch(e){}}
 }
-function go(v){durdur();S.view=v;render(true);}
+function go(v){durdur();if(v!=="oturum"&&v!=="bitis")seansKaydet(true);S.view=v;render(true);}
 function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
 function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;}
 function basla(l,keep){
   var p=pool(l,S.kat); if(!p.length) return;
+  seansKaydet(true);
   S.lv=l; S.items=S.karisik?shuffle(p):p; S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); S.aktifMs=0; S.sonEtk=Date.now(); sifirla();
   if(keep){S.view="oturum";render();} else go("oturum");
 }
@@ -545,6 +580,7 @@ function maddeOzet(it){return String(it.soru||it.metin||it.bosluk||it.oku||it.bu
 function bitir(){
   var o=ozet(),e=etk();
   if(S.hastaModu&&!S.bitti){hastaGonder(false); go("hastaBitis"); return;}
+  if(S.seans&&!S.bitti){seansKaydet(false); go("bitis"); return;}
   if(!S.bitti&&o.n){S.kayit.push({saat:new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}),ad:e.ad,alan:e.alan,alt:e.alt||"",lv:S.lv,beklenen:o.beklenen,alinan:o.alinan,D:o.D,E:o.E,Y:o.Y,YY:o.YY});}
   S.bitti=true; go("bitis");
 }
@@ -614,6 +650,6 @@ document.addEventListener("keydown",function(ev){
   else if(ev.key==="ArrowLeft"){ACT.onceki();}
 });
 window.AfaziTest={pool:pool,ETK:ETK,BOLUM:BOLUM,S:S};
-window.AfaziApp={hastaGonder:hastaGonder,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
+window.AfaziApp={hastaGonder:hastaGonder,seansKaydet:seansKaydet,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
 if(window.AfaziPanel) window.AfaziPanel.baslat(); else render();
 })();

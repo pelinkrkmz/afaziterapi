@@ -483,6 +483,29 @@ label.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal700
 .arow label.chk span{display:flex;flex-direction:column;gap:2px}
 .arow small.wn{color:#B54708;font-weight:700;font-size:12.5px;line-height:1.3}
 .arow small.in{color:var(--muted);font-weight:600;font-size:12.5px}
+
+.seansbar{background:#0F766E;color:#fff;position:sticky;top:0;z-index:30}
+.seansbar .box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.seansbar span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.seansbar .i{width:18px;height:18px}
+.seansbar .b.fill{background:#fff;color:#0F766E;box-shadow:none}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:100;padding:20px}
+.mbox{background:#fff;border-radius:24px;padding:30px 26px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.mbox h2{font-size:26px;color:var(--head)}.mbox p{font-size:19px;color:var(--soft);font-weight:600;margin-top:8px}
+.mbox .ctrl{flex-direction:column;gap:12px;margin-top:22px}.mbox .ctrl .b{width:100%;font-size:20px;min-height:58px;justify-content:center}
+.etk.tr{background:#E0F2FE;color:#075985}
+td.hn{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:var(--teal800)}
+small.dn{color:var(--muted);font-weight:600}
+.hb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.simdi{font-size:12px;font-weight:800;color:#075985;background:#E0F2FE;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pn-filter .sp{flex:1}
+.acts.c{justify-content:center;display:flex;margin-top:22px}
+@media print{
+  .top,.pn-tabs,.pn-filter,.back2,.hb .b,.savebar,.seansbar,.ok2,.hintx,.uyari,.pn-ok,.pn-err{display:none!important}
+  body,.intro,.zone{background:#fff!important}
+  .pn-card,.kpi{box-shadow:none!important;break-inside:avoid}
+  .page{padding-top:0!important}
+}
 /* Hasta */
 .top.hs .box{justify-content:center}
 .hasta-g{text-align:center;padding:36px 28px}

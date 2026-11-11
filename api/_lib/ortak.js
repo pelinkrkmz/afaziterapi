@@ -35,6 +35,10 @@ async function kur(db) {
     `CREATE INDEX IF NOT EXISTS sonuc_hasta ON sonuc (hasta_id, tarih)`,
     `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS oz INT NOT NULL DEFAULT 0`,
     `ALTER TABLE atama ADD COLUMN IF NOT EXISTS ilerle BOOLEAN NOT NULL DEFAULT false`,
+    `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS kaynak TEXT NOT NULL DEFAULT 'hasta'`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS no INT`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS dosya_no TEXT`,
+    `UPDATE hasta h SET no = s.rn FROM (SELECT id, row_number() OVER (PARTITION BY terapist_id ORDER BY id) AS rn FROM hasta) s WHERE h.id = s.id AND h.no IS NULL`,
     `CREATE TABLE IF NOT EXISTS deneme (anahtar TEXT NOT NULL, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`
   ];
   for (const q of ifadeler) await db.query(q);
@@ -104,4 +108,26 @@ export async function denemeYaz(anahtar) { await sorgu("INSERT INTO deneme (anah
 export const ETKINLIKLER = new Set(["spontane","otomatik","komut","evethayir","nesne","kategori","cumleanlama","tekrar","kategorik","resim","eylem","yanitlayarak","okumakomut","harfrakam","sozcukoku","eslestirme","paragraf","cumle-olusturma","dilbilgisi","pragmatik","senaryo","spontaneyazma","diktehar","diktesoz","bakarak","resimli","cumle","fonolojik","harf","hece","zit","es","soyut"]);
 export const SEVIYELER = new Set(["kolay","orta","zor"]);
 export const AFAZI = ["Broca (akıcı olmayan)","Wernicke (akıcı)","Global","İletim (kondüksiyon)","Anomik","Transkortikal motor","Transkortikal duyusal","Karma transkortikal","Belirlenmedi"];
+// ---- sonuç kaydı: hasta (ödev) ve terapist (seans) aynı biçimi kullanır ----
+const sayi = (x, max) => { const n = parseInt(x, 10); return isNaN(n) || n < 0 ? 0 : Math.min(n, max); };
+export async function sonucKaydet(hid, g, kaynak) {
+  if (!ETKINLIKLER.has(g.etkinlik) || !SEVIYELER.has(g.seviye)) return false;
+  const d = sayi(g.d, 500), e = sayi(g.e, 500), y = sayi(g.y, 500), yy = sayi(g.yy, 500), madde = sayi(g.madde, 500), oz = kaynak === "hasta" ? sayi(g.oz, 500) : 0;
+  if (kaynak === "terapist" && !(d + e + y + yy)) return true;            // hiç puanlanmamış seans kaydedilmez
+  const ayrinti = Array.isArray(g.ayrinti) ? g.ayrinti.slice(0, 200).map(x => ({ m: String(x.m || "").slice(0, 80), p: ["D","E","Y","YY"].includes(x.p) ? x.p : null, i: sayi(x.i, 9), oz: !!x.oz })) : null;
+  const son = await sorgu("SELECT 1 FROM sonuc WHERE hasta_id=$1 AND etkinlik=$2 AND seviye=$3 AND d=$4 AND e=$5 AND y=$6 AND yy=$7 AND tarih > now() - interval '10 seconds'", [hid, g.etkinlik, g.seviye, d, e, y, yy]);
+  if (son.length) return true;                                          // çift gönderimi engelle
+  await sorgu(`INSERT INTO sonuc (hasta_id, etkinlik, seviye, madde, d, e, y, yy, alinan, beklenen, sure_sn, ayrinti, oz, kaynak)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+    [hid, g.etkinlik, g.seviye, madde, d, e, y, yy, d * 2 + e, (d + e + y + yy) * 2, sayi(g.sure, 36000), ayrinti ? JSON.stringify(ayrinti) : null, oz, kaynak]);
+  return true;
+}
+// ---- otomatik ilerleme: atanan seviyede %80 ve üstü biten her oturum (hastanın kendi işaretledikleri hariç) bir üst seviyeyi açar ----
+export async function simdikiSeviye(hid, a) {
+  const SV = ["kolay", "orta", "zor"]; let L = SV.indexOf(a.seviye);
+  if (!a.ilerle) return a.seviye;
+  const ss = await sorgu("SELECT seviye, alinan, beklenen FROM sonuc WHERE hasta_id=$1 AND etkinlik=$2 AND beklenen > 0 AND oz = 0 ORDER BY tarih", [hid, a.etkinlik]);
+  for (const s of ss) if (SV.indexOf(s.seviye) === L && s.alinan / s.beklenen >= 0.8 && L < 2) L++;
+  return SV[L];
+}
 export function metin(x, max) { return String(x ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max); }
