@@ -139,9 +139,19 @@ function boslu(s){return esc(s).replace("___","<u>&nbsp;</u>");}
 function bolumOf(k){return BOLUM.filter(function(b){return b.k===k;})[0];}
 
 /* Fotoğraflar: veri/fotolar.js içindeki listeden okunur. Anahtar "klasör/kelime-adı". */
-function fotos(klasor,w){var f=FOTO[klasor+"/"+slug(w)];if(!f)return [];var a=[];for(var i=1;i<=f.n;i++)a.push("foto/"+klasor+"/"+slug(w)+"-"+i+".jpg");return a;}
+/* Fotoğraflar: her kelimenin fotoğrafı foto/<klasör>/<kelime-adı>-1.jpg yolunda beklenir. Dosya oraya konunca başka hiçbir
+ * değişiklik gerekmez. Bir kelimenin birden çok fotoğrafı varsa (-2.jpg, -3.jpg …) sayısı veri/fotolar.js içinde n ile yazılır.
+ * Dosyası henüz konmamış fotoğrafın yerinde, hangi dosyanın beklendiğini gösteren bir yer tutucu görünür. */
+function fotos(klasor,w){var k=klasor+"/"+slug(w),f=FOTO[k],n=f?f.n:1,a=[];for(var i=1;i<=n;i++)a.push("foto/"+k+"-"+i+".jpg");return a;}
+function fotoVar(src){return !!FOTO[String(src).replace(/^foto\//,"").replace(/-\d+\.jpg$/,"")];}
+var FOTOYOK={};
+function yerTutucu(src){return '<span class="phold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Fotoğraf eklenecek</b><small>'+esc(src)+'</small></span>';}
+function fimg(src){return FOTOYOK[src]?yerTutucu(src):'<img src="'+esc(src)+'" alt="">';}
+document.addEventListener("error",function(ev){var t=ev.target;                      // yüklenemeyen fotoğrafın yerine yer tutucu
+  if(!t||t.tagName!=="IMG") return; var src=t.getAttribute("src")||""; if(src.indexOf("foto/")!==0) return;
+  FOTOYOK[src]=1; var d=document.createElement("span"); d.innerHTML=yerTutucu(src); if(t.parentNode) t.parentNode.replaceChild(d.firstChild,t);},true);
 function words(k,l){return liste(k[l]);}
-function ready(k,l){return words(k,l).filter(function(w){return fotos(k.id,w).length;});}
+function ready(k,l){return words(k,l);}
 function total(k){return LV.reduce(function(n,l){return n+words(k,l).length;},0);}
 function readyAll(k){return LV.reduce(function(n,l){return n+ready(k,l).length;},0);}
 function fotoHavuz(l){var o=[];RESIM.forEach(function(k){ready(k,l).forEach(function(w){o.push({w:w,f:fotos(k.id,w)[0],kat:k.id});});});return o;}
@@ -154,13 +164,27 @@ function sesKontrol(){
   S.sesYok=!v.some(function(x){return /^tr/i.test(x.lang);});
 }
 if(SES&&window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged",function(){var o=S.sesYok;sesKontrol();if(o!==S.sesYok&&S.view==="oturum")render();});
+/* Tarayıcı sesi tek harfi ("D") ya da büyük harfli heceyi ("BA", "AĞAÇ") yanlış okuyabiliyor ("dı", harf harf).
+ * Bu yüzden tek harfler Türkçe adıyla ("de"), büyük harfli gruplar küçük harfle kelime gibi okutulur. */
+function seslendir(t){
+  return String(t==null?"":t).split(/(\s+|[,.;:!?…]+)/).map(function(p){
+    if(!p||/^(\s+|[,.;:!?…]+)$/.test(p)) return p;
+    var k=p.toLocaleLowerCase("tr");
+    if(p.length===1&&HARFAD[k]&&p!==k) return HARFAD[k][0];                 // tek büyük harf: adı (B → be)
+    if(p.length>1&&p===p.toLocaleUpperCase("tr")&&/^[A-ZÇĞİIÖŞÜ]+$/.test(p)) return k;   // BA, AĞAÇ → ba, ağaç
+    return p;
+  }).join("");
+}
 function konus(t,hiz){
+  t=seslendir(t);
   sesKontrol(); if(S.sesYok&&S.view==="oturum") render();
   if(!SES) return;
   // Hiç ses yüklenmeyen cihazlarda liste boş kalır; kısa bir bekleyişten sonra yine boşsa uyar.
   if(!window.speechSynthesis.getVoices().length) setTimeout(function(){if(!window.speechSynthesis.getVoices().length&&!S.sesYok){S.sesYok=true;if(S.view==="oturum")render();}},1500);
   try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=hiz||0.85;
-    var v=window.speechSynthesis.getVoices().filter(function(x){return /^tr/i.test(x.lang);})[0]; if(v)u.voice=v; window.speechSynthesis.speak(u);}catch(e){}
+    var vs=window.speechSynthesis.getVoices(), v=vs.filter(function(x){return /^tr/i.test(x.lang);})[0];
+    if(vs.length&&!v) return;                 // Türkçe ses yoksa başka dilin sesiyle okutma (anlamsız sesler çıkar); ekranda uyarı görünür
+    if(v)u.voice=v; window.speechSynthesis.speak(u);}catch(e){}
 }
 
 /* ---------- Konuşma tanıma: sözlü cevabı dinler ve doğru/yanlış kontrol eder ----------
@@ -276,8 +300,8 @@ function pool(l,katId,id){
   case "bakarak": return F.bakarak[l].map(function(q){return goster({buyuk:q,cevap:q,yonerge:"Kâğıda aynen yazın.",yaz:true,kucuk:q.length>8});});
   case "resim":
     (katId?[katOf(katId)]:RESIM).forEach(function(k){ready(k,l).forEach(function(w){out.push(goster({cevap:w,foto:fotos(k.id,w),kat:k.id}));});}); return out;
-  case "eylem": return liste(F.eylem[l]).filter(function(w){return fotos("eylemler",w).length;}).map(function(w){return goster({cevap:w,foto:fotos("eylemler",w),eylem:true});});
-  case "resimli": return F.resimliSahne[l].map(ayir).filter(function(p){return FOTO["sahneler/"+p[0]];}).map(function(p){return goster({foto:fotos("sahneler",p[0]),metin:p[1],serbest:true,sahne:true});});
+  case "eylem": return liste(F.eylem[l]).map(function(w){return goster({cevap:w,foto:fotos("eylemler",w),eylem:true});});
+  case "resimli": return F.resimliSahne[l].map(ayir).map(function(p){return goster({foto:fotos("sahneler",p[0]),metin:p[1],serbest:true,sahne:true});});
   case "nesne": case "eslestirme":
     var hv=fotoHavuz(l), tum=fotoHavuz("kolay").concat(fotoHavuz("orta"),fotoHavuz("zor"));
     return hv.map(function(h){
@@ -504,7 +528,7 @@ var ACIK={A:"Soruları yanıtlama ve sayı, gün, ay gibi dizileri söyleme.",B:
 function vSeviye(){
   var e=etk(), k=S.kat&&S.etk==="resim"?katOf(S.kat):null, b=bolumOf(e.alan);
   var f=e.foto&&pool("kolay",S.kat).concat(pool("orta",S.kat))[0];
-  var side=(f&&f.foto)?'<img src="'+f.foto[0]+'" alt="">':(f&&f.sec&&f.sec[0].f)?'<img src="'+f.sec[0].f+'" alt="">':'<span class="quote">'+boslu(e.kapak||e.ac)+'</span>';
+  var side=(f&&f.foto&&fotoVar(f.foto[0]))?fimg(f.foto[0]):(f&&f.sec&&fotoVar(f.sec[0].f))?fimg(f.sec[0].f):'<span class="quote">'+boslu(e.kapak||e.ac)+'</span>';
   var btns=LV.map(function(l,i){
     var n=pool(l,null).length>=SORU;
     return '<button class="lv" data-l="'+l+'" data-act="basla" data-id="'+l+'"'+(n?"":" disabled")+'><span class="num">'+(i+1)+'</span><span class="tx"><span class="t">'+LVAD[l]+'</span><span class="s">'+LVS[l]+'</span><span class="x">'+esc(e.sv[i])+'</span><span class="m">'+(n?SORU+" soru":"Fotoğraflar hazırlanıyor")+'</span></span>'+ic("arrowR")+'</button>';
@@ -545,7 +569,7 @@ function sahne(it){
     var ust='', orta='', alt='';
     if(it.foto){
       ust='<p class="ins">'+esc(it.metin||(it.eylem?"Fotoğrafta yapılan eylemi mastar hâlinde söyleyin.":"Fotoğraftaki nesneyi sesli olarak adlandırın."))+'</p>';
-      orta='<button class="photo'+(it.sahne?" wide":"")+'" data-act="'+(it.serbest?"noop":"cevap")+'" aria-label="Fotoğraf"><img src="'+it.foto[S.fi%it.foto.length]+'" alt=""></button>';
+      orta='<button class="photo'+(it.sahne?" wide":"")+'" data-act="'+(it.serbest?"noop":"cevap")+'" aria-label="Fotoğraf">'+fimg(it.foto[S.fi%it.foto.length])+'</button>';
       if(it.foto.length>1) alt='<button class="b line" data-act="foto">'+ic("image")+'Fotoğrafı değiştir ('+(S.fi%it.foto.length+1)+'/'+it.foto.length+')</button>';
     } else if(it.bosluk){
       var p=it.bosluk.split("___");
@@ -574,7 +598,7 @@ function sahne(it){
     else if(S.acik&&it.buyuk) ans='<span class="hint">Hece hece</span><span class="word sm">'+esc(it.cevap.toLocaleLowerCase("tr").split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+'</span>';
     else if(S.acik) ans=(it.ornek?'<span class="hint">Örnek cevaplar</span>':it.dizi?'<span class="hint">Beklenen dizi</span>':'')+'<span class="word'+(it.ornek||it.dizi||it.cevap.length>14?" sm":"")+'">'+esc(it.buyukCevap?it.cevap:(it.foto||it.harf||it.metin&&!it.ornek&&!it.dizi?upperTr(it.cevap):it.cevap))+'</span>';
     else if(S.ipucu) ans=ipucuGoster(it);
-    else ans='<span class="hint">'+(it.foto?"Cevabı görmek için fotoğrafa dokunun":(it.dinle&&!it.metin?"Metni görmek için cevabı açın":""))+'</span>';
+    else ans='<span class="hint">'+""+'</span>';
     return ust+orta+'<div class="answer" aria-live="polite">'+ans+'</div>'+alt;
   }
   if(it.tip==="secim"){
@@ -597,7 +621,7 @@ function sahne(it){
     h+='<div class="fopts n'+it.sec.length+'">';
     for(i=0;i<it.sec.length;i++){
       var fe=elendi(it,i), cc=((S.cozuldu||S.acik)&&it.sec[i].w===it.kelime)?" ok":(S.yanlis[i]?" no":(fe?" el":""));
-      h+='<button class="fop'+cc+'" data-act="fsec" data-id="'+i+'"'+(S.cozuldu||S.yanlis[i]||fe?" disabled":"")+' aria-label="Fotoğraf '+(i+1)+'"><img src="'+it.sec[i].f+'" alt=""></button>';
+      h+='<button class="fop'+cc+'" data-act="fsec" data-id="'+i+'"'+(S.cozuldu||S.yanlis[i]||fe?" disabled":"")+' aria-label="Fotoğraf '+(i+1)+'">'+fimg(it.sec[i].f)+'</button>';
     }
     return h+'</div><div class="answer" style="min-height:48px" aria-live="polite">'+(S.cozuldu?geri():(Object.keys(S.yanlis).length&&!S.acik?'<span class="fb no">Olmadı. Bir daha deneyin.</span>':''))+(S.cozuldu||S.acik?'':ipucuGoster(it))+'</div>';
   }
@@ -693,7 +717,10 @@ function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
 function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;S.soruZaman=Date.now();dinlemeBitir();S.dinliyor=false;S.duyulan="";S.sesMesaj="";S.sesOk=null;S.kendim=false;}
 function basla(l,keep){
   var p=pool(l,null); if(p.length<SORU) return;
-  S.kat=null; S.lv=l; S.items=(S.karisik?shuffle(p):p).slice(0,SORU); S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); S.aktifMs=0; S.sonEtk=Date.now(); sifirla();
+  S.kat=null; S.lv=l; p=S.karisik?shuffle(p):p;
+  var ger=function(it){var f=it.foto?it.foto[0]:(it.tip==="foto"?it.sec.filter(function(x){return x.w===it.kelime;})[0].f:null);return f&&fotoVar(f)?0:1;};
+  if(etk().foto) p=p.filter(function(it){return !ger(it);}).concat(p.filter(ger));       // fotoğrafı hazır olanlar önce
+  S.items=p.slice(0,SORU); S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); S.aktifMs=0; S.sonEtk=Date.now(); sifirla();
   if(keep){S.view="oturum";render();} else go("oturum");
 }
 function maddeOzet(it){return String(it.soru||it.metin||it.bosluk||it.oku||it.buyuk||it.dinle||it.kelime||it.cevap||it.tam||"").slice(0,80);}
@@ -735,7 +762,7 @@ var ACT={
   ipucu:function(){var it=S.items[S.i],l=ipuclari(it);if(S.ipucu>=l.length)return;var x=l[S.ipucu];S.ipucu++;
     if(x.ses===5) konus(x.m,0.6);
     else if(x.ses){var t=it.dinle||it.metin||"";
-      if(x.ses===3) t=/^\d+$/.test(t)?t.split("").join(", "):(t.length===1&&ANAHTAR[t]?t+", "+ANAHTAR[t]+" kelimesindeki "+t:t.split("").join(", "));
+      if(x.ses===3) t=/^\d+$/.test(t)?t.split("").join(", "):(t.length===1&&ANAHTAR[t]?t+". "+ANAHTAR[t]+" kelimesinin ilk sesi.":t.split("").join(", "));
       else if(x.ses===4) t=t.split(" ").join(" , ");
       else if(x.ses===6) t=t.replace(/,/g," . ").replace(/ ve /g," . ");
       else if(x.ses===2) t=t.split(" ").map(function(w){return heceler(w).join(" ");}).join(" , ");
@@ -777,7 +804,7 @@ document.addEventListener("keydown",function(ev){
   if(ev.key==="ArrowRight"){ACT.sonraki();}
   else if(ev.key==="ArrowLeft"){ACT.onceki();}
 });
-window.AfaziTest={pool:pool,ETK:ETK,BOLUM:BOLUM,S:S,ipuclari:ipuclari};
+window.AfaziTest={seslendir:seslendir,RESIM:RESIM,F:F,slug:slug,liste:liste,ayir:ayir,pool:pool,ETK:ETK,BOLUM:BOLUM,S:S,ipuclari:ipuclari};
 window.AfaziApp={hazir:hazir,puan100:puan100,rol:rol,hastaGonder:hastaGonder,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
 app.setAttribute("data-acildi","1");
 try{ if(window.AfaziPanel) window.AfaziPanel.baslat(); else render(); }catch(err){ window.AfaziPanel=null; render(); }

@@ -70,15 +70,27 @@ AFAZI.form.bakarak = {
 AFAZI.form.resimliSahne = {
   kolay: [
     "mutfakta-yemek | Bu resimde ne oluyor? Gördüklerinizi anlatın.","parkta-cocuklar | Bu resimde ne oluyor? Gördüklerinizi anlatın.","sahil | Bu resimde neler görüyorsunuz?","pazar-yeri | Bu resimde neler görüyorsunuz?","aile-sofrasi | Bu resimde kimler var, ne yapıyorlar?",
-    "otobus-duragi | Bu resimde ne oluyor?","sinif | Bu resimde neler görüyorsunuz?","bahce | Bu resimde ne oluyor?","dogum-gunu | Bu resimde ne kutlanıyor? Anlatın.","kar-manzarasi | Bu resimde neler görüyorsunuz?"
+    "otobus-duragi | Bu resimde ne oluyor?","sinif | Bu resimde neler görüyorsunuz?","bahce | Bu resimde ne oluyor?","dogum-gunu | Bu resimde ne kutlanıyor? Anlatın.","kar-manzarasi | Bu resimde neler görüyorsunuz?",
+    "kahvalti-sofrasi | Bu resimde neler görüyorsunuz?","cay-bahcesi | Bu resimde ne oluyor?","kedi-ve-cocuk | Bu resimde ne oluyor?","manav | Bu resimde neler görüyorsunuz?","firin | Bu resimde ne oluyor?",
+    "oyun-parki | Bu resimde çocuklar ne yapıyor?","mutfakta-bulasik | Bu resimde ne oluyor?","salon | Bu resimde neler görüyorsunuz?","balkon | Bu resimde neler görüyorsunuz?","deniz-kenari-yuruyus | Bu resimde ne oluyor?",
+    "ciftlik | Bu resimde neler görüyorsunuz?","kutuphane | Bu resimde ne oluyor?","camasir-asma | Bu resimde ne oluyor?","cicek-sulama | Bu resimde ne oluyor?","araba-yikama | Bu resimde ne oluyor?",
+    "top-oynayan-cocuklar | Bu resimde ne oluyor?","yatak-odasi | Bu resimde neler görüyorsunuz?","lokanta | Bu resimde ne oluyor?","okul-bahcesi | Bu resimde ne oluyor?","orman-yuruyusu | Bu resimde neler görüyorsunuz?"
   ],
   orta: [
     "doktor-muayene | Bu resimde ne oluyor? Kimler var, ne yapıyorlar?","market-kasasi | Bu resimde ne oluyor? Anlatın.","berber-dukkani | Bu resimde ne oluyor? Anlatın.","tren-istasyonu | Bu resimde neler oluyor?","piknik | Bu resimde ne yapıyorlar? Anlatın.",
-    "kahvehane | Bu resimde ne oluyor? Anlatın.","balikci-limani | Bu resimde neler görüyorsunuz? Anlatın.","fırın | Bu resimde ne oluyor? Anlatın.","cay-bahcesi | Bu resimde ne oluyor? Anlatın.","tarla-hasat | Bu resimde ne yapılıyor? Anlatın."
+    "kahvehane | Bu resimde ne oluyor? Anlatın.","balikci-limani | Bu resimde neler görüyorsunuz? Anlatın.","fırın | Bu resimde ne oluyor? Anlatın.","cay-bahcesi | Bu resimde ne oluyor? Anlatın.","tarla-hasat | Bu resimde ne yapılıyor? Anlatın.",
+    "eczane | Bu resimde ne oluyor? Kimler var, ne yapıyorlar?","postane | Bu resimde ne oluyor? Anlatın.","banka-sirasi | Bu resimde insanlar ne yapıyor? Anlatın.","terzi | Bu resimde ne oluyor? Anlatın.","dis-hekimi | Bu resimde ne oluyor? Kimler var?",
+    "kuafor | Bu resimde ne oluyor? Anlatın.","otobus-ici | Bu resimde insanlar ne yapıyor? Anlatın.","benzin-istasyonu | Bu resimde ne oluyor? Anlatın.","insaat | Bu resimde neler oluyor? Anlatın.","cay-toplama | Bu resimde ne yapılıyor? Anlatın.",
+    "balik-tutma | Bu resimde ne yapıyorlar? Anlatın.","mangal | Bu resimde ne yapıyorlar? Anlatın.","hali-yikama | Bu resimde ne yapılıyor? Anlatın.","veteriner | Bu resimde ne oluyor? Kimler var?","spor-salonu | Bu resimde insanlar ne yapıyor? Anlatın.",
+    "sinema | Bu resimde ne oluyor? Anlatın.","kitapci | Bu resimde ne oluyor? Anlatın.","oto-tamirci | Bu resimde ne yapılıyor? Anlatın.","hasat | Bu resimde ne yapılıyor? Anlatın.","misafir-agirlama | Bu resimde ne oluyor? Kimler var, ne yapıyorlar?"
   ],
   zor: [
     "dugun | Bu resimde ne oluyor? Önce ve sonra neler olmuş olabilir?","bayram-ziyareti | Bu resimde ne oluyor? Kimler, neden bir araya gelmiş olabilir?","hastane-bekleme | Bu resimde insanlar ne hissediyor olabilir? Anlatın.","trafik | Bu resimde ne oluyor? Sorun ne olabilir?","yangin-itfaiye | Bu resimde ne oluyor? Sonra ne olabilir?",
-    "havalimani | Bu resimde insanlar nereye gidiyor olabilir? Anlatın.","tasinma | Bu resimde ne oluyor? Anlatın.","yagmurda-sokak | Bu resimde ne oluyor? İnsanlar ne yapıyor?","futbol-maci | Bu resimde ne oluyor? Kim kazanıyor olabilir?","sinif-sinav | Bu resimde ne oluyor? Öğrenciler ne hissediyor olabilir?"
+    "havalimani | Bu resimde insanlar nereye gidiyor olabilir? Anlatın.","tasinma | Bu resimde ne oluyor? Anlatın.","yagmurda-sokak | Bu resimde ne oluyor? İnsanlar ne yapıyor?","futbol-maci | Bu resimde ne oluyor? Kim kazanıyor olabilir?","sinif-sinav | Bu resimde ne oluyor? Öğrenciler ne hissediyor olabilir?",
+    "mezuniyet | Bu resimde ne kutlanıyor? İnsanlar ne hissediyor olabilir?","ambulans | Bu resimde ne oluyor? Önce ne olmuş olabilir?","sel | Bu resimde ne olmuş? İnsanlar ne yapmalı?","kayip-cocuk | Bu resimde ne oluyor? Sonra ne olabilir?","vedalasma | Bu resimde ne oluyor? İnsanlar ne hissediyor olabilir?",
+    "kavusma | Bu resimde ne oluyor? Önce ne olmuş olabilir?","tartisma | Bu resimde ne oluyor? Sorun ne olabilir?","surpriz-parti | Bu resimde ne oluyor? Kişi ne hissediyor olabilir?","kaza | Bu resimde ne olmuş? Sonra ne yapılmalı?","elektrik-kesintisi | Bu resimde ne olmuş? İnsanlar ne yapıyor?",
+    "gec-kalan-yolcu | Bu resimde ne oluyor? Sonra ne olabilir?","kirilan-vazo | Bu resimde ne olmuş? Kim, ne hissediyor olabilir?","is-gorusmesi | Bu resimde ne oluyor? Kişi ne hissediyor olabilir?","nisan-toreni | Bu resimde ne oluyor? Kimler, neden bir araya gelmiş?","oy-verme | Bu resimde insanlar ne yapıyor? Neden?",
+    "kan-bagisi | Bu resimde ne yapılıyor? Neden önemli olabilir?","yasli-ziyareti | Bu resimde ne oluyor? İnsanlar ne hissediyor olabilir?","kar-yuzunden-kapanan-yol | Bu resimde sorun ne? Ne yapılabilir?","pazarlik | Bu resimde ne oluyor? İki kişi ne konuşuyor olabilir?","ilk-okul-gunu | Bu resimde ne oluyor? Çocuk ne hissediyor olabilir?"
   ]
 };
 
