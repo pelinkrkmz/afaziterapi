@@ -6,6 +6,15 @@
 "use strict";
 var A = window.AFAZI || {}, F = A.form || {}, V = A.veri || {};
 var RESIM = A.resim || [], CUMLE = A.cumle || {kolay:[],orta:[],zor:[]}, FOTO = A.fotolar || {};
+/* Pexels fotoğrafları (veri/fotolar-pexels.js): listeye URL olarak eklenir, yeni kelimeler kelime listelerine katılır. */
+(function(){
+  var px=A.pexels||{}, ek=A.ekKelime||{}, K=A.fotoKaynak=A.fotoKaynak||[];
+  function ekle(hedef,l,ws){if(!ws||!ws.length)return;var v=hedef[l];if(Array.isArray(v))hedef[l]=v.concat(ws);else hedef[l]=(v?v+", ":"")+ws.join(", ");}
+  Object.keys(px).forEach(function(k){var q=String(px[k]).split("|"),id=q[0],u=q[1]==="x"?"https://images.pexels.com/photos/"+id+"/pexels-photo.jpg":"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+"."+(q[1]||"jpeg");
+    FOTO[k]={n:1,u:u+"?auto=compress&cs=tinysrgb&h=650&w=940"}; K.push({dosya:k,yazar:"Pexels",lisans:"Pexels Lisansı",url:"https://www.pexels.com/photo/"+id+"/"});});
+  RESIM.forEach(function(k){var e=(ek.resim||{})[k.id];if(e)["kolay","orta","zor"].forEach(function(l){ekle(k,l,e[l]);});});
+  if(F.eylem&&ek.eylem)["kolay","orta","zor"].forEach(function(l){ekle(F.eylem,l,ek.eylem[l]);});
+})();
 var LV = ["kolay","orta","zor"], LVAD = {kolay:"Kolay",orta:"Orta",zor:"Zor"};
 var LVS = {kolay:"Kısa, somut ve çok tanıdık", orta:"Biraz daha uzun ve bağlamlı", zor:"Daha uzun, soyut ve karmaşık"};
 var NOPT = {kolay:2,orta:3,zor:4};
@@ -142,13 +151,13 @@ function bolumOf(k){return BOLUM.filter(function(b){return b.k===k;})[0];}
 /* Fotoğraflar: her kelimenin fotoğrafı foto/<klasör>/<kelime-adı>-1.jpg yolunda beklenir. Dosya oraya konunca başka hiçbir
  * değişiklik gerekmez. Bir kelimenin birden çok fotoğrafı varsa (-2.jpg, -3.jpg …) sayısı veri/fotolar.js içinde n ile yazılır.
  * Dosyası henüz konmamış fotoğrafın yerinde, hangi dosyanın beklendiğini gösteren bir yer tutucu görünür. */
-function fotos(klasor,w){var k=klasor+"/"+slug(w),f=FOTO[k],n=f?f.n:1,a=[];for(var i=1;i<=n;i++)a.push("foto/"+k+"-"+i+".jpg");return a;}
-function fotoVar(src){return !!FOTO[String(src).replace(/^foto\//,"").replace(/-\d+\.jpg$/,"")];}
+function fotos(klasor,w){var k=klasor+"/"+slug(w),f=FOTO[k],n=f?f.n:1,a=[];if(f&&f.u)return [f.u];for(var i=1;i<=n;i++)a.push("foto/"+k+"-"+i+".jpg");return a;}
+function fotoVar(src){src=String(src);if(src.indexOf("http")===0)return true;return !!FOTO[src.replace(/^foto\//,"").replace(/-\d+\.jpg$/,"")];}
 var FOTOYOK={};
-function yerTutucu(src){return '<span class="phold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Fotoğraf eklenecek</b><small>'+esc(src)+'</small></span>';}
+function yerTutucu(src){return '<span class="phold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>'+(String(src).indexOf("http")===0?"Fotoğraf yüklenemedi":"Fotoğraf eklenecek")+'</b><small>'+esc(String(src).indexOf("http")===0?"İnternet bağlantınızı kontrol edin":src)+'</small></span>';}
 function fimg(src){return FOTOYOK[src]?yerTutucu(src):'<img src="'+esc(src)+'" alt="">';}
 document.addEventListener("error",function(ev){var t=ev.target;                      // yüklenemeyen fotoğrafın yerine yer tutucu
-  if(!t||t.tagName!=="IMG") return; var src=t.getAttribute("src")||""; if(src.indexOf("foto/")!==0) return;
+  if(!t||t.tagName!=="IMG") return; var src=t.getAttribute("src")||""; if(src.indexOf("foto/")!==0&&src.indexOf("https://images.pexels.com/")!==0) return;
   FOTOYOK[src]=1; var d=document.createElement("span"); d.innerHTML=yerTutucu(src); if(t.parentNode) t.parentNode.replaceChild(d.firstChild,t);},true);
 function words(k,l){return liste(k[l]);}
 function ready(k,l){return words(k,l);}
@@ -452,7 +461,7 @@ function cover(e){
   if(e.kapak) return '<span class="quote">'+boslu(e.kapak)+'</span>';
   return '<span class="big">'+ic(e.ik||BIK[e.alan])+'</span>';
 }
-function firstFoto(k){for(var key in FOTO){if(key.indexOf(k+"/")===0)return "foto/"+key+"-1.jpg";}return null;}
+function firstFoto(k){for(var key in FOTO){if(key.indexOf(k+"/")===0)return FOTO[key].u||("foto/"+key+"-1.jpg");}return null;}
 function etkSatir(e){
   var n=SORU, on=hazir(e), kod=e.alan==="X"?"Ek":e.alan+(e.alt?"."+e.alt:"");
   var body='<span class="ei">'+ic(e.ik||BIK[e.alan])+'</span><span class="et"><span class="en">'+esc(e.ad)+'</span><span class="ed">'+esc(e.ac)+'</span></span>'+
@@ -464,7 +473,7 @@ function kisa(ad){return ad.replace(/ Değerlendirme(si)?$/,"").replace(/^İşit
 /* ---------- Ekranlar ---------- */
 function vTanitim(){
   var mat=ETK.reduce(function(n,e){return n+sayi(e);},0);
-  var col=[["hayvanlar","kedi"],["tasitlar","otobus"],["yiyecekler","elma"],["meslekler","doktor"]].map(function(x){return FOTO[x[0]+"/"+x[1]]?"foto/"+x[0]+"/"+x[1]+"-1.jpg":null;}).filter(Boolean);
+  var col=[["hayvanlar","kedi"],["tasitlar","otobus"],["yiyecekler","elma"],["meslekler","doktor"]].map(function(x){var f=FOTO[x[0]+"/"+x[1]];return f?(f.u||"foto/"+x[0]+"/"+x[1]+"-1.jpg"):null;}).filter(Boolean);
   if(col.length<4) col=["elma-1","muz-1","cilek-2","havuc-1"].map(function(f){return "foto/yiyecekler/"+f+".jpg";});
   var gruplar=[["A","B","C"],["D","E","G"],["F","H","I","X"]];
   var kayan=gruplar.map(function(g,ri){
