@@ -4,7 +4,7 @@
 window.AFAZI = window.AFAZI || {};
 AFAZI.form = AFAZI.form || {};
 
-/* A.a Spontane konuşma. Biçim: soru. Doğru cevap yoktur; terapist yanıtın akıcılığını ve içeriğini puanlar. */
+/* A.a Spontane konuşma. Biçim: soru. Doğru cevap yoktur; üye cevap verip veremediğini bildirir. */
 AFAZI.form.spontane = {
   kolay: [
     "Adınız nedir?","Kaç yaşındasınız?","Nerede oturuyorsunuz?","Nerelisiniz?","Evli misiniz?","Çocuğunuz var mı?",
@@ -57,7 +57,7 @@ AFAZI.form.otomatik = {
   ]
 };
 
-/* B.a Komutların anlaşılması. Biçim: komut. Hasta komutu yapar; terapist puanlar. */
+/* B.a Komutların anlaşılması. Biçim: komut. Üye komutu yapar ve yapıp yapamadığını işaretler. */
 AFAZI.form.komut = {
   kolay: [
     "Gözlerinizi kapatın.","Elinizi kaldırın.","Ağzınızı açın.","Başınızı sallayın.","Ayağa kalkın.","Gülümseyin.","Elinizi masaya koyun.","Burnunuzu gösterin.","Kulağınızı gösterin.","Dilinizi çıkarın.",
@@ -65,14 +65,14 @@ AFAZI.form.komut = {
     "Gözünüzü gösterin.","Elinizi sallayın.","Parmağınızı kaldırın.","Omzunuzu gösterin.","Dizinize dokunun.","Ayağınızı yere vurun.","Başparmağınızı kaldırın.","Dudaklarınızı büzün.","Sandalyeyi gösterin.","Ellerinizi birleştirin."
   ],
   orta: [
-    "Gözlerinizi kapatın ve elinizi kaldırın.","Kalemi alın ve bana verin.","Önce kapıyı, sonra pencereyi gösterin.","Ayağa kalkın ve tekrar oturun.","Sağ elinizle sol kulağınıza dokunun.","Sol elinizle burnunuza dokunun.","Kalemi kâğıdın üstüne koyun.","Kâğıdı ikiye katlayın.","Başınızı sallayın ve gülümseyin.","Ellerinizi çırpın ve sonra masaya koyun.",
-    "Kalemi alın ve havaya kaldırın.","Gözlerinizi kapatın ve açın.","Sağ elinizle sol omzunuza dokunun.","Önce tavana, sonra yere bakın.","Bardağı kalemin yanına koyun.","Kâğıdı alın ve ters çevirin.","Kalemi kitabın altına koyun.","İki parmağınızı kaldırın.","Dilinizi çıkarın ve sağa sola oynatın.","Saatinizi gösterin ve bana zamanı söyleyin.",
-    "Ağzınızı açın ve kapatın.","Sol elinizi başınızın üstüne koyun.","Sağ ayağınızı öne uzatın.","Kalemi bana verin ve teşekkür edin.","Kâğıdı yere bırakın.","Masaya üç kez vurun.","Gözlerinizi kapatın ve başınızı eğin.","Kalemi kutunun içine koyun.","Önce burnunuza, sonra kulağınıza dokunun.","Elinizi kaldırın ve parmaklarınızı açın."
+    "Gözlerinizi kapatın ve elinizi kaldırın.","Kalemi alın ve bardağın içine koyun.","Önce kapıyı, sonra pencereyi gösterin.","Ayağa kalkın ve tekrar oturun.","Sağ elinizle sol kulağınıza dokunun.","Sol elinizle burnunuza dokunun.","Kalemi kâğıdın üstüne koyun.","Kâğıdı ikiye katlayın.","Başınızı sallayın ve gülümseyin.","Ellerinizi çırpın ve sonra masaya koyun.",
+    "Kalemi alın ve havaya kaldırın.","Gözlerinizi kapatın ve açın.","Sağ elinizle sol omzunuza dokunun.","Önce tavana, sonra yere bakın.","Bardağı kalemin yanına koyun.","Kâğıdı alın ve ters çevirin.","Kalemi kitabın altına koyun.","İki parmağınızı kaldırın.","Dilinizi çıkarın ve sağa sola oynatın.","Saatinizi gösterin ve saatin kaç olduğunu söyleyin.",
+    "Ağzınızı açın ve kapatın.","Sol elinizi başınızın üstüne koyun.","Sağ ayağınızı öne uzatın.","Kalemi kitabın üstüne koyun ve elinizi kaldırın.","Kâğıdı yere bırakın.","Masaya üç kez vurun.","Gözlerinizi kapatın ve başınızı eğin.","Kalemi kutunun içine koyun.","Önce burnunuza, sonra kulağınıza dokunun.","Elinizi kaldırın ve parmaklarınızı açın."
   ],
   zor: [
-    "Kalemi alın, kâğıdın üstüne koyun ve sonra bana bakın.","Ayağa kalkın, kapıya doğru bakın ve tekrar oturun.","Sol elinizle sağ kulağınıza dokunun, sonra gözlerinizi kapatın.","Kâğıdı alın, ikiye katlayın ve masanın kenarına koyun.","Kalemi bardağın önüne, kâğıdı da bardağın arkasına koyun.","Önce kapıyı, sonra pencereyi, en son tavanı gösterin.","Kalemle kâğıda dokunmadan önce masaya iki kez vurun.","Bardağı değil, kalemi alın.","Kâğıdı kalemden önce bana verin.","Gözlerinizi kapatmadan önce elinizi kaldırın.",
-    "Kalemi alın, kâğıda bir daire çizin ve kalemi geri koyun.","Sağ elinizle sol dizinize, sol elinizle sağ omzunuza dokunun.","Pencereyi gösterdikten sonra başınızı sallayın.","Kitabı açın, bir sayfa çevirin ve kapatın.","Kalemi kâğıdın altına, kâğıdı da kitabın üstüne koyun.","Ellerinizi çırpın, ayağa kalkın ve bir adım atın.","Bana kalemi verin ama önce kâğıdı katlayın.","Masadaki en küçük eşyayı alıp bana gösterin.","Kalemi sağ elinize alın, sonra sol elinize geçirin.","Kâğıdın sağ üst köşesine bir çarpı işareti çizin.",
-    "Saatinize bakın, saati söyleyin ve kolunuzu indirin.","Bardağı kaldırın, iki kez sallayın ve masaya koyun.","Gözlerinizi kapatın, ellerinizi dizlerinize koyun ve üçe kadar sayın.","Kapıyı gösterin ama önce tavana bakın.","Kalemle kitaba, kitapla kâğıda dokunun.","Sol elinizi kaldırın, sağ elinizle sol elinizin parmaklarını sayın.","Kâğıdı dörde katlayın ve bana verin.","Kalemi kitabın üstüne koymadan önce kâğıdın üstüne koyun.","Ayağa kalkın, sandalyenin arkasına geçin ve sandalyeye dokunun.","Kâğıda adınızı yazın, kâğıdı katlayın ve bana verin."
+    "Kalemi alın, kâğıdın üstüne koyun ve sonra pencereye bakın.","Ayağa kalkın, kapıya doğru bakın ve tekrar oturun.","Sol elinizle sağ kulağınıza dokunun, sonra gözlerinizi kapatın.","Kâğıdı alın, ikiye katlayın ve masanın kenarına koyun.","Kalemi bardağın önüne, kâğıdı da bardağın arkasına koyun.","Önce kapıyı, sonra pencereyi, en son tavanı gösterin.","Kalemle kâğıda dokunmadan önce masaya iki kez vurun.","Bardağı değil, kalemi alın.","Kâğıdı kalemden önce kutuya koyun.","Gözlerinizi kapatmadan önce elinizi kaldırın.",
+    "Kalemi alın, kâğıda bir daire çizin ve kalemi geri koyun.","Sağ elinizle sol dizinize, sol elinizle sağ omzunuza dokunun.","Pencereyi gösterdikten sonra başınızı sallayın.","Kitabı açın, bir sayfa çevirin ve kapatın.","Kalemi kâğıdın altına, kâğıdı da kitabın üstüne koyun.","Ellerinizi çırpın, ayağa kalkın ve bir adım atın.","Kalemi kutuya koyun ama önce kâğıdı katlayın.","Masadaki en küçük eşyayı alıp havaya kaldırın.","Kalemi sağ elinize alın, sonra sol elinize geçirin.","Kâğıdın sağ üst köşesine bir çarpı işareti çizin.",
+    "Saatinize bakın, saati söyleyin ve kolunuzu indirin.","Bardağı kaldırın, iki kez sallayın ve masaya koyun.","Gözlerinizi kapatın, ellerinizi dizlerinize koyun ve üçe kadar sayın.","Kapıyı gösterin ama önce tavana bakın.","Kalemle kitaba, kitapla kâğıda dokunun.","Sol elinizi kaldırın, sağ elinizle sol elinizin parmaklarını sayın.","Kâğıdı dörde katlayın ve kitabın altına koyun.","Kalemi kitabın üstüne koymadan önce kâğıdın üstüne koyun.","Ayağa kalkın, sandalyenin arkasına geçin ve sandalyeye dokunun.","Kâğıda adınızı yazın, kâğıdı katlayın ve kutuya koyun."
   ]
 };
 

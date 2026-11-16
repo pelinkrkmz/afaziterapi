@@ -1,11 +1,13 @@
-/* AfaziTerapi · Terapist paneli ve hasta ekranı
- * Sunucu (Vercel) varsa çalışır; yoksa site yalnızca serbest çalışma modunda açılır.
- * Terapist: giriş, hasta listesi, ilerleme grafikleri, etkinlik atama, hasta bilgileri.
- * Hasta: kodla giriş, yalnızca atanmış etkinlikler, sonuçlar arka planda sunucuya gönderilir.
+/* AfaziTerapi · Üyelik: giriş ve kayıt, üyenin kişisel sayfası, terapist paneli.
+ * Sunucu (api/) varsa çalışır; yoksa site yalnızca misafir kullanımıyla açılır.
+ *   Misafir  : çalışmaları yapar, hiçbir şey kaydedilmez.
+ *   Üye      : sonuçları kaydedilir; "Sayfam"da geçmişini ve puanlarını görür; isterse terapist koduyla bir terapiste bağlanır.
+ *   Terapist : kendisine bağlanan üyelerin listesini ve sonuçlarını görür; ödev verir, sonuçlara yorum yazar, özel not tutar.
  */
 (function(){
 "use strict";
-var A, P={terapist:null,hastalar:[],afaziTurleri:[],secili:null,sekme:"ilerleme",mesaj:"",hata:"",hasta:null,atama:[],kod:"",onay:null,etkFiltre:"",girisSekme:"giris"};
+var A, P={t:null,uye:null,atama:[],gecmis:[],uyeler:[],afaziTurleri:[],secili:null,sekme:"sonuc",sayfaSekme:"ist",mesaj:"",hata:"",onay:null,etkFiltre:"",
+  gMod:"giris",gRol:"uye",kayitKoduGerekli:false,acik:null,bekleyen:null,kayit:null,onceki:null,ara:"",gecici:""};
 
 function api(yontem,yol,veri){
   return fetch(yol,{method:yontem,credentials:"same-origin",headers:veri?{"Content-Type":"application/json"}:{},body:veri?JSON.stringify(veri):undefined})
@@ -16,135 +18,189 @@ function e(s){return A.esc(s==null?"":s);}
 function ic(n){return A.ic(n);}
 function tarih(t,saatli){var d=new Date(t);return d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"})+(saatli?" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"");}
 function sure(sn){sn=sn||0;return sn<60?sn+" sn":Math.round(sn/60)+" dk";}
-function hno(h){return h&&h.no?"H-"+String(h.no).padStart(3,"0"):"–";}
-function yuzde(a,b){return b?Math.round(100*a/b):null;}
+function puan(s){return s.beklenen?Math.round(100*s.alinan/s.beklenen):null;}
+function puanYaz(p){return p==null?"–":p+" / 100";}
+function ort(l){var a=0,b=0;l.forEach(function(s){a+=s.alinan;b+=s.beklenen;});return b?Math.round(100*a/b):null;}
+function uno(id){return "Ü-"+(id<10000?("0000"+id).slice(-4):id);}
 function etkAd(id){var x=A.etkOf(id);return x?x.ad:id;}
 function alanRenk(id){var x=A.etkOf(id);return A.renk(x?x.alan:"X");}
 function bilgi(){return (P.hata?'<p class="pn-err" role="alert">'+e(P.hata)+'</p>':'')+(P.mesaj?'<p class="pn-ok" role="status">'+e(P.mesaj)+'</p>':'');}
-function temizle(){P.hata="";P.mesaj="";F={};}
 /* Form hata verince yeniden çizildiğinde yazılanlar kaybolmasın (şifreler hariç) */
 var F={};
-function sakla(f){F={};f.querySelectorAll("input,select").forEach(function(x){if(x.id&&x.type!=="password")F[x.id]=x.type==="checkbox"?x.checked:x.value;});}
+function sakla(f){F={};var l=f.querySelectorAll("input,select,textarea");for(var i=0;i<l.length;i++){var x=l[i];if(x.id&&x.type!=="password")F[x.id]=x.type==="checkbox"?x.checked:x.value;}}
+function temizle(){P.hata="";P.mesaj="";F={};}
 function val(id){var x=document.getElementById(id);return x?(x.type==="checkbox"?x.checked:x.value):"";}
+function rol(){return P.t?"terapist":P.uye?"uye":null;}
+function puanCubuk(p){var r=p>=75?"#139A6B":p>=50?"#D98A06":"#E8604C";return '<span class="bar1"><i style="width:'+p+'%;background:'+r+'"></i></span>'+p;}
 
 var AYDINLATMA='<details class="kvkk"><summary>Kişisel verilerin korunması hakkında aydınlatma metni</summary><div>'+
-  '<p><b>Veri sorumlusu:</b> Hastayı takip eden terapist ya da bağlı olduğu kurum.</p>'+
-  '<p><b>İşlenen veriler:</b> Terapist için ad ve e-posta; hasta için yalnızca rumuz (ad soyad değil), yaş, afazi türü, atanan çalışmalar ve çalışma sonuçları (doğru/yanlış sayıları, süre).</p>'+
-  '<p><b>Amaç:</b> Dil ve konuşma terapisinin planlanması ve ilerlemenin izlenmesi.</p>'+
-  '<p><b>Saklama:</b> Veriler terapist hastayı ya da kendi hesabını silene kadar saklanır; silinince bağlı tüm sonuçlar da silinir.</p>'+
-  '<p><b>Yurt dışına aktarım:</b> Veriler şifreli bağlantıyla, Türkiye dışında, Almanya’nın Frankfurt kentindeki sunucularda (Vercel ve Neon altyapısı) tutulur. Bu nedenle KVKK uyarınca hastanın ya da yasal temsilcisinin yurt dışına aktarım için de açık rıza vermesi gerekir.</p>'+
-  '<p><b>Ses tanıma:</b> Hasta sözlü cevabını mikrofona söylediğinde ses, doğru olup olmadığını kontrol etmek için tarayıcının ses tanıma hizmetine (Chrome ve Edge’de Google, Safari’de Apple) gönderilir. Ses kaydı bu sitede saklanmaz; yalnızca duyulan metin sonuçla birlikte terapiste gösterilir.</p>'+
-  '<p><b>Haklar:</b> İlgili kişi 6698 sayılı KVKK’nın 11. maddesindeki haklarını veri sorumlusuna başvurarak kullanabilir.</p>'+
-  '<p>Hastanın gerçek adını, T.C. kimlik numarasını ya da iletişim bilgisini rumuz alanına yazmayın.</p></div></details>';
+  '<p><b>İşlenen veriler:</b> Üyeler için kullanıcı adı, çalışma sonuçları (tarih, çalışma, puan, süre, sözlü cevaplarda duyulan metin) ve terapist girerse yaş ile afazi türü. Terapistler için ad ve e-posta. Ad soyad, telefon ya da kimlik numarası istenmez; kullanıcı adınıza gerçek adınızı yazmanız gerekmez.</p>'+
+  '<p><b>Amaç:</b> Dil ve konuşma çalışmalarında ilerlemenin üyeye ve bağlandığı terapiste gösterilmesi.</p>'+
+  '<p><b>Kim görür:</b> Sonuçları yalnızca üyenin kendisi görür. Üye bir terapist kodu girerse o terapist de görür; üye bağlantıyı istediği an kaldırabilir.</p>'+
+  '<p><b>Saklama ve silme:</b> Veriler hesap silinene kadar saklanır. Üye “Sayfam → Hesabım” bölümünden hesabını ve bütün sonuçlarını kalıcı olarak silebilir.</p>'+
+  '<p><b>Yurt dışına aktarım:</b> Veriler şifreli bağlantıyla, Türkiye dışında, Almanya’nın Frankfurt kentindeki sunucularda (Vercel ve Neon altyapısı) tutulur. Üye olurken bu aktarıma açık rıza verirsiniz.</p>'+
+  '<p><b>Ses tanıma:</b> Sözlü cevap mikrofona söylendiğinde ses, doğruluğunu kontrol etmek için tarayıcının ses tanıma hizmetine (Chrome ve Edge’de Google, Safari’de Apple) gönderilir. Ses kaydı bu sitede saklanmaz.</p>'+
+  '<p><b>Haklar:</b> 6698 sayılı KVKK’nın 11. maddesindeki haklarınızı site yöneticisine başvurarak kullanabilirsiniz.</p></div></details>';
 
-/* ---------- Ortak başlık ---------- */
-function baslik(){
-  var t=P.terapist;
-  return '<header class="top pn-top"><div class="box"><button class="logo" data-act="home" aria-label="Tanıtım sayfası"><span class="mark">'+A.LOGO+'</span><span><span class="n">AfaziTerapi</span><br><span class="s">Terapist paneli</span></span></button>'+
-    '<div class="nav">'+(t?'<button class="b" data-act="tPanel">'+ic("list")+'Hastalarım</button><button class="b hide-s" data-act="testler">'+ic("play")+'Çalışmalar</button><button class="b hide-s" data-act="tHesap">Hesabım</button><button class="b line" data-act="tCikis">Çıkış</button>':'')+'</div></div></header>';
+/* ================= Giriş ve kayıt ================= */
+function vGiris(){
+  var k=P.gMod==="kayit", t=P.gRol==="terapist";
+  var govde;
+  if(!k) govde='<form id="gform" class="pn-form" novalidate>'+
+    '<label for="g_k">Kullanıcı adı ya da e-posta</label><input id="g_k" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" value="'+e(F.g_k||"")+'">'+
+    '<p class="hintx">Üyeler kullanıcı adıyla, terapistler e-posta adresiyle girer.</p>'+
+    '<label for="g_s">Şifre</label><input id="g_s" type="password" autocomplete="current-password" maxlength="200">'+bilgi()+
+    '<button class="b fill lg" type="submit">Giriş yap</button></form>'+
+    '<p class="altnot">Hesabınız yok mu? <button class="link" data-act="uyeOl">Üye olun</button></p>'+
+    '<p class="altnot kucuk">Şifresini unutan üyeler terapistinden yeni şifre isteyebilir.</p>';
+  else govde='<div class="pn-tabs"><button class="'+(!t?"on":"")+'" data-act="gRol" data-id="uye">Üyeyim</button><button class="'+(t?"on":"")+'" data-act="gRol" data-id="terapist">Terapistim</button></div>'+
+    (t?'<form id="tkform" class="pn-form" novalidate>'+
+      '<label for="t_ad">Adınız</label><input id="t_ad" autocomplete="name" maxlength="80" value="'+e(F.t_ad||"")+'">'+
+      '<label for="t_ep">E-posta</label><input id="t_ep" type="email" autocomplete="email" maxlength="120" value="'+e(F.t_ep||"")+'">'+
+      '<label for="t_si">Şifre (en az 10 karakter)</label><input id="t_si" type="password" autocomplete="new-password" maxlength="200">'+
+      (P.kayitKoduGerekli?'<label for="t_kk">Davet kodu</label><input id="t_kk" autocomplete="off" maxlength="40" spellcheck="false" value="'+e(F.t_kk||"")+'"><p class="hintx">Terapist hesabı yalnızca davet koduyla açılır. Kodu site yöneticisinden alın.</p>':'')+
+      AYDINLATMA+'<label class="chk" for="t_ok"><input id="t_ok" type="checkbox"'+(F.t_ok?" checked":"")+'> <span>Aydınlatma metnini okudum ve kabul ediyorum.</span></label>'+bilgi()+
+      '<button class="b fill lg" type="submit">Terapist hesabı aç</button></form>'
+     :'<form id="ukform" class="pn-form" novalidate>'+
+      '<label for="u_k">Kullanıcı adı</label><input id="u_k" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" value="'+e(F.u_k||"")+'">'+
+      '<p class="hintx">3-20 karakter; harf ve rakam. Gerçek adınızı yazmanız gerekmez (ör. ayse62).</p>'+
+      '<label for="u_s">Şifre (en az 6 karakter)</label><input id="u_s" type="password" autocomplete="new-password" maxlength="200">'+
+      '<p class="hintx">Şifrenizi bir yere not edin. E-posta istemediğimiz için unutulan şifreyi yalnızca bağlandığınız terapist yenileyebilir.</p>'+
+      '<label for="u_t">Terapist kodu (varsa)</label><input id="u_t" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="T-XXXXXX" value="'+e(F.u_t||"")+'">'+
+      '<p class="hintx">Terapistiniz size bir kod verdiyse yazın; sonuçlarınızı o da görür. Boş bırakabilir, sonra da ekleyebilirsiniz.</p>'+
+      AYDINLATMA+'<label class="chk" for="u_ok"><input id="u_ok" type="checkbox"'+(F.u_ok?" checked":"")+'> <span>Aydınlatma metnini okudum; çalışma sonuçlarımın kaydedilmesine ve Almanya’daki sunucularda saklanmasına açık rıza veriyorum.</span></label>'+bilgi()+
+      '<button class="b fill lg" type="submit">Üye ol</button></form>')+
+    '<p class="altnot">Zaten hesabınız var mı? <button class="link" data-act="girisAc">Giriş yapın</button></p>';
+  return A.header()+'<main class="box page pn-narrow"><div class="pn-card"><h1 class="fd auth-h">'+(k?"Üye ol":"Giriş yap")+'</h1>'+govde+'</div>'+
+    '<p class="altnot"><button class="link" data-act="testler">Üye olmadan çalışmalara dön</button></p></main>';
 }
 
-/* ---------- Giriş seçimi ---------- */
-function vGirisler(){
-  A.S.panel=false;
-  return A.header()+'<main class="box page"><div class="th2"><p class="eye">Giriş</p><h1 class="fd">Kim olarak giriyorsunuz?</h1></div>'+
-    '<div class="gsec"><button class="gk2" style="'+A.renk("D")+'" data-act="tGirisAc"><span class="ei">'+ic("pulse")+'</span><b>Terapist</b><span>Hastalarınızı takip edin, çalışma atayın, ilerlemeyi görün.</span></button>'+
-    '<button class="gk2" style="'+A.renk("B")+'" data-act="hGirisAc"><span class="ei">'+ic("chat")+'</span><b>Hasta</b><span>Terapistinizin verdiği kodla girin ve size ayrılan çalışmaları yapın.</span></button></div></main>';
+/* ================= Üye: ödevler, bitiş notu, Sayfam ================= */
+function odevler(){
+  var as=P.atama.map(function(a){var x=A.etkOf(a.etkinlik);if(!x||!A.hazir(x))return "";
+    var yap=P.gecmis.filter(function(s){return s.etkinlik===a.etkinlik&&s.seviye===a.seviye;}), son=yap[0];
+    return '<button class="odev" style="'+A.renk(x.alan)+'" data-act="odevBasla" data-id="'+x.id+'|'+a.seviye+'"><span class="oi">'+ic(x.ik||A.BIK[x.alan])+'</span><span class="ot"><b>'+e(x.ad)+'</b><span>'+A.LVAD[a.seviye]+' seviye · '+(son?'son puanınız '+puan(son):'henüz yapmadınız')+'</span></span><span class="ob">'+ic("play")+'Başla</span></button>';}).join("");
+  var hos=!P.gecmis.length?'<div class="davet"><span>'+ic("user")+'<b>Hoş geldiniz, '+e(P.uye.kullanici)+'!</b> Bitirdiğiniz her çalışma kaydedilir; tarihini ve puanını “Sayfam” bölümünde görürsünüz.</span></div>':'';
+  if(!as) return hos;
+  return hos+'<section class="odevler"><h2 class="fd">'+ic("pulse")+'Terapistinizin verdiği ödevler</h2>'+as+'</section>';
+}
+function bitisNotu(){
+  var k=P.kayit, s='';
+  if(k==="bekliyor") s='<p class="sub">Sonucunuz kaydediliyor…</p>';
+  else if(k==="hata") s='<p class="pn-err">Sonuç kaydedilemedi. İnternet bağlantınızı kontrol edin.</p>';
+  else if(k==="tamam") s='<p class="pn-ok">Sonucunuz kaydedildi.</p>';
+  if(P.onceki!=null&&P.sonPuan!=null){var f=P.sonPuan-P.onceki;
+    s+='<p class="sub kars'+(f>0?" iyi":"")+'">'+(f>0?'Bu çalışmada geçen seferden '+f+' puan fazla aldınız. Harika!':f===0?'Geçen seferle aynı puanı aldınız.':'Geçen sefer '+P.onceki+' puan almıştınız. Tekrar ettikçe kolaylaşacak.')+'</p>';}
+  return s+'<button class="b line sm" data-act="sayfam">'+ic("user")+'Sayfamda gör</button>';
+}
+function vSayfam(){
+  var u=P.uye, g=P.gecmis, sk=P.sayfaSekme;
+  var tab=function(id,ad){return '<button class="'+(sk===id?"on":"")+'" data-act="sayfaSekme" data-id="'+id+'">'+ad+'</button>';};
+  return A.header()+'<main class="box page"><div class="pn-head"><div><p class="eye">Üye no '+uno(u.no)+(u.terapist?' · Terapist: '+e(u.terapist):'')+'</p><h1 class="fd">Merhaba, '+e(u.kullanici)+'</h1></div>'+
+    '<button class="b fill" data-act="testler">'+ic("play")+'Çalışmalara git</button></div>'+
+    '<div class="pn-tabs wide">'+tab("ist","İstatistiklerim")+tab("hesap","Hesabım")+'</div>'+bilgi()+(sk==="ist"?uyeIst(g):uyeHesap(u))+'</main>';
+}
+function uyeIst(g){
+  if(!g.length) return '<div class="pn-card pn-empty"><b>Henüz kayıtlı çalışmanız yok.</b><p>Bir çalışmayı bitirdiğinizde tarihi ve puanı burada görünür.</p><button class="b fill" data-act="testler">'+ic("play")+'İlk çalışmaya başla</button></div>';
+  var hafta=g.filter(function(s){return Date.now()-new Date(s.tarih)<7*864e5;}).length;
+  var by={},sira=[];g.forEach(function(s){var k=s.etkinlik+"|"+s.seviye;if(!by[k]){by[k]=[];sira.push(k);}by[k].push(s);});
+  var pr=function(p){return '<span class="gp2'+(p==null?"":p>=75?" iyi":p>=50?" orta":" dusuk")+'"><b>'+(p==null?"–":p)+'</b><small>puan</small></span>';};
+  var ozet=sira.map(function(k){var l=by[k],p=k.split("|"),en=Math.max.apply(null,l.map(function(s){return puan(s)||0;}));
+    return '<li><span class="dot" style="'+alanRenk(p[0])+'"></span><span class="gt2"><b>'+e(etkAd(p[0]))+' · '+A.LVAD[p[1]]+'</b><span>'+l.length+' kez çalıştınız · en iyi puanınız '+en+' · son: '+tarih(l[0].tarih)+'</span></span>'+pr(puan(l[0]))+'</li>';}).join("");
+  var yorumlar=g.filter(function(s){return s.yorum;}).slice(0,3).map(function(s){return '<div class="yorum"><span>'+tarih(s.tarih)+' · '+e(etkAd(s.etkinlik))+' ('+A.LVAD[s.seviye]+')</span><p>'+e(s.yorum)+'</p></div>';}).join("");
+  var satir=g.slice(0,100).map(function(s){return '<li><span class="dot" style="'+alanRenk(s.etkinlik)+'"></span><span class="gt2"><b>'+e(etkAd(s.etkinlik))+'</b><span>'+tarih(s.tarih,true)+' · '+A.LVAD[s.seviye]+' · '+(s.d+s.e)+' / '+s.madde+' doğru'+(s.sure_sn?' · '+sure(s.sure_sn):'')+'</span>'+
+    (s.yorum?'<span class="gy"><b>Terapistinizin yorumu:</b> '+e(s.yorum)+'</span>':'')+'</span>'+pr(puan(s))+'</li>';}).join("");
+  return '<div class="kpis"><div class="kpi"><span>Toplam çalışma</span><b>'+g.length+'</b></div><div class="kpi"><span>Bu hafta</span><b>'+hafta+'</b></div><div class="kpi"><span>Ortalama puan</span><b>'+(ort(g)==null?"–":ort(g))+'</b></div><div class="kpi"><span>Son çalışma</span><b class="sm">'+tarih(g[0].tarih)+'</b></div></div>'+
+    (yorumlar?'<div class="pn-card"><h3 class="fd">Terapistinizin son yorumları</h3>'+yorumlar+'</div>':'')+
+    '<div class="pn-card"><h3 class="fd">Puanlarım</h3>'+cizgi(g.slice().reverse())+'</div>'+
+    '<div class="pn-card"><h3 class="fd">Çalışmalara göre son durum</h3><ul class="glist">'+ozet+'</ul></div>'+
+    '<div class="pn-card"><h3 class="fd">Bütün çalışmalarım</h3><ul class="glist">'+satir+'</ul>'+
+    '<p class="hintx">Puan 100 üzerinden hesaplanır: yardımsız doğru tam, ipucuyla ya da sonraki denemede bulunan doğru yarım puan sayılır.</p></div>';
+}
+function uyeHesap(u){
+  return '<div class="pn-card pn-narrow2"><h3 class="fd">Terapistim</h3>'+
+    (u.terapist?'<p class="sub">Terapistiniz: <b>'+e(u.terapist)+'</b>. Sonuçlarınızı görebilir, size ödev verebilir ve çalışmalarınıza yorum yazabilir.</p>'+
+      (P.onay==="ayril"?'<div class="ctrl sol"><span class="hint">Terapistiniz sonuçlarınızı artık göremeyecek; ödevler ve yorumlar silinecek.</span><button class="b del" data-act="ayril">Bağlantıyı kaldır</button><button class="b line" data-act="vazgec">Vazgeç</button></div>':'<button class="b line" data-act="ayrilSor">Bağlantıyı kaldır</button>')
+     :'<p class="sub">Bir terapiste bağlı değilsiniz; sonuçlarınızı yalnızca siz görüyorsunuz. Terapistiniz size bir kod verdiyse buraya yazın.</p>'+
+      '<form id="bform" class="pn-form" novalidate><label for="b_k">Terapist kodu</label><input id="b_k" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="T-XXXXXX" value="'+e(F.b_k||"")+'">'+
+      '<label class="chk" for="b_ok"><input id="b_ok" type="checkbox"'+(F.b_ok?" checked":"")+'> <span>Bu terapistin geçmiş ve gelecek çalışma sonuçlarımı görmesine onay veriyorum.</span></label><button class="b fill" type="submit">Terapiste bağlan</button></form>')+'</div>'+
+    '<div class="pn-card pn-narrow2"><h3 class="fd">Şifre değiştir</h3><form id="usform" class="pn-form" novalidate><label for="s_e">Mevcut şifre</label><input id="s_e" type="password" autocomplete="current-password">'+
+    '<label for="s_y">Yeni şifre (en az 6 karakter)</label><input id="s_y" type="password" autocomplete="new-password"><button class="b fill" type="submit">Şifreyi değiştir</button></form></div>'+
+    '<div class="pn-card pn-narrow2"><h3 class="fd">Oturum</h3><p class="sub">Bu cihazda '+e(u.kullanici)+' olarak giriş yaptınız.</p><button class="b line" data-act="cikis">Çıkış yap</button></div>'+
+    '<div class="pn-card pn-narrow2 tehlike"><h3 class="fd">Hesabımı sil</h3><p class="sub">Hesabınız ve bütün çalışma sonuçlarınız kalıcı olarak silinir. Bu işlem geri alınamaz.</p>'+
+    (P.onay==="sil"?'<form id="udform" class="pn-form" novalidate><label for="d_s">Onaylamak için şifrenizi yazın</label><input id="d_s" type="password" autocomplete="current-password"><div class="ctrl sol"><button class="b del" type="submit">Hesabımı kalıcı olarak sil</button><button class="b line" type="button" data-act="vazgec">Vazgeç</button></div></form>':'<button class="b line del2" data-act="silSor">Hesabımı sil</button>')+'</div>';
 }
 
-/* ---------- Terapist girişi ---------- */
-function vTGiris(){
-  var k=P.girisSekme==="kayit";
-  return baslik()+'<main class="box page pn-narrow"><div class="pn-card"><div class="pn-tabs"><button class="'+(!k?"on":"")+'" data-act="tSekmeG">Giriş yap</button><button class="'+(k?"on":"")+'" data-act="tSekmeK">Hesap oluştur</button></div>'+
-    '<form id="tform" class="pn-form" novalidate>'+
-    (k?'<label for="t_ad">Adınız</label><input id="t_ad" autocomplete="name" maxlength="80" value="'+e(F.t_ad||"")+'">':'')+
-    (k&&P.kayitKoduGerekli?'<label for="t_kk">Davet kodu</label><input id="t_kk" autocomplete="off" maxlength="40" spellcheck="false" value="'+e(F.t_kk||"")+'"><p class="hintx">Terapist hesabı yalnızca davet koduyla açılabilir. Kodu site yöneticisinden alın.</p>':'')+
-    '<label for="t_ep">E-posta</label><input id="t_ep" type="email" autocomplete="email" maxlength="120" value="'+e(F.t_ep||"")+'">'+
-    '<label for="t_si">Şifre'+(k?' (en az 10 karakter)':'')+'</label><input id="t_si" type="password" autocomplete="'+(k?"new-password":"current-password")+'" maxlength="200">'+
-    (k?AYDINLATMA+'<label class="chk" for="t_ok"><input id="t_ok" type="checkbox"'+(F.t_ok?" checked":"")+'> Aydınlatma metnini okudum; hastalarım için yalnızca rumuz kullanacağım ve yurt dışına aktarım dahil açık rızalarını alacağım.</label>':'')+
-    bilgi()+'<button class="b fill lg" type="submit">'+(k?"Hesap oluştur":"Giriş yap")+'</button></form></div></main>';
-}
-
-/* ---------- Terapist: hasta listesi ---------- */
-function vTPanel(){
-  var hs=P.hastalar, q=(P.ara||"").toLocaleLowerCase("tr");
-  var gs=q?hs.filter(function(h){return (hno(h)+" "+h.rumuz+" "+(h.dosya_no||"")).toLocaleLowerCase("tr").indexOf(q)>=0;}):hs;
+/* ================= Terapist: üyeler ================= */
+function kodKutu(){return '<div class="tkod"><span>Terapist kodunuz</span><b>'+e(P.t.kod)+'</b><button class="b line sm" data-act="kopyala" data-id="'+e(P.t.kod)+'">Kopyala</button></div>';}
+function vUyeler(){
+  var us=P.uyeler, q=(P.ara||"").toLocaleLowerCase("tr");
+  var gs=q?us.filter(function(h){return (uno(h.id)+" "+h.rumuz+" "+(h.afazi||"")).toLocaleLowerCase("tr").indexOf(q)>=0;}):us;
   var rows=gs.map(function(h){
-    return '<tr class="srow" data-act="tHastaAc" data-id="'+h.id+'" tabindex="0"><td class="hn">'+hno(h)+'</td><td><b>'+e(h.rumuz)+'</b>'+(h.dosya_no?'<br><small class="dn">Dosya: '+e(h.dosya_no)+'</small>':'')+'</td><td>'+e(h.afazi||"–")+'</td><td>'+(h.yas||"–")+'</td>'+
-      '<td>'+(h.son?tarih(h.son):"Henüz yok")+'</td><td>'+(h.basari==null?"–":basariCubuk(h.basari))+'</td><td class="ok2">'+ic("arrowR")+'</td></tr>';
+    return '<tr class="srow" data-act="uyeAc" data-id="'+h.id+'" tabindex="0"><td class="hn">'+uno(h.id)+'</td><td><b>'+e(h.rumuz)+'</b></td><td>'+e(h.afazi&&h.afazi!=="Belirlenmedi"?h.afazi:"–")+'</td><td>'+(h.yas||"–")+'</td>'+
+      '<td>'+(h.son?tarih(h.son):"Henüz yok")+'</td><td>'+h.calisma+'</td><td>'+(h.puan==null?"–":puanCubuk(h.puan))+'</td><td>'+(h.odev||"–")+'</td><td class="ok2">'+ic("arrowR")+'</td></tr>';
   }).join("");
-  return baslik()+'<main class="box page"><div class="pn-head"><div><p class="eye">Terapist paneli</p><h1 class="fd">Hastalarım</h1></div><button class="b fill" data-act="tYeniAc">'+ic("plus")+'Yeni hasta</button></div>'+bilgi()+
-    (hs.length?'<div class="pn-card">'+(hs.length>6?'<div class="pn-filter" style="margin:0 0 12px"><label class="pn-f" for="ara">Ara</label><input id="ara" type="search" placeholder="Hasta no, rumuz ya da dosya no" value="'+e(P.ara||"")+'" style="flex:1;max-width:360px">'+(q&&!gs.length?'<span class="hintx">Eşleşen hasta yok.</span>':'')+'</div>':'')+
-      '<div class="tw"><table class="pt pn-t"><thead><tr><th>Hasta No</th><th>Rumuz</th><th>Afazi türü</th><th>Yaş</th><th>Son çalışma</th><th>Başarı (30 gün)</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'
-      :'<div class="pn-card pn-empty"><b>Henüz hasta eklemediniz.</b><p>“Yeni hasta” ile rumuz, yaş ve afazi türünü girin. Sistem hastaya bir hasta numarası ve giriş kodu verir.</p><button class="b fill" data-act="tYeniAc">'+ic("plus")+'Yeni hasta</button></div>')+'</main>';
+  return A.header()+'<main class="box page"><div class="pn-head"><div><p class="eye">Terapist paneli</p><h1 class="fd">Üyelerim</h1></div>'+kodKutu()+'</div>'+bilgi()+
+    (us.length?'<div class="pn-card">'+(us.length>8?'<div class="pn-filter" style="margin:0 0 12px"><label class="pn-f" for="ara">Ara</label><input id="ara" type="search" placeholder="Üye no, kullanıcı adı ya da afazi türü" value="'+e(P.ara||"")+'" style="flex:1;max-width:360px">'+(q&&!gs.length?'<span class="hintx">Eşleşen üye yok.</span>':'')+'</div>':'')+
+      '<div class="tw"><table class="pt pn-t"><thead><tr><th>Üye no</th><th>Kullanıcı adı</th><th>Afazi türü</th><th>Yaş</th><th>Son çalışma</th><th>Çalışma</th><th>Puan (30 gün)</th><th>Ödev</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="hintx">Yeni bir üyenin listenize eklenmesi için terapist kodunuzu ona verin; üye olurken ya da “Sayfam → Hesabım” bölümünde bu kodu yazar.</p></div>'
+     :'<div class="pn-card pn-empty"><b>Henüz size bağlı üye yok.</b><p>Terapist kodunuzu danışanlarınıza verin. Üye olurken ya da “Sayfam → Hesabım” bölümünde bu kodu yazdıklarında burada görünürler ve sonuçlarını izleyebilirsiniz.</p><p class="kod">'+e(P.t.kod)+'</p></div>')+'</main>';
 }
-function basariCubuk(p){var r=p>=75?"#139A6B":p>=50?"#D98A06":"#E8604C";return '<span class="bar1"><i style="width:'+p+'%;background:'+r+'"></i></span> %'+p;}
-
-/* ---------- Terapist: yeni hasta ---------- */
-function afaziSecim(id,deger){return '<select id="'+id+'">'+P.afaziTurleri.map(function(t){return '<option'+(t===deger?" selected":"")+'>'+e(t)+'</option>';}).join("")+'</select>';}
-function vTYeni(){
-  if(P.kod) return baslik()+'<main class="box page pn-narrow"><div class="pn-card"><p class="eye">Hasta eklendi · '+hno({no:P.yeniNo})+'</p><h1 class="fd">Giriş kodu</h1><p class="sub">Bu kodu hastaya ya da yakınına verin. Hasta siteyi açıp <b>Giriş → Hasta</b> bölümüne kodu yazar.</p>'+
-    '<p class="kod">'+e(P.kod)+'</p><div class="ctrl" style="justify-content:flex-start"><button class="b line" data-act="kopyala" data-id="'+e(P.kod)+'">Kodu kopyala</button><button class="b fill" data-act="tHastaAc" data-id="'+P.yeniId+'">Çalışma ata'+ic("arrowR")+'</button></div></div></main>';
-  return baslik()+'<main class="box page pn-narrow"><div class="pn-card"><p class="eye">Yeni hasta</p><h1 class="fd">Hasta ekle</h1>'+
-    '<form id="yform" class="pn-form" novalidate><label for="y_r">Rumuz</label><input id="y_r" maxlength="40" placeholder="Örn. AY-62" value="'+e(F.y_r||"")+'"><p class="hintx">Gerçek ad yazmayın. Baş harfler ve bir sayı yeterli.</p>'+
-    '<label for="y_d">Kurum dosya no (isteğe bağlı)</label><input id="y_d" maxlength="30" value="'+e(F.y_d||"")+'"><p class="hintx">Hastayı kendi kayıtlarınızla eşleştirmek için. T.C. kimlik numarası yazmayın. Sistem ayrıca otomatik bir hasta numarası verir.</p>'+
-    '<label for="y_y">Yaş</label><input id="y_y" type="number" min="1" max="120" inputmode="numeric" value="'+e(F.y_y||"")+'">'+
-    '<label for="y_a">Afazi türü</label>'+afaziSecim("y_a",F.y_a||"Belirlenmedi")+AYDINLATMA+
-    '<label class="chk" for="y_ok"><input id="y_ok" type="checkbox"'+(F.y_ok?" checked":"")+'> Hastanın ya da yasal temsilcisinin, verilerin işlenmesi ve yurt dışında (Almanya) saklanması için açık rızasını aldım.</label>'+bilgi()+
-    '<div class="ctrl" style="justify-content:flex-start"><button class="b fill lg" type="submit">Hastayı ekle</button><button class="b line lg" type="button" data-act="tPanel">Vazgeç</button></div></form></div></main>';
+function vUye(){
+  var h=P.secili.uye, sk=P.sekme;
+  var tab=function(id,ad){return '<button class="'+(sk===id?"on":"")+'" data-act="uyeSekme" data-id="'+id+'">'+ad+'</button>';};
+  var ic_=sk==="sonuc"?sonuclar():sk==="odev"?odevPanel():notlar();
+  return A.header()+'<main class="box page"><button class="b back2" data-act="uyeler">'+ic("arrowL")+'Üyelerim</button>'+
+    '<div class="pn-head"><div><p class="eye">'+uno(h.id)+(h.afazi&&h.afazi!=="Belirlenmedi"?" · "+e(h.afazi):"")+(h.yas?" · "+h.yas+" yaş":"")+'</p><h1 class="fd">'+e(h.rumuz)+'</h1></div></div>'+
+    '<div class="pn-tabs wide">'+tab("sonuc","Sonuçlar")+tab("odev","Ödevler")+tab("not","Notlar ve bilgiler")+'</div>'+bilgi()+ic_+'</main>';
 }
-
-/* ---------- Terapist: hasta ayrıntısı ---------- */
-function vTHasta(){
-  var h=P.secili.hasta, sk=P.sekme;
-  var tab=function(id,ad){return '<button class="'+(sk===id?"on":"")+'" data-act="tSekme" data-id="'+id+'">'+ad+'</button>';};
-  var ic_=sk==="ilerleme"?ilerleme():sk==="atama"?atamaPanel():bilgiler();
-  return baslik()+'<main class="box page"><button class="b back2" data-act="tPanel">'+ic("arrowL")+'Hastalarım</button>'+
-    '<div class="pn-head"><div><p class="eye">'+hno(h)+(h.dosya_no?" · Dosya "+e(h.dosya_no):"")+" · "+e(h.afazi||"")+(h.yas?" · "+h.yas+" yaş":"")+'</p><h1 class="fd">'+e(h.rumuz)+'</h1></div><div class="kodk"><span>Giriş kodu</span><b>'+e(h.kod)+'</b></div></div>'+
-    '<div class="pn-tabs wide">'+tab("ilerleme","Sonuçlar")+tab("atama","Ödevler")+tab("bilgi","Bilgiler")+'</div>'+bilgi()+ic_+'</main>';
-}
-function ilerleme(){
+function filtreli(){var ss=P.secili.sonuc.slice().reverse();return P.etkFiltre?ss.filter(function(s){return s.etkinlik===P.etkFiltre;}):ss;}
+function sonuclar(){
   var ss=P.secili.sonuc.slice().reverse(), f=P.etkFiltre;
-  if(!ss.length) return '<div class="pn-card pn-empty"><b>Henüz sonuç yok.</b><p>Hasta kendisine verilen bir ödevi bitirdiğinde sonuçlar burada görünür.</p></div>';
-  var fs=f?ss.filter(function(s){return s.etkinlik===f;}):ss;
-  var etks=[];ss.forEach(function(s){if(etks.indexOf(s.etkinlik)<0)etks.push(s.etkinlik);});
-  var top=fs.reduce(function(o,s){o.a+=s.alinan;o.b+=s.beklenen;o.sure+=s.sure_sn||0;return o;},{a:0,b:0,sure:0});
-  // çalışma + seviye özeti
-  var oz={},sira=[];fs.forEach(function(s){var k=s.etkinlik+"|"+s.seviye;if(!oz[k]){oz[k]={n:0,a:0,b:0,son:null};sira.push(k);}oz[k].n++;oz[k].a+=s.alinan;oz[k].b+=s.beklenen;oz[k].son=s;});
-  var ozet=sira.map(function(k){var o=oz[k],p=k.split("|");return '<tr><td><span class="dot" style="'+alanRenk(p[0])+'"></span>'+e(etkAd(p[0]))+'</td><td>'+A.LVAD[p[1]]+'</td><td>'+o.n+'</td><td>'+(o.son.d+o.son.e)+' / '+o.son.madde+'</td><td><b>'+(o.b?"%"+yuzde(o.a,o.b):"–")+'</b></td></tr>';}).join("");
-  var son=fs.slice().reverse().slice(0,60).map(function(s){var ac=P.acikSonuc===s.id;
-    return '<tr class="srow'+(ac?" ac":"")+'" data-act="sonucAc" data-id="'+s.id+'" tabindex="0"><td>'+tarih(s.tarih,true)+'</td><td><span class="dot" style="'+alanRenk(s.etkinlik)+'"></span>'+e(etkAd(s.etkinlik))+(s.oz?' <span class="etk oz" title="Sözlü ya da yazılı cevapları hasta kendisi işaretledi">kendi işaretledi</span>':'')+'</td><td>'+A.LVAD[s.seviye]+'</td><td>'+(s.d+s.e)+' / '+s.madde+'</td><td><b>'+(s.beklenen?"%"+yuzde(s.alinan,s.beklenen):"–")+'</b></td><td>'+(s.sure_sn?sure(s.sure_sn):"–")+'</td><td class="ok2">'+(ac?"▲":"▼")+'</td></tr>'+
-      (ac?'<tr class="sdet"><td colspan="7">'+maddeler(s)+'</td></tr>':'');}).join("");
+  if(!ss.length) return '<div class="pn-card pn-empty"><b>Henüz sonuç yok.</b><p>Üye bir çalışmayı bitirdiğinde sonucu burada görünür.</p></div>';
+  var fs=filtreli(), etks=[];ss.forEach(function(s){if(etks.indexOf(s.etkinlik)<0)etks.push(s.etkinlik);});
+  var top=0;fs.forEach(function(s){top+=s.sure_sn||0;});
+  var by={},sira=[];fs.forEach(function(s){var k=s.etkinlik+"|"+s.seviye;if(!by[k]){by[k]=[];sira.push(k);}by[k].push(s);});
+  var ozet=sira.map(function(k){var l=by[k],p=k.split("|");return '<tr><td><span class="dot" style="'+alanRenk(p[0])+'"></span>'+e(etkAd(p[0]))+'</td><td>'+A.LVAD[p[1]]+'</td><td>'+l.length+'</td><td>'+puanYaz(puan(l[0]))+'</td><td><b>'+puanYaz(puan(l[l.length-1]))+'</b></td><td>'+puanYaz(ort(l))+'</td></tr>';}).join("");
+  var son=fs.slice().reverse().slice(0,80).map(function(s){var ac=P.acik===s.id;
+    return '<tr class="srow'+(ac?" ac":"")+'" data-act="sonucAc" data-id="'+s.id+'" tabindex="0"><td>'+tarih(s.tarih,true)+'</td><td><span class="dot" style="'+alanRenk(s.etkinlik)+'"></span>'+e(etkAd(s.etkinlik))+'</td><td>'+A.LVAD[s.seviye]+'</td><td>'+(s.d+s.e)+' / '+s.madde+'</td><td><b>'+puanYaz(puan(s))+'</b></td><td>'+(s.sure_sn?sure(s.sure_sn):"–")+'</td><td>'+(s.yorum?'<span class="etk tr">Yorum var</span>':'')+'</td><td class="ok2">'+(ac?"▲":"▼")+'</td></tr>'+
+      (ac?'<tr class="sdet"><td colspan="8">'+yorumForm(s)+maddeler(s)+'</td></tr>':'');}).join("");
   var secim='<label class="pn-f" for="efil">Çalışma</label><select id="efil" data-ch="etkFiltre"><option value="">Tümü</option>'+etks.map(function(x){return '<option value="'+x+'"'+(x===f?" selected":"")+'>'+e(etkAd(x))+'</option>';}).join("")+'</select>';
-  return '<div class="pn-filter">'+secim+'<span class="sp" aria-hidden="true"></span><button class="b line sm" data-act="csvOturum">'+ic("list")+'Excel’e aktar</button></div>'+
-    '<p class="ozet1"><b>'+fs.length+'</b> çalışma · ortalama başarı <b>'+(top.b?"%"+yuzde(top.a,top.b):"–")+'</b> · toplam <b>'+sure(top.sure)+'</b></p>'+
-    '<div class="pn-card"><h3 class="fd">Başarı, çalışma çalışma</h3>'+cizgi(fs)+'</div>'+
-    '<div class="pn-card"><h3 class="fd">Çalışmalara göre</h3><div class="tw"><table class="pt pn-t"><thead><tr><th>Çalışma</th><th>Seviye</th><th>Kaç kez</th><th>Son sonuç</th><th>Ortalama başarı</th></tr></thead><tbody>'+ozet+'</tbody></table></div></div>'+
-    '<div class="pn-card"><h3 class="fd">Tüm çalışmalar</h3><p class="hintx">Soru soru görmek için bir satıra dokunun. “Yardımla doğru”: ipucu kullanarak ya da ikinci denemede bulunan cevap. Sözlü cevaplar mikrofonla dinlenip otomatik kontrol edilir; hastanın söylediği de görünür. “Kendi işaretledi”: mikrofon kullanılamadığında ya da yazılı cevaplarda hasta cevabını kendisi işaretledi.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Tarih</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Başarı</th><th>Süre</th><th></th></tr></thead><tbody>'+son+'</tbody></table></div></div>';
+  return '<div class="pn-filter">'+secim+'<span class="sp" aria-hidden="true"></span><button class="b line sm" data-act="csv">'+ic("list")+'Excel’e aktar</button></div>'+
+    '<p class="ozet1"><b>'+fs.length+'</b> çalışma · ortalama puan <b>'+(ort(fs)==null?"–":ort(fs))+'</b> · toplam süre <b>'+sure(top)+'</b></p>'+
+    '<div class="pn-card"><h3 class="fd">Puanlar, çalışma çalışma</h3>'+cizgi(fs)+'</div>'+
+    '<div class="pn-card"><h3 class="fd">Çalışmalara göre</h3><div class="tw"><table class="pt pn-t"><thead><tr><th>Çalışma</th><th>Seviye</th><th>Kaç kez</th><th>İlk puan</th><th>Son puan</th><th>Ortalama</th></tr></thead><tbody>'+ozet+'</tbody></table></div></div>'+
+    '<div class="pn-card"><h3 class="fd">Bütün çalışmalar</h3><p class="hintx">Soruları görmek ve yorum yazmak için bir satıra dokunun.</p><div class="tw"><table class="pt pn-t"><thead><tr><th>Ne zaman</th><th>Çalışma</th><th>Seviye</th><th>Doğru</th><th>Puan</th><th>Süre</th><th></th><th></th></tr></thead><tbody>'+son+'</tbody></table></div></div>';
+}
+function yorumForm(s){
+  return '<form class="yform" id="yform" data-sid="'+s.id+'" novalidate><label for="y_m"><b>Bu çalışmaya yorumunuz</b> <small>(üye kendi sayfasında görür)</small></label>'+
+    '<textarea id="y_m" rows="2" maxlength="600" placeholder="Örn. Çok iyi; bu hafta aynı çalışmayı orta seviyede deneyin.">'+e(s.yorum||"")+'</textarea>'+
+    '<div class="ctrl sol"><button class="b fill sm" type="submit">Yorumu kaydet</button>'+(s.yorum?'<button class="b line sm" type="button" data-act="yorumSil" data-id="'+s.id+'">Yorumu sil</button>':'')+'</div></form>';
 }
 function maddeler(s){
   var a=s.ayrinti||[];
   if(!a.length) return '<p class="hintx">Bu çalışma için soru ayrıntısı yok.</p>';
   var ad={D:"Doğru",E:"Yardımla doğru",Y:"Yanlış",YY:"Boş geçti"};
-  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"–")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+(m.s?'<span class="mi soy">Söylediği: “'+e(m.s)+'”</span>':'')+'</li>';}).join("")+'</ol>';
+  return '<ol class="mlist">'+a.map(function(m){return '<li><span class="mk '+(m.p||"n")+'">'+(m.p?ad[m.p]:"–")+'</span><span class="mt">'+e(m.m||"–")+'</span>'+(m.i?'<span class="mi">'+m.i+' ipucu</span>':'')+(m.s?'<span class="mi soy">Söylediği: “'+e(m.s)+'”</span>':'')+(m.oz&&m.p?'<span class="mi">kendi işaretledi</span>':'')+'</li>';}).join("")+'</ol>'+
+    '<p class="hintx">“Yardımla doğru”: ipucu kullanarak ya da sonraki denemede bulunan cevap. Sözlü cevaplar mikrofonla kontrol edilir; “kendi işaretledi” yazanlarda cevabın doğruluğunu üye bildirmiştir.</p>';
 }
-/* Başarı yüzdesi çizgi grafiği (SVG) */
+/* Puan çizgi grafiği (SVG) */
 function cizgi(ss){
   var p=ss.filter(function(s){return s.beklenen;}).slice(-30);
-  if(p.length<2) return '<p class="hintx">Grafik için en az iki oturum gerekir.</p>';
-  var W=640,H=240,L=40,R=12,T=14,B=34,n=p.length,x=function(i){return L+(W-L-R)*i/(n-1);},y=function(v){return T+(H-T-B)*(1-v/100);};
-  var pts=p.map(function(s,i){return [x(i),y(100*s.alinan/s.beklenen)];});
-  var grid=[0,25,50,75,100].map(function(v){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" class="gl"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" class="gt" text-anchor="end">%'+v+'</text>';}).join("");
-  var lbl=p.map(function(s,i){return (i===0||i===n-1||i%Math.ceil(n/6)===0)?'<text x="'+x(i)+'" y="'+(H-12)+'" class="gt" text-anchor="middle">'+new Date(s.tarih).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"})+'</text>':'';}).join("");
+  if(p.length<2) return '<p class="hintx">Grafik için en az iki çalışma gerekir.</p>';
+  var W=640,H=220,L=40,R=12,T=14,B=34,n=p.length,x=function(i){return L+(W-L-R)*i/(n-1);},y=function(v){return T+(H-T-B)*(1-v/100);};
+  var pts=p.map(function(s,i){return [x(i),y(puan(s))];});
+  var grid=[0,25,50,75,100].map(function(v){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" class="gl"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" class="gt" text-anchor="end">'+v+'</text>';}).join("");
+  var adim=Math.ceil(n/6);
+  var lbl=p.map(function(s,i){return (i===0||i===n-1||(i%adim===0&&n-1-i>=adim/2))?'<text x="'+x(i)+'" y="'+(H-12)+'" class="gt" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'">'+new Date(s.tarih).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"})+'</text>':'';}).join("");
   var path=pts.map(function(q,i){return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1);}).join(" ");
   var area=path+" L"+pts[n-1][0].toFixed(1)+" "+y(0)+" L"+pts[0][0].toFixed(1)+" "+y(0)+" Z";
-  var dots=pts.map(function(q,i){var s=p[i],t='<title>'+tarih(s.tarih)+" · "+e(etkAd(s.etkinlik))+" · %"+Math.round(100*s.alinan/s.beklenen)+(s.oz?" · hastanın kendi değerlendirmesi":"")+'</title>',r=i===n-1?5:3.5;
-    return s.oz?'<rect x="'+(q[0]-r)+'" y="'+(q[1]-r)+'" width="'+2*r+'" height="'+2*r+'" class="gdo">'+t+'</rect>':'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" class="gd">'+t+'</circle>';}).join("");
-  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Oturumlara göre başarı yüzdesi">'+grid+'<path d="'+area+'" class="ga"/><path d="'+path+'" class="gp"/>'+dots+lbl+'</svg>';
+  var dots=pts.map(function(q,i){var s=p[i];return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(i===n-1?5:3.5)+'" class="gd"><title>'+tarih(s.tarih)+" · "+e(etkAd(s.etkinlik))+" · "+puan(s)+' puan</title></circle>';}).join("");
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Çalışmalara göre puan">'+grid+'<path d="'+area+'" class="ga"/><path d="'+path+'" class="gp"/>'+dots+lbl+'</svg>';
 }
-function atamaPanel(){
-  var at={};P.atama.forEach(function(a){at[a.etkinlik]=a;});
-  var bitis=P.atama.length&&P.atama[0].bitis?P.atama[0].bitis:"", ilerle=P.atama.some(function(a){return a.ilerle;});
+function odevPanel(){
+  var at={};P.secili.atama.forEach(function(a){at[a.etkinlik]=a;});
+  var ilerle=P.secili.atama.some(function(a){return a.ilerle;});
   var gr=A.BOLUM.map(function(b){return {k:b.k,ad:b.ad};}).concat([{k:"X",ad:"Ek çalışmalar"}]);
   var list=gr.map(function(g){
     var es=A.ETK.filter(function(x){return x.alan===g.k;});
@@ -152,181 +208,144 @@ function atamaPanel(){
       es.map(function(x){var a=at[x.id],n=A.hazir(x);return '<div class="arow'+(a?" on":"")+'"><label class="chk" for="a_'+x.id+'"><input type="checkbox" id="a_'+x.id+'" data-et="'+x.id+'"'+(a?" checked":"")+(n?"":" disabled")+'> <span><b>'+e(x.ad)+'</b>'+(n?'':' <small>(fotoğraflar hazırlanıyor)</small>')+'</span></label>'+
         (a&&a.simdi&&a.simdi!==a.seviye?'<span class="simdi">Şu an: '+A.LVAD[a.simdi]+'</span>':'')+'<select id="s_'+x.id+'" aria-label="'+e(x.ad)+' seviyesi">'+A.LV.map(function(l){return '<option value="'+l+'"'+(a&&a.seviye===l?" selected":"")+'>'+A.LVAD[l]+'</option>';}).join("")+'</select></div>';}).join("")+'</div></div>';
   }).join("");
-  return '<div class="pn-card"><h3 class="fd">Bu hasta ne görsün?</h3><p class="sub">İşaretlediğiniz çalışmalar hastanın ekranında görünür; diğerleri gizlenir. Her çalışmada 30 soru vardır.</p>'+
-    '<div class="pn-filter"><label class="pn-f" for="a_bitis">Son gün (isteğe bağlı)</label><input type="date" id="a_bitis" value="'+e(bitis)+'"><button class="b line sm" data-act="hafta">Bu hafta</button><button class="b line sm" data-act="bitisSil">Süresiz</button></div>'+
-    '<label class="chk" for="a_ilerle" style="margin-top:14px"><input type="checkbox" id="a_ilerle"'+(ilerle?" checked":"")+'> Hasta bir seviyeyi %80 ve üstü başarıyla bitirince sonraki oturumda bir üst seviyeye geçsin (en çok Zor).</label></div>'+
-    list+'<div class="savebar"><button class="b fill lg" data-act="atamaKaydet">Ödevleri kaydet</button></div>';
+  return '<div class="pn-card"><h3 class="fd">Bu üyeye hangi çalışmaları öneriyorsunuz?</h3><p class="sub">İşaretlediğiniz çalışmalar üyenin ekranının en üstünde “Terapistinizin verdiği ödevler” olarak görünür. Üye diğer çalışmaları da yapabilir.</p>'+
+    '<label class="chk" for="a_ilerle" style="margin-top:10px"><input type="checkbox" id="a_ilerle"'+(ilerle?" checked":"")+'> <span>Üye bir seviyede 80 ve üstü puan alınca ödev kendiliğinden bir üst seviyeye geçsin.</span></label></div>'+
+    list+'<div class="savebar"><button class="b fill lg" data-act="odevKaydet">Ödevleri kaydet</button></div>';
 }
-function bilgiler(){
-  var h=P.secili.hasta;
-  return '<div class="pn-card pn-narrow2"><form id="bform" class="pn-form" novalidate><label for="b_r">Rumuz</label><input id="b_r" maxlength="40" value="'+e(h.rumuz)+'">'+
-    '<label for="b_d">Kurum dosya no (isteğe bağlı)</label><input id="b_d" maxlength="30" value="'+e(h.dosya_no||"")+'"><label for="b_y">Yaş</label><input id="b_y" type="number" min="1" max="120" value="'+(h.yas||"")+'"><label for="b_a">Afazi türü</label>'+afaziSecim("b_a",h.afazi)+
+function afaziSecim(id,deger){return '<select id="'+id+'">'+P.afaziTurleri.map(function(t){return '<option'+(t===deger?" selected":"")+'>'+e(t)+'</option>';}).join("")+'</select>';}
+function notlar(){
+  var h=P.secili.uye;
+  return '<div class="pn-card pn-narrow2"><h3 class="fd">Notlar ve bilgiler</h3><form id="nform" class="pn-form" novalidate>'+
+    '<label for="n_n">Özel notlarınız</label><textarea id="n_n" rows="6" maxlength="4000" placeholder="Değerlendirme, hedefler, seans notları…">'+e(h.notlar||"")+'</textarea><p class="hintx">Bu notları yalnızca siz görürsünüz; üye göremez. Kimlik numarası gibi bilgiler yazmayın.</p>'+
+    '<label for="n_a">Afazi türü</label>'+afaziSecim("n_a",h.afazi||"Belirlenmedi")+
+    '<label for="n_y">Yaş</label><input id="n_y" type="number" min="1" max="120" inputmode="numeric" value="'+(h.yas||"")+'">'+
     '<button class="b fill" type="submit">Kaydet</button></form></div>'+
-    '<div class="pn-card pn-narrow2"><h3 class="fd">Giriş kodu</h3><p class="kod">'+e(h.kod)+'</p><p class="sub">Hasta siteyi açıp <b>Giriş → Hasta</b> bölümüne bu kodu yazar. Kod başkasının eline geçtiyse yenileyin; eski kod çalışmaz olur.</p>'+
-    '<div class="ctrl" style="justify-content:flex-start"><button class="b line" data-act="kopyala" data-id="'+e(h.kod)+'">Kopyala</button><button class="b line" data-act="kodYenile">Yeni kod oluştur</button></div></div>'+
-    '<div class="pn-card pn-narrow2 tehlike"><h3 class="fd">Hastayı sil</h3><p class="sub">Hasta, atanan çalışmalar ve bütün sonuçlar kalıcı olarak silinir.</p>'+
-    (P.onay==="sil"?'<div class="ctrl" style="justify-content:flex-start"><span class="hint">Emin misiniz? Bu işlem geri alınamaz.</span><button class="b del" data-act="hastaSil">Evet, kalıcı olarak sil</button><button class="b line" data-act="silVazgec">Vazgeç</button></div>':'<button class="b line del2" data-act="silSor">Hastayı sil</button>')+'</div>';
+    '<div class="pn-card pn-narrow2"><h3 class="fd">Şifresini unuttuysa</h3><p class="sub">Üye şifresini unuttuysa geçici bir şifre oluşturup kendisine iletin. Eski şifre geçersiz olur.</p>'+
+    (P.gecici?'<p class="kod">'+e(P.gecici)+'</p><p class="hintx">Bu şifre yalnızca şimdi gösterilir. Üye girdikten sonra “Sayfam → Hesabım”dan değiştirebilir.</p>':'<button class="b line" data-act="sifreSifirla">Geçici şifre oluştur</button>')+'</div>'+
+    '<div class="pn-card pn-narrow2 tehlike"><h3 class="fd">Listemden çıkar</h3><p class="sub">Üyenin hesabı ve sonuçları silinmez; yalnızca sizinle bağlantısı kalkar. Verdiğiniz ödevler, yorumlarınız ve notlarınız silinir.</p>'+
+    (P.onay==="cikar"?'<div class="ctrl sol"><span class="hint">Emin misiniz?</span><button class="b del" data-act="uyeCikar">Evet, listemden çıkar</button><button class="b line" data-act="vazgec">Vazgeç</button></div>':'<button class="b line del2" data-act="cikarSor">Üyeyi listemden çıkar</button>')+'</div>';
 }
-
-/* ---------- Terapist: hesabım ---------- */
 function vTHesap(){
-  var t=P.terapist;
-  return baslik()+'<main class="box page pn-narrow"><p class="eye">Hesabım</p><h1 class="fd">'+e(t.ad)+'</h1><p class="sub">'+e(t.eposta)+'</p>'+bilgi()+
-    '<div class="pn-card"><h3 class="fd">Şifre değiştir</h3><form id="sform" class="pn-form" novalidate><label for="s_e">Mevcut şifre</label><input id="s_e" type="password" autocomplete="current-password">'+
-    '<label for="s_y">Yeni şifre (en az 10 karakter)</label><input id="s_y" type="password" autocomplete="new-password"><label for="s_y2">Yeni şifre (tekrar)</label><input id="s_y2" type="password" autocomplete="new-password">'+
-    '<button class="b fill" type="submit">Şifreyi değiştir</button></form></div>'+
-    '<div class="pn-card tehlike"><h3 class="fd">Hesabı sil</h3><p class="sub">Hesabınız, bütün hastalarınız, atadığınız çalışmalar ve tüm sonuçlar kalıcı olarak silinir. Bu işlem geri alınamaz.</p>'+
-    (P.onay==="hesap"?'<form id="hsform" class="pn-form" novalidate><label for="hs_s">Onaylamak için şifrenizi yazın</label><input id="hs_s" type="password" autocomplete="current-password"><div class="ctrl" style="justify-content:flex-start"><button class="b del" type="submit">Hesabımı kalıcı olarak sil</button><button class="b line" type="button" data-act="silVazgec">Vazgeç</button></div></form>'
-      :'<button class="b line del2" data-act="hesapSor">Hesabımı sil</button>')+'</div></main>';
+  var t=P.t;
+  return A.header()+'<main class="box page pn-narrow"><p class="eye">Terapist hesabı</p><h1 class="fd">'+e(t.ad)+'</h1><p class="sub">'+e(t.eposta)+'</p>'+bilgi()+
+    '<div class="pn-card"><h3 class="fd">Terapist kodunuz</h3><p class="kod">'+e(t.kod)+'</p><p class="sub">Bu kodu danışanlarınıza verin. Üye olurken ya da “Sayfam → Hesabım” bölümünde kodu yazan üyeler listenize eklenir.</p><button class="b line" data-act="kopyala" data-id="'+e(t.kod)+'">Kodu kopyala</button></div>'+
+    '<div class="pn-card"><h3 class="fd">Şifre değiştir</h3><form id="tsform" class="pn-form" novalidate><label for="s_e">Mevcut şifre</label><input id="s_e" type="password" autocomplete="current-password">'+
+    '<label for="s_y">Yeni şifre (en az 10 karakter)</label><input id="s_y" type="password" autocomplete="new-password"><button class="b fill" type="submit">Şifreyi değiştir</button></form></div>'+
+    '<div class="pn-card"><h3 class="fd">Oturum</h3><button class="b line" data-act="cikis">Çıkış yap</button></div>'+
+    '<div class="pn-card tehlike"><h3 class="fd">Hesabı sil</h3><p class="sub">Terapist hesabınız, verdiğiniz ödevler, yorumlarınız ve notlarınız kalıcı olarak silinir. Üyelerin kendi hesapları ve sonuçları silinmez.</p>'+
+    (P.onay==="sil"?'<form id="tdform" class="pn-form" novalidate><label for="d_s">Onaylamak için şifrenizi yazın</label><input id="d_s" type="password" autocomplete="current-password"><div class="ctrl sol"><button class="b del" type="submit">Hesabımı kalıcı olarak sil</button><button class="b line" type="button" data-act="vazgec">Vazgeç</button></div></form>'
+      :'<button class="b line del2" data-act="silSor">Hesabımı sil</button>')+'</div></main>';
 }
 
-/* ---------- Hasta ekranları ---------- */
-function vHGiris(){
-  return A.header()+'<main class="box page pn-narrow"><div class="pn-card hasta-g"><h1 class="fd">Hoş geldiniz</h1><p class="lead2">Terapistinizin verdiği kodu yazın.</p>'+
-    '<form id="hform" novalidate><label for="h_k" class="sr">Giriş kodu</label><input id="h_k" value="'+e(F.h_k||"")+'" class="kodin" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234">'+bilgi()+
-    '<button class="b fill lg" type="submit">Giriş</button></form></div><button class="link hc" data-act="hGeri">Çalışmalara dön</button></main>';
+/* ================= Veri ================= */
+function uyeGetir(){return api("GET","/api/hasta").then(function(j){P.uye=j.uye||null;P.atama=j.atama||[];P.gecmis=j.gecmis||[];});}
+function uyelerGetir(){return api("GET","/api/hastalar").then(function(j){if(j.hata){P.hata=j.hata;if(/Oturum/.test(j.hata)){P.t=null;A.go("giris");}return;}P.uyeler=j.uyeler;P.afaziTurleri=j.afaziTurleri;});}
+function uyeYukle(id){return api("GET","/api/hastalar?id="+id).then(function(j){if(j.hata){P.hata=j.hata;return false;}P.secili=j;P.afaziTurleri=j.afaziTurleri;return true;});}
+function indir(ad,L){   /* Excel uyumlu CSV: UTF-8 BOM, noktalı virgül; formül enjeksiyonuna karşı korumalı */
+  var csv="﻿"+L.map(function(r){return r.map(function(c){c=String(c==null?"":c);if(/^[=+\-@]/.test(c))c="'"+c;return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=ad;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},500);
 }
-function vHOda(){
-  var as=P.atama.map(function(a){var x=A.etkOf(a.etkinlik);if(!x)return "";var n=A.AfaziTest.pool(a.seviye,null,x.id).length>=30;
-    return '<button class="hk" style="'+A.renk(x.alan)+'" data-act="hBasla" data-id="'+x.id+'|'+a.seviye+'"'+(n?"":" disabled")+'><span class="hki">'+ic(x.ik||A.BIK[x.alan])+'</span><span class="hkt"><b>'+e(x.ad)+'</b><span>'+e(x.ac)+'</span></span><span class="hkb">'+(n?ic("play")+"Başla":"Hazırlanıyor")+'</span></button>';}).join("");
-  return A.header()+'<main class="box page hasta-oda"><h1 class="fd">Merhaba'+(P.hasta&&P.hasta.rumuz?", "+e(P.hasta.rumuz):"")+'</h1><p class="lead2">Bugün çalışmak istediğiniz karta dokunun.</p>'+
-    (as?'<div class="hks">'+as+'</div>':'<div class="pn-card pn-empty"><b>Şu an size verilmiş ödev yok.</b><p>Terapistiniz ödev eklediğinde burada görünecek.</p></div>')+
-    istatistik()+'<button class="link hc" data-act="hCikis">Çıkış</button></main>';
-}
-/* Hastanın kendi ilerlemesi: sade, büyük yazılı */
-function istatistik(){
-  var g=P.gecmis||[]; if(!g.length) return '';
-  var hafta=g.filter(function(s){return Date.now()-new Date(s.tarih)<7*864e5;}).length;
-  var by={},sira=[];g.forEach(function(s){if(!by[s.etkinlik]){by[s.etkinlik]=[];sira.push(s.etkinlik);}by[s.etkinlik].push(s);});
-  var kartlar=sira.map(function(id){var l=by[id].slice(0,8).reverse(),son=l[l.length-1],x=A.etkOf(id);if(!x)return "";
-    var bars=l.map(function(s){var p=s.madde?Math.round(100*(s.d+s.e)/s.madde):0;return '<i style="height:'+Math.max(6,p)+'%" title="'+tarih(s.tarih)+': '+(s.d+s.e)+' / '+s.madde+'"></i>';}).join("");
-    return '<div class="ist" style="'+A.renk(x.alan)+'"><div class="it"><b>'+e(x.ad)+'</b><span>Son çalışma: <b>'+(son.d+son.e)+' / '+son.madde+'</b> doğru</span><span>'+by[id].length+' kez çalıştınız</span></div><div class="ib" aria-hidden="true">'+bars+'</div></div>';}).join("");
-  return '<section class="ilerlemem"><h2 class="fd">İlerlemem</h2><div class="isay"><div><b>'+hafta+'</b><span>bu hafta</span></div><div><b>'+g.length+'</b><span>toplam çalışma</span></div></div>'+kartlar+'</section>';
-}
-function vHBitis(){
-  var s=P.sonSonuc, onceki=s&&(P.gecmis||[]).filter(function(x){return x.etkinlik===s.etkinlik;})[0];
-  var dogru=s?s.d+s.e:0, ond=onceki?onceki.d+onceki.e:null;
-  var kars=onceki?(dogru>ond?'<p class="lead2 iyi">Geçen seferden '+(dogru-ond)+' doğru fazla. Harika!</p>':dogru===ond?'<p class="lead2">Geçen seferle aynı. Böyle devam!</p>':'<p class="lead2">Geçen sefer '+ond+' doğru yapmıştınız. Tekrar ettikçe kolaylaşacak.</p>'):'';
-  return A.header()+'<main class="box page hasta-oda"><div class="pn-card pn-empty tebrik"><span class="yildiz">★</span><h1 class="fd">Tebrikler!</h1>'+
-    (s?'<p class="skor"><b>'+dogru+'</b> / '+s.madde+'</p><p class="lead2">soruyu doğru yaptınız.</p>'+kars:'<p class="lead2">Çalışmayı tamamladınız.</p>')+
-    '<button class="b fill lg" data-act="hastaOda">Ana ekrana dön</button></div></main>';
-}
-/* ---------- Veri yükleme ---------- */
-function filtreli(){var ss=P.secili.sonuc.slice().reverse();return P.etkFiltre?ss.filter(function(s){return s.etkinlik===P.etkFiltre;}):ss;}
-function kaynakAd(s){return s.kaynak==="terapist"?"Terapist (seans)":s.oz?"Hasta kendisi":s.beklenen?"Otomatik (ev)":"Puansız";}
-function dosyaAdi(h,tur){return "afaziterapi_"+hno(h)+"_"+tur+"_"+new Date().toISOString().slice(0,10)+".csv";}
-/* Excel uyumlu CSV: UTF-8 BOM ve noktalı virgül (Türkçe Excel ayarı); formül enjeksiyonuna karşı korumalı */
-function indir(ad,L){
-  var csv="\ufeff"+L.map(function(r){return r.map(function(c){c=String(c==null?"":c);if(/^[=+\-@]/.test(c))c="'"+c;return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(";");}).join("\r\n");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=ad;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-}
-function hastalariYukle(){return api("GET","/api/hastalar").then(function(j){if(j.hata){P.hata=j.hata;if(/Oturum/.test(j.hata)){P.terapist=null;A.go("tGiris");}return;}P.hastalar=j.hastalar;P.afaziTurleri=j.afaziTurleri;});}
-function hastaYukle(id){return api("GET","/api/hastalar?id="+id).then(function(j){if(j.hata){P.hata=j.hata;return;}P.secili=j;P.atama=j.atama;P.afaziTurleri=j.afaziTurleri;});}
-function goP(v){A.S.panel=true;A.S.hastaModu=false;A.go(v);}
 
-/* ---------- Eylemler ---------- */
+/* ================= Eylemler ================= */
 var ACT={
-  girisler:function(){temizle();A.S.panel=false;A.go("girisler");},
-  tGirisAc:function(){temizle();if(!P.terapist)P.girisSekme="giris";if(P.terapist){hastalariYukle().then(function(){goP("tPanel");});}else goP("tGiris");try{history.replaceState(null,"","#terapist");}catch(x){}},
-  hGirisAc:function(){temizle();A.S.panel=false;A.S.hastaModu=true;if(P.hasta)A.go("hastaOda");else A.go("hGiris");try{history.replaceState(null,"","#hasta");}catch(x){}},
-  hGeri:function(){temizle();A.S.hastaModu=false;A.go("testler");try{history.replaceState(null,"","#");}catch(x){}},
-  uyeOl:function(){P.girisSekme="kayit";temizle();goP("tGiris");try{history.replaceState(null,"","#terapist");}catch(x){}},
-  tSekmeG:function(){P.girisSekme="giris";P.hata="";P.mesaj="";A.render();},
-  tSekmeK:function(){P.girisSekme="kayit";P.hata="";P.mesaj="";A.render();},
-  tPanel:function(){temizle();P.kod="";P.onay=null;hastalariYukle().then(function(){goP("tPanel");});},
-  tYeniAc:function(){temizle();P.kod="";if(!P.afaziTurleri.length)hastalariYukle().then(function(){goP("tYeni");});else goP("tYeni");},
-  tHastaAc:function(id){temizle();P.kod="";P.sekme="ilerleme";P.etkFiltre="";P.onay=null;hastaYukle(id).then(function(){goP("tHasta");});},
-  tSekme:function(id){temizle();P.sekme=id;P.onay=null;A.render();},
-  tCikis:function(){api("POST","/api/terapist",{islem:"cikis"}).then(function(){P.terapist=null;P.hastalar=[];A.S.panel=false;A.go("testler");});},
-  kopyala:function(k){try{navigator.clipboard.writeText(k).then(function(){P.mesaj="Kod kopyalandı.";A.render();},function(){P.mesaj="Kopyalanamadı; kodu elle yazın.";A.render();});}catch(x){P.mesaj="Kopyalanamadı; kodu elle yazın.";A.render();}},
-  hafta:function(){var d=new Date(Date.now()+6*864e5);var el=document.getElementById("a_bitis");if(el)el.value=d.toISOString().slice(0,10);},
-  bitisSil:function(){var el=document.getElementById("a_bitis");if(el)el.value="";},
-  atamaKaydet:function(){
-    var b=val("a_bitis"),il=!!val("a_ilerle"),l=[];document.querySelectorAll("[data-et]").forEach(function(c){if(c.checked)l.push({etkinlik:c.getAttribute("data-et"),seviye:val("s_"+c.getAttribute("data-et")),bitis:b||null,ilerle:il});});
-    temizle();api("PATCH","/api/hastalar?id="+P.secili.hasta.id,{islem:"atama",atama:l}).then(function(j){if(j.hata)P.hata=j.hata;else{P.atama=l;P.mesaj=l.length?l.length+" çalışma kaydedildi. Hasta bir sonraki girişinde bunları görecek.":"Ödevler temizlendi; hasta şu an hiçbir çalışma görmeyecek.";}A.render();try{window.scrollTo(0,0);}catch(x){}});
+  girisAc:function(){temizle();P.gMod="giris";A.go("giris");},
+  uyeOl:function(){temizle();P.gMod="kayit";A.go("giris");},
+  gRol:function(r){P.gRol=r;P.hata="";A.render();},
+  sayfam:function(){temizle();P.onay=null;P.sayfaSekme="ist";(P.bekleyen||Promise.resolve()).then(uyeGetir).then(function(){if(!P.uye){A.go("giris");return;}A.go("sayfam");});},
+  sayfaSekme:function(id){temizle();P.onay=null;P.sayfaSekme=id;A.render();},
+  odevBasla:function(v){var q=String(v).split("|");A.S.etk=q[0];A.S.kat=null;A.S.karisik=true;A.basla(q[1]);},
+  uyeler:function(){temizle();P.onay=null;P.gecici="";uyelerGetir().then(function(){if(P.t)A.go("uyeler");});},
+  uyeAc:function(id){temizle();P.sekme="sonuc";P.etkFiltre="";P.onay=null;P.acik=null;P.gecici="";uyeYukle(id).then(function(ok){if(ok)A.go("uye");else A.render();});},
+  uyeSekme:function(id){temizle();P.sekme=id;P.onay=null;A.render();},
+  sonucAc:function(id){id=parseInt(id,10);P.acik=P.acik===id?null:id;P.mesaj="";A.render();},
+  yorumSil:function(id){yorumKaydet(parseInt(id,10),"");},
+  thesap:function(){temizle();P.onay=null;A.go("thesap");},
+  kopyala:function(k){var tamam=function(){P.mesaj="Kod kopyalandı.";A.render();},olmadi=function(){P.mesaj="Kopyalanamadı; kodu elle yazın.";A.render();};
+    try{navigator.clipboard.writeText(k).then(tamam,olmadi);}catch(x){olmadi();}},
+  odevKaydet:function(){
+    var il=!!val("a_ilerle"),l=[],cs=document.querySelectorAll("[data-et]");
+    for(var i=0;i<cs.length;i++){var c=cs[i];if(c.checked)l.push({etkinlik:c.getAttribute("data-et"),seviye:val("s_"+c.getAttribute("data-et")),ilerle:il});}
+    temizle();api("PATCH","/api/hastalar?id="+P.secili.uye.id,{islem:"atama",atama:l}).then(function(j){if(j.hata)P.hata=j.hata;else{P.secili.atama=l;P.mesaj=l.length?l.length+" ödev kaydedildi. Üye bir sonraki girişinde görecek.":"Ödevler kaldırıldı.";}A.render();try{window.scrollTo(0,0);}catch(x){}});
   },
-  kodYenile:function(){temizle();api("PATCH","/api/hastalar?id="+P.secili.hasta.id,{islem:"kod"}).then(function(j){if(j.hata)P.hata=j.hata;else{P.secili.hasta.kod=j.kod;P.mesaj="Yeni kod oluşturuldu. Eski kod artık çalışmaz.";}A.render();});},
+  sifreSifirla:function(){temizle();api("PATCH","/api/hastalar?id="+P.secili.uye.id,{islem:"sifreSifirla"}).then(function(j){if(j.hata)P.hata=j.hata;else P.gecici=j.sifre;A.render();});},
+  cikarSor:function(){P.onay="cikar";A.render();},
+  uyeCikar:function(){api("DELETE","/api/hastalar?id="+P.secili.uye.id).then(function(j){P.onay=null;if(j.hata){P.hata=j.hata;A.render();return;}ACT.uyeler();});},
+  ayrilSor:function(){P.onay="ayril";A.render();},
+  ayril:function(){api("POST","/api/hasta",{islem:"ayril"}).then(function(j){P.onay=null;if(j.hata){P.hata=j.hata;A.render();return;}uyeGetir().then(function(){P.mesaj="Terapist bağlantısı kaldırıldı.";A.render();});});},
   silSor:function(){P.onay="sil";A.render();},
-  tHesap:function(){temizle();P.onay=null;goP("tHesap");},
-  hesapSor:function(){P.onay="hesap";A.render();},
-  sonucAc:function(id){id=parseInt(id,10);P.acikSonuc=P.acikSonuc===id?null:id;A.render();},
-  silVazgec:function(){P.onay=null;A.render();},
-  hastaSil:function(){api("DELETE","/api/hastalar?id="+P.secili.hasta.id).then(function(j){P.onay=null;if(j.hata){P.hata=j.hata;A.render();return;}P.mesaj="Hasta ve bütün verileri silindi.";hastalariYukle().then(function(){goP("tPanel");});});},
-  hBasla:function(v){var q=String(v).split("|"),id=q[0],lv=q[1],S=A.S;S.hastaModu=true;S.etk=id;S.kat=null;S.karisik=true;A.basla(lv);},
-  hastaOda:function(){var S=A.S;
-    if(S.view==="oturum"&&!S.bitti&&!S.cikTamam){S.cikSor=true;A.render();return;}
-    S.cikTamam=false;
-    if(S.view==="oturum"&&!S.bitti&&Object.keys(S.puan).length) A.ACT._bitirSessiz();
-    (P.bekleyen||Promise.resolve()).then(hastaGetir).then(function(){S.hastaModu=true;S.panel=false;A.go("hastaOda");});},
-  cikVazgec:function(){A.S.cikSor=false;A.render();},
-  cikEvet:function(){var S=A.S;S.cikSor=false;S.cikTamam=true;A.ACT.hastaOda();},
-  seansBasla:function(){var S=A.S,h=P.secili.hasta;temizle();S.seans={id:h.id,etiket:hno(h)+" "+h.rumuz};S.seansKayit=false;S.panel=false;S.hastaModu=false;A.go("testler");},
-  seansBitir:function(){var S=A.S,id=S.seans.id;A.seansKaydet(true);S.seans=null;
-    (P.bekleyen||Promise.resolve()).then(function(){P.sekme="ilerleme";return hastaYukle(id);}).then(function(){P.mesaj="Seans bitti. Puanladığınız çalışmalar aşağıda “Terapist (seans)” olarak görünür.";goP("tHasta");});},
-  csvOturum:function(){
-    var h=P.secili.hasta,L=[["Hasta No","Rumuz","Tarih","Çalışma","Seviye","Puanlama","Madde","Doğru","Eksik","Yanlış","Yanıtsız","Alınan puan","Beklenen puan","Başarı %","Süre (sn)"]];
-    filtreli().forEach(function(s){L.push([hno(h),h.rumuz,tarih(s.tarih,true),etkAd(s.etkinlik),A.LVAD[s.seviye],kaynakAd(s),s.madde,s.d,s.e,s.y,s.yy,s.alinan,s.beklenen,yuzde(s.alinan,s.beklenen)==null?"":yuzde(s.alinan,s.beklenen),s.sure_sn||""]);});
-    indir(dosyaAdi(h,"oturumlar"),L);},
-  csvMadde:function(){
-    var h=P.secili.hasta,ad={D:"Doğru",E:"Eksik",Y:"Yanlış",YY:"Yanıtsız"},L=[["Hasta No","Rumuz","Tarih","Çalışma","Seviye","Puanlama","Sıra","Madde","Sonuç","İpucu sayısı","Hasta işaretledi"]];
-    filtreli().forEach(function(s){(s.ayrinti||[]).forEach(function(m,i){L.push([hno(h),h.rumuz,tarih(s.tarih,true),etkAd(s.etkinlik),A.LVAD[s.seviye],kaynakAd(s),i+1,m.m,m.p?ad[m.p]:"Puansız",m.i||0,m.oz?"Evet":"Hayır"]);});});
-    indir(dosyaAdi(h,"maddeler"),L);},
-  yazdir:function(){window.print();},
-  hCikis:function(){api("POST","/api/hasta",{islem:"cikis"}).then(function(){P.hasta=null;A.S.hastaModu=false;A.go("testler");try{history.replaceState(null,"","#");}catch(x){}});}
+  vazgec:function(){P.onay=null;A.render();},
+  cikis:function(){var t=!!P.t;api("POST",t?"/api/terapist":"/api/hasta",{islem:"cikis"}).then(function(){P.t=null;P.uye=null;P.atama=[];P.gecmis=[];P.uyeler=[];temizle();A.go("testler");});},
+  csv:function(){
+    var h=P.secili.uye,L=[["Üye no","Kullanıcı adı","Tarih","Çalışma","Seviye","Soru","Doğru","Yardımla doğru","Yanlış","Boş","Puan (100)","Süre (sn)","Yorum"]];
+    filtreli().forEach(function(s){L.push([uno(h.id),h.rumuz,tarih(s.tarih,true),etkAd(s.etkinlik),A.LVAD[s.seviye],s.madde,s.d,s.e,s.y,s.yy,puan(s)==null?"":puan(s),s.sure_sn||"",s.yorum||""]);});
+    indir("afaziterapi_"+uno(h.id)+"_"+new Date().toISOString().slice(0,10)+".csv",L);}
 };
-function hastaGetir(){return api("GET","/api/hasta").then(function(j){P.hasta=j.hasta||null;P.atama=j.atama||[];P.gecmis=j.gecmis||[];});}
+function yorumKaydet(sid,metin){
+  api("PATCH","/api/hastalar?id="+P.secili.uye.id,{islem:"yorum",sonuc:sid,yorum:metin}).then(function(j){
+    if(j.hata)P.hata=j.hata;else{P.secili.sonuc.forEach(function(s){if(s.id===sid)s.yorum=metin.trim()||null;});P.hata="";P.mesaj=metin.trim()?"Yorum kaydedildi; üye kendi sayfasında görecek.":"Yorum silindi.";}A.render();});
+}
+function girisTamam(){   /* giriş ya da kayıt başarılı: rolü yükle ve uygun ekrana git */
+  return Promise.all([api("GET","/api/terapist"),uyeGetir()]).then(function(r){P.t=r[0].terapist||null;temizle();
+    if(P.t) return uyelerGetir().then(function(){A.go("uyeler");});
+    A.go("testler");});
+}
 
-/* Form gönderimleri */
 document.addEventListener("submit",function(ev){
-  var f=ev.target; if(!f||!f.id) return; ev.preventDefault(); temizle(); sakla(f);
-  if(f.id==="tform"){
-    var k=P.girisSekme==="kayit", v={islem:k?"kayit":"giris",eposta:val("t_ep"),sifre:val("t_si")};
-    if(k){v.ad=val("t_ad");v.kosullar=val("t_ok");v.kayitKodu=val("t_kk");}
-    api("POST","/api/terapist",v).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}P.terapist=j.terapist;hastalariYukle().then(function(){goP("tPanel");});});
-  } else if(f.id==="yform"){
-    api("POST","/api/hastalar",{rumuz:val("y_r"),dosya_no:val("y_d"),yas:val("y_y"),afazi:val("y_a"),riza:val("y_ok")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}P.kod=j.hasta.kod;P.yeniId=j.hasta.id;P.yeniNo=j.hasta.no;A.render();});
+  var f=ev.target; if(!f||!f.id) return; ev.preventDefault(); P.hata="";P.mesaj=""; sakla(f);
+  var bitti=function(j,ok){if(j.hata){P.hata=j.hata;A.render();return;}ok(j);};
+  if(f.id==="gform"){
+    var k=String(val("g_k")).trim(), s=val("g_s");
+    if(!k||!s){P.hata="Kullanıcı adınızı (ya da e-postanızı) ve şifrenizi yazın.";A.render();return;}
+    (k.indexOf("@")>=0?api("POST","/api/terapist",{islem:"giris",eposta:k,sifre:s}):api("POST","/api/hasta",{islem:"giris",kullanici:k,sifre:s})).then(function(j){bitti(j,girisTamam);});
+  } else if(f.id==="ukform"){
+    api("POST","/api/hasta",{islem:"kayit",kullanici:val("u_k"),sifre:val("u_s"),terapistKodu:val("u_t"),riza:val("u_ok")}).then(function(j){bitti(j,function(){girisTamam();});});
+  } else if(f.id==="tkform"){
+    api("POST","/api/terapist",{islem:"kayit",ad:val("t_ad"),eposta:val("t_ep"),sifre:val("t_si"),kayitKodu:val("t_kk"),kosullar:val("t_ok")}).then(function(j){bitti(j,girisTamam);});
   } else if(f.id==="bform"){
-    api("PATCH","/api/hastalar?id="+P.secili.hasta.id,{rumuz:val("b_r"),dosya_no:val("b_d"),yas:val("b_y"),afazi:val("b_a")}).then(function(j){if(j.hata)P.hata=j.hata;else{P.mesaj="Bilgiler kaydedildi.";P.secili.hasta.rumuz=val("b_r");P.secili.hasta.yas=val("b_y")||null;P.secili.hasta.afazi=val("b_a");P.secili.hasta.dosya_no=val("b_d")||null;}A.render();});
-  } else if(f.id==="sform"){
-    if(val("s_y")!==val("s_y2")){P.hata="Yeni şifreler birbirini tutmuyor.";A.render();return;}
-    api("POST","/api/terapist",{islem:"sifre",sifre:val("s_e"),yeni:val("s_y")}).then(function(j){if(j.hata)P.hata=j.hata;else P.mesaj="Şifreniz değiştirildi.";A.render();});
-  } else if(f.id==="hsform"){
-    api("POST","/api/terapist",{islem:"hesapSil",sifre:val("hs_s")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}P.terapist=null;P.hastalar=[];P.onay=null;A.S.panel=false;A.go("testler");});
-  } else if(f.id==="hform"){
-    api("POST","/api/hasta",{islem:"giris",kod:val("h_k")}).then(function(j){if(j.hata){P.hata=j.hata;A.render();return;}hastaGetir().then(function(){A.S.hastaModu=true;A.go("hastaOda");});});
+    api("POST","/api/hasta",{islem:"bagla",terapistKodu:val("b_k"),riza:val("b_ok")}).then(function(j){bitti(j,function(){uyeGetir().then(function(){temizle();P.mesaj="Terapistinize bağlandınız: "+j.terapist+".";A.render();});});});
+  } else if(f.id==="usform"||f.id==="tsform"){
+    api("POST",f.id==="usform"?"/api/hasta":"/api/terapist",{islem:"sifre",sifre:val("s_e"),yeni:val("s_y")}).then(function(j){bitti(j,function(){P.mesaj="Şifreniz değiştirildi.";A.render();});});
+  } else if(f.id==="udform"||f.id==="tdform"){
+    api("POST",f.id==="udform"?"/api/hasta":"/api/terapist",{islem:"hesapSil",sifre:val("d_s")}).then(function(j){bitti(j,function(){P.t=null;P.uye=null;P.atama=[];P.gecmis=[];P.onay=null;temizle();A.go("testler");});});
+  } else if(f.id==="nform"){
+    api("PATCH","/api/hastalar?id="+P.secili.uye.id,{yas:val("n_y"),afazi:val("n_a"),notlar:val("n_n")}).then(function(j){bitti(j,function(){var h=P.secili.uye;h.yas=val("n_y")||null;h.afazi=val("n_a");h.notlar=val("n_n");F={};P.mesaj="Kaydedildi.";A.render();});});
+  } else if(f.id==="yform"){
+    yorumKaydet(parseInt(f.getAttribute("data-sid"),10),String(val("y_m")));
   }
 });
 document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.id==="ara"){P.ara=t.value;var pos=t.selectionStart;A.render();var n=document.getElementById("ara");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}}});
-document.addEventListener("change",function(ev){var t=ev.target;if(t&&t.getAttribute&&t.getAttribute("data-ch")==="etkFiltre"){P.etkFiltre=t.value;A.render();}
-  if(t&&t.getAttribute&&t.getAttribute("data-et")){var r=t.closest(".arow");if(r)r.classList.toggle("on",t.checked);}});
-document.addEventListener("keydown",function(ev){var t=ev.target;if((ev.key==="Enter"||ev.key===" ")&&t&&t.classList&&t.classList.contains("srow")){ev.preventDefault();t.click();}});
-document.addEventListener("input",function(ev){if(ev.target&&ev.target.id==="h_k"){var x=ev.target,v=x.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);x.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v;}});
+document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.getAttribute)return;
+  if(t.getAttribute("data-ch")==="etkFiltre"){P.etkFiltre=t.value;A.render();}
+  if(t.getAttribute("data-et")){var r=t.parentNode;while(r&&!(r.className&&/\barow\b/.test(r.className)))r=r.parentNode;if(r)r.className="arow"+(t.checked?" on":"");}});
+document.addEventListener("keydown",function(ev){var t=ev.target;if((ev.key==="Enter"||ev.key===" ")&&t&&t.className&&/\bsrow\b/.test(t.className)){ev.preventDefault();t.click();}});
 
 window.AfaziPanel={
-  baslik:baslik,
-  terapistMi:function(){return !!P.terapist;},
-  sonucGonder:function(v){v.islem="sonuc";P.sonSonuc={etkinlik:v.etkinlik,d:v.d,e:v.e,madde:v.madde};P.bekleyen=api("POST","/api/hasta",v);return P.bekleyen;},
-  seansGonder:function(hid,v){v.islem="seans";P.bekleyen=api("POST","/api/hastalar?id="+hid,v);return P.bekleyen;},
+  rol:rol,
+  ad:function(){return P.uye?P.uye.kullanici:P.t?P.t.ad:"";},
+  terapistMi:function(){return !!P.t;},
+  odevler:odevler,
+  bitisNotu:bitisNotu,
+  /* Üyenin biten (ya da yarıda bırakılan) çalışmasını kaydeder */
+  sonucGonder:function(v){
+    var once=P.gecmis.filter(function(s){return s.etkinlik===v.etkinlik&&s.seviye===v.seviye;})[0];
+    P.onceki=once?puan(once):null; var bek=(v.d+v.e+v.y+v.yy)*2; P.sonPuan=bek?Math.round(100*(v.d*2+v.e)/bek):null;
+    v.islem="sonuc"; P.kayit="bekliyor";
+    P.bekleyen=api("POST","/api/hasta",v).then(function(j){P.kayit=j.hata?"hata":"tamam";if(A.S.view==="bitis")A.render();return uyeGetir();});
+    return P.bekleyen;
+  },
   baslat:function(){
-    A=window.AfaziApp; A.AfaziTest=window.AfaziTest;
-    A.VIEWS.girisler=vGirisler;A.VIEWS.tGiris=vTGiris;A.VIEWS.tPanel=vTPanel;A.VIEWS.tYeni=vTYeni;A.VIEWS.tHasta=vTHasta;A.VIEWS.tHesap=vTHesap;
-    A.VIEWS.hGiris=vHGiris;A.VIEWS.hastaOda=vHOda;A.VIEWS.hastaBitis=vHBitis;
-    Object.keys(ACT).forEach(function(k){if(!A.ACT[k])A.ACT[k]=ACT[k];});
-    A.ACT.hastaOda=ACT.hastaOda; A.ACT.girisler=ACT.girisler;
-    // hasta yarıda çıkarsa cevaplanan kısım sessizce gönderilir
-    A.ACT._bitirSessiz=function(){A.hastaGonder(true);};
-    var h=(location.hash||"").replace("#","");
-    Promise.all([api("GET","/api/terapist"),api("GET","/api/hasta")]).then(function(r){
-      var t=r[0],hs=r[1];
-      A.S.api=!t.hata&&!hs.hata;
-      if(!A.S.api){A.render();return;}
-      P.terapist=t.terapist; P.kayitKoduGerekli=!!t.kayitKoduGerekli; P.hasta=hs.hasta; P.atama=hs.atama||[]; P.gecmis=hs.gecmis||[];
-      if(P.hasta&&h!=="terapist"){A.S.hastaModu=true;A.go("hastaOda");return;}
-      if(h==="terapist"||P.terapist){ACT.tGirisAc();return;}
-      if(h==="hasta"){A.S.hastaModu=true;A.go("hGiris");return;}
-      A.render();
-    });
+    A=window.AfaziApp;
+    var V=A.VIEWS; V.giris=vGiris; V.sayfam=vSayfam; V.uyeler=vUyeler; V.uye=vUye; V.thesap=vTHesap;
+    Object.keys(ACT).forEach(function(k){A.ACT[k]=ACT[k];});
     A.render();
+    Promise.all([api("GET","/api/terapist"),api("GET","/api/hasta")]).then(function(r){
+      var t=r[0],u=r[1];
+      A.S.api=!t.hata&&!u.hata;
+      if(!A.S.api){A.render();return;}
+      P.t=t.terapist||null; P.kayitKoduGerekli=!!t.kayitKoduGerekli; P.uye=P.t?null:(u.uye||null); P.atama=u.atama||[]; P.gecmis=u.gecmis||[];
+      if(A.S.view!=="testler"){A.render();return;}          // kullanıcı bu arada bir çalışma açtıysa yerinden etme
+      if(P.t) ACT.uyeler(); else A.render();
+    });
   }
 };
 })();

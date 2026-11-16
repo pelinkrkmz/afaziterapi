@@ -1,5 +1,6 @@
 // AfaziTerapi · sunucu ortak yardımcıları: veritabanı, oturum, şifre, istek/yanıt.
-// Kişisel veri en aza indirilir: hastalar için yalnızca rumuz, yaş ve afazi türü tutulur; ad soyad tutulmaz.
+// Kişisel veri en aza indirilir: üyeler için yalnızca kullanıcı adı, (terapist girerse) yaş ve afazi türü tutulur; ad soyad ve e-posta tutulmaz.
+// Not: veritabanında üye tablosunun adı tarihsel nedenle "hasta"dır.
 import crypto from "node:crypto";
 
 let _db = null;
@@ -40,9 +41,27 @@ async function kur(db) {
     `ALTER TABLE terapist ADD COLUMN IF NOT EXISTS surum INT NOT NULL DEFAULT 0`,
     `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS dosya_no TEXT`,
     `UPDATE hasta h SET no = s.rn FROM (SELECT id, row_number() OVER (PARTITION BY terapist_id ORDER BY id) AS rn FROM hasta) s WHERE h.id = s.id AND h.no IS NULL`,
-    `CREATE TABLE IF NOT EXISTS deneme (anahtar TEXT NOT NULL, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`
+    `CREATE TABLE IF NOT EXISTS deneme (anahtar TEXT NOT NULL, tarih TIMESTAMPTZ NOT NULL DEFAULT now())`,
+    // --- üyelik modeli: üye kendi hesabını açar, isterse terapist koduyla bir terapiste bağlanır ---
+    `ALTER TABLE hasta ALTER COLUMN terapist_id DROP NOT NULL`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS kullanici TEXT`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS sifre TEXT`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS surum INT NOT NULL DEFAULT 0`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS hatali INT NOT NULL DEFAULT 0`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS kilit TIMESTAMPTZ`,
+    `ALTER TABLE hasta ADD COLUMN IF NOT EXISTS notlar TEXT`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS hasta_kullanici ON hasta (kullanici)`,
+    `ALTER TABLE terapist ADD COLUMN IF NOT EXISTS kod TEXT`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS terapist_kod ON terapist (kod)`,
+    `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS yorum TEXT`,
+    `ALTER TABLE sonuc ADD COLUMN IF NOT EXISTS yorum_tarih TIMESTAMPTZ`
   ];
   for (const q of ifadeler) await db.query(q);
+  // Eski kayıtların taşınması: terapistlere kod; kodla giren eski üyelere kullanıcı adı = şifre = eski giriş kodu.
+  for (const t of (await db.query("SELECT id FROM terapist WHERE kod IS NULL")).rows)
+    await db.query("UPDATE terapist SET kod=$1 WHERE id=$2", ["T-" + yeniKod().replace("-", "").slice(0, 6), t.id]);
+  for (const h of (await db.query("SELECT id, kod FROM hasta WHERE sifre IS NULL")).rows)
+    await db.query("UPDATE hasta SET kullanici=$1, sifre=$2 WHERE id=$3", [h.kod.toLowerCase(), sifreOzet(h.kod), h.id]);
 }
 export async function sorgu(t, p = []) { const db = await havuz(); const r = await db.query(t, p); return r.rows; }
 
@@ -94,11 +113,11 @@ export async function terapistAktif(req) {
   return r.length && r[0].surum === (o.s || 0) ? o : null;
 }
 export function hastaOturum(req) { const v = coz(cerezOku(req, "at_h")); return v && v.hid ? v : null; }
-// Terapist giriş kodunu yenileyince o kodla açılmış bütün hasta oturumları kapanır.
+// Şifre değişince ya da sıfırlanınca (surum artar) üyenin eski oturumları kapanır.
 export async function hastaAktif(req) {
   const o = hastaOturum(req); if (!o) return null;
-  const r = await sorgu("SELECT id, rumuz, kod FROM hasta WHERE id=$1", [o.hid]);
-  return r.length && r[0].kod === o.k ? r[0] : null;
+  const r = await sorgu("SELECT * FROM hasta WHERE id=$1", [o.hid]);
+  return r.length && r[0].surum === (o.s || 0) ? r[0] : null;
 }
 
 // ---- şifre ----
@@ -126,7 +145,7 @@ const sayi = (x, max) => { const n = parseInt(x, 10); return isNaN(n) || n < 0 ?
 export async function sonucKaydet(hid, g, kaynak) {
   if (!ETKINLIKLER.has(g.etkinlik) || !SEVIYELER.has(g.seviye)) return false;
   const d = sayi(g.d, 500), e = sayi(g.e, 500), y = sayi(g.y, 500), yy = sayi(g.yy, 500), madde = sayi(g.madde, 500), oz = kaynak === "hasta" ? sayi(g.oz, 500) : 0;
-  if (kaynak === "terapist" && !(d + e + y + yy)) return true;            // hiç puanlanmamış seans kaydedilmez
+  if (!(d + e + y + yy)) return true;                                   // hiç cevaplanmamış çalışma kaydedilmez
   const ayrinti = Array.isArray(g.ayrinti) ? g.ayrinti.slice(0, 200).map(x => ({ m: String(x.m || "").slice(0, 80), p: ["D","E","Y","YY"].includes(x.p) ? x.p : null, i: sayi(x.i, 9), oz: !!x.oz, ...(x.s ? { s: metin(x.s, 80) } : {}) })) : null;
   const gunluk = await sorgu("SELECT count(*)::int AS n FROM sonuc WHERE hasta_id=$1 AND tarih > now() - interval '1 day'", [hid]);
   if (gunluk[0].n >= 300) return true;                                // aşırı kayıt (kötüye kullanım) sessizce yok sayılır

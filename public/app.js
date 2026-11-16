@@ -1,6 +1,6 @@
 /* AfaziTerapi · uygulama mantığı
  * Veriler veri/ klasöründeki dosyalardadır. Bu dosya ekranları, etkinlik mekanizmalarını ve puanlamayı içerir.
- * Uygulama hiçbir veriyi kaydetmez: puanlar arka planda, yalnızca sayfa açıkken bellekte tutulur (S.kayit) ve ekranda tablo olarak gösterilmez.
+ * Misafir kullanımında hiçbir veri kaydedilmez. Üye girişi yapıldığında sonuçlar panel.js üzerinden sunucuya gönderilir.
  */
 (function(){
 "use strict";
@@ -28,16 +28,16 @@ var BOLUM = [
  * sv: seviyelerin açıklaması (kolay, orta, zor). kapak: ana sayfa kartındaki kısa örnek.
  */
 var ETK = [
-  {id:"spontane", alan:"A", alt:"a", ad:"Spontane Konuşma", ac:"Soruları sesli yanıtlayın", uzun:"Soruyu sesli ve olabildiğince tam cümleyle yanıtlayın. Doğru ya da yanlış cevap yoktur; cevap verebildiyseniz işaretleyin.", kapak:"Bugün nasılsınız?", sv:["Kısa kişisel sorular.","Günlük yaşamı anlatma.","Anı, görüş ve karşılaştırma."]},
-  {id:"otomatik", alan:"A", alt:"b", ad:"Otomatik Konuşma", ac:"Sayıları, günleri, ayları sırayla söyleyin", uzun:"Yönergedeki diziyi sırayla söyleyin. Beklenen diziyi görmek için cevabı açın.", kapak:"1, 2, 3 …", sv:["Kısa sayma, günler, mevsimler.","Aylar, geriye sayma, alfabe parçaları.","Tam alfabe, çarpım tabloları, ters diziler."]},
-  {id:"komut", alan:"B", alt:"a", ad:"Komutları Anlama", ac:"Dinleyin ve söyleneni yapın", uzun:"Komutu dinleyin ve yapın. Dinle düğmesi komutu sesli okur. Orta ve zor seviye için masaya kalem, kâğıt, bardak, kitap ve küçük bir kutu koyun.", kapak:"Gözlerinizi kapatın.", dinle:true, sv:["Tek aşamalı komutlar.","İki aşamalı komutlar.","Üç aşamalı ve sıralı komutlar."]},
-  {id:"evethayir", alan:"B", alt:"b", ad:"Evet / Hayır Soruları", ac:"Soruyu dinleyin, Evet ya da Hayır deyin", uzun:"Soruyu dinleyin; Evet ya da Hayır düğmesine dokunun veya sesli söyleyin.", kapak:"Kar soğuk mudur?", dinle:true, sv:["Basit gerçekler.","Bilgi ve karşılaştırma gerektiren sorular.","Akrabalık, zaman ve sıra ilişkileri."]},
+  {id:"spontane", alan:"A", alt:"a", ad:"Spontane Konuşma", ac:"Soruları sesli yanıtlayın", uzun:"Soruyu sesli ve olabildiğince tam cümleyle yanıtlayın. Doğru ya da yanlış cevap yoktur; önemli olan cevap verebilmenizdir.", kapak:"Bugün nasılsınız?", sv:["Kısa kişisel sorular.","Günlük yaşamı anlatma.","Anı, görüş ve karşılaştırma."]},
+  {id:"otomatik", alan:"A", alt:"b", ad:"Otomatik Konuşma", ac:"Sayıları, günleri, ayları sırayla söyleyin", uzun:"Yönergedeki diziyi sırayla, sesli söyleyin.", kapak:"1, 2, 3 …", sv:["Kısa sayma, günler, mevsimler.","Aylar, geriye sayma, alfabe parçaları.","Tam alfabe, çarpım tabloları, ters diziler."]},
+  {id:"komut", alan:"B", alt:"a", ad:"Komutları Anlama", ac:"Dinleyin ve söyleneni yapın", uzun:"Komutu dinleyin ve yapın. Dinle düğmesi komutu sesli okur. Orta ve zor seviye için önünüze kalem, kâğıt, bardak, kitap ve küçük bir kutu koyun.", kapak:"Gözlerinizi kapatın.", dinle:true, sv:["Tek aşamalı komutlar.","İki aşamalı komutlar.","Üç aşamalı ve sıralı komutlar."]},
+  {id:"evethayir", alan:"B", alt:"b", ad:"Evet / Hayır Soruları", ac:"Soruyu dinleyin, Evet ya da Hayır deyin", uzun:"Soruyu dinleyin ve Evet ya da Hayır düğmesine dokunun.", kapak:"Kar soğuk mudur?", dinle:true, sv:["Basit gerçekler.","Bilgi ve karşılaştırma gerektiren sorular.","Akrabalık, zaman ve sıra ilişkileri."]},
   {id:"nesne", alan:"B", alt:"c", ad:"Nesneleri Anlama", ac:"Duyduğunuz nesnenin fotoğrafını seçin", uzun:"Söylenen kelimeyi dinleyin ve doğru fotoğrafa dokunun.", ik:"image", foto:true, dinle:true, sv:["Sık kullanılan nesneler, 2 fotoğraf.","Daha az sık nesneler, 3 fotoğraf.","Az bilinen nesneler, 4 fotoğraf."]},
   {id:"kategori", alan:"B", alt:"d", ad:"Kategori Oluşturma", ac:"Aynı gruptaki kelimeleri seçin", uzun:"Verilen gruba ait kelimeleri seçin, sonra kontrol edin.", kapak:"Meyveler: elma, muz…", sv:["4 seçenekten 2 doğru kelime.","6 seçenekten 3 doğru kelime.","8 seçenekten 4 doğru kelime."]},
   {id:"cumleanlama", alan:"B", alt:"e", ad:"Cümle Anlama", ac:"Cümleyi dinleyin, soruyu cevaplayın", uzun:"Cümleyi dinleyin, sonra soruya uygun cevaba dokunun.", kapak:"Kedi köpeği kovaladı.", dinle:true, sv:["Kısa basit cümleler, 2 seçenek.","Yönelme, karşılaştırma ve edilgen cümleler, 3 seçenek.","Sıralı, koşullu ve iç içe cümleler, 4 seçenek."]},
-  {id:"tekrar", alan:"C", ad:"Tekrarlama", ac:"Duyduğunuzu aynen tekrar edin", uzun:"Sözü dinleyin ve aynen tekrar edin. Metni görmek için cevabı açın.", kapak:"Bir bardak su", dinle:true, sv:["Tek kelimeler.","Kısa sözcük grupları ve cümleler.","Uzun cümleler ve atasözleri."]},
-  {id:"kategorik", alan:"D", alt:"a", ad:"Kategorik Adlandırma", ac:"Bir dakikada sayabildiğiniz kadar söyleyin", uzun:"Verilen gruptan bir dakika içinde aklınıza gelen kadar kelime söyleyin. Süreyi başlatmak için düğmeye basın.", kapak:"Hayvanlar: kedi, at…", sv:["Geniş ve tanıdık gruplar.","Daha dar gruplar.","Harf ve özellikle sınırlanmış gruplar."]},
-  {id:"resim", alan:"D", alt:"b", ad:"Resim Adlandırma", ac:"Fotoğraftaki nesneyi sesli söyleyin", uzun:"Fotoğraftaki nesneyi sesli adlandırın. Cevap başlangıçta gizlidir; fotoğrafa dokununca görünür.", ik:"image", foto:true, sv:["Günlük, sık kullanılan nesneler.","Daha az sık kullanılan kelimeler.","Az bilinen ve çok heceli kelimeler."]},
+  {id:"tekrar", alan:"C", ad:"Tekrarlama", ac:"Duyduğunuzu aynen tekrar edin", uzun:"Sözü dinleyin ve aynen, sesli tekrar edin.", kapak:"Bir bardak su", dinle:true, sv:["Tek kelimeler.","Kısa sözcük grupları ve cümleler.","Uzun cümleler ve atasözleri."]},
+  {id:"kategorik", alan:"D", alt:"a", ad:"Kategorik Adlandırma", ac:"Bir dakikada sayabildiğiniz kadar söyleyin", uzun:"Verilen gruptan bir dakika içinde aklınıza gelen kadar çok kelime söyleyin.", kapak:"Hayvanlar: kedi, at…", sv:["Geniş ve tanıdık gruplar.","Daha dar gruplar.","Harf ve özellikle sınırlanmış gruplar."]},
+  {id:"resim", alan:"D", alt:"b", ad:"Resim Adlandırma", ac:"Fotoğraftaki nesneyi sesli söyleyin", uzun:"Fotoğraftaki nesneyi sesli adlandırın. Cevap başlangıçta gizlidir.", ik:"image", foto:true, sv:["Günlük, sık kullanılan nesneler.","Daha az sık kullanılan kelimeler.","Az bilinen ve çok heceli kelimeler."]},
   {id:"eylem", alan:"D", alt:"b", ad:"Eylem Adlandırma", ac:"Fotoğraftaki eylemi mastar hâlinde söyleyin", uzun:"Fotoğraftaki kişinin ne yaptığını mastar hâlinde söyleyin (ör. koşmak).", ik:"image", foto:true, sv:["Tek ve belirgin eylemler.","Daha karmaşık günlük eylemler.","Birden fazla kişinin olduğu eylem sahneleri."]},
   {id:"yanitlayarak", alan:"D", alt:"c", ad:"Yanıtlayarak Adlandırma", ac:"Soruyu tek kelimeyle yanıtlayın", uzun:"Soruyu dinleyin ya da okuyun; cevabı tek kelimeyle söyleyin.", kapak:"Ne ile yazı yazarız?", dinle:true, sv:["Günlük eşyalar ve hayvanlar.","Yerler, meslekler ve araçlar.","Az bilinen kavramlar ve bilgi."]},
   {id:"okumakomut", alan:"E", alt:"a", ad:"Okuyup Komut Uygulama", ac:"Yazılı komutu içinizden okuyun ve yapın", uzun:"Yazılı komutu içinizden okuyun ve yapın. Sesli okumanız gerekmez. Orta ve zor seviye için masaya kalem, kâğıt, bardak ve kitap koyun.", kapak:"Elinizi kaldırın.", sv:["Tek aşamalı komutlar.","İki aşamalı komutlar.","Çok aşamalı komutlar."]},
@@ -46,25 +46,25 @@ var ETK = [
   {id:"eslestirme", alan:"E", alt:"d", ad:"Sözcük-Resim Eşleme", ac:"Kelimeyi okuyun, doğru fotoğrafı seçin", uzun:"Yazılı kelimeyi okuyun ve doğru fotoğrafa dokunun.", ik:"image", foto:true, sv:["Sık kelimeler, 2 fotoğraf.","Daha az sık kelimeler, 3 fotoğraf.","Az bilinen kelimeler, 4 fotoğraf."]},
   {id:"paragraf", alan:"E", alt:"e", ad:"Paragraf Okuma", ac:"Metni okuyun, soruları cevaplayın", uzun:"Kısa metni okuyun, sonra sorunun cevabına dokunun.", kapak:"Ali sabah erken kalktı…", sv:["İki cümlelik metinler, 2 seçenek.","Üç cümlelik metinler, 3 seçenek.","Uzun metinler, 4 seçenek."]},
   {id:"cumle-olusturma", alan:"G", ad:"Cümle Oluşturma", ac:"Kelimeleri sıralayıp cümle kurun", uzun:"Kelimelere dokunarak anlamlı ve kurallı bir cümle kurun, sonra kontrol edin.", kapak:"elma / yiyor / Çocuk", sv:["Üç kelimelik cümleler.","4-6 kelimelik cümleler.","Uzun ve birleşik cümleler."]},
-  {id:"dilbilgisi", alan:"G", ad:"Doğru Biçimi Seçme", ac:"Cümleye uyan eki ya da kelimeyi seçin", uzun:"Boşluğa uyan doğru biçimi seçin ya da sesli söyleyin.", kapak:"Ben su ___.", sv:["Kişi ve hâl ekleri, 2 seçenek.","Zaman, yön ve bağlam, 3 seçenek.","Koşul, ettirgen ve birleşik yapılar, 4 seçenek."]},
+  {id:"dilbilgisi", alan:"G", ad:"Doğru Biçimi Seçme", ac:"Cümleye uyan eki ya da kelimeyi seçin", uzun:"Boşluğa uyan doğru biçime dokunun.", kapak:"Ben su ___.", sv:["Kişi ve hâl ekleri, 2 seçenek.","Zaman, yön ve bağlam, 3 seçenek.","Koşul, ettirgen ve birleşik yapılar, 4 seçenek."]},
   {id:"pragmatik", alan:"F", ad:"Kalıplaşmış İfadeler", ac:"Selamlaşma, deyim ve atasözünü tamamlayın", uzun:"Kalıplaşmış ifadenin, deyimin ya da atasözünün eksik kısmını sesli söyleyin.", kapak:"Afiyet ___.", sv:["Selamlaşma ve günlük kalıp ifadeler.","Sık kullanılan deyimler.","Atasözleri."]},
-  {id:"senaryo", alan:"F", ad:"Günlük Yaşam Senaryoları", ac:"Duruma uygun cevabı seçin", uzun:"Günlük bir durum okunur; en uygun cevaba dokunun ya da sesli söyleyin.", kapak:"Misafir geldi. Ne dersiniz?", sv:["Somut günlük durumlar, 2 seçenek.","Ne denir, nereye gidilir? 3 seçenek.","Sosyal durumlar, 4 seçenek."]},
-  {id:"spontaneyazma", alan:"H", alt:"a", ad:"Spontane Yazma", ac:"Yönergeye göre kâğıda yazın", uzun:"Yönergeyi okuyun ve cevabınızı kâğıda yazın. Yazabildiyseniz işaretleyin.", kapak:"Adınızı yazın.", sv:["Tek kelime yazma.","Kısa cümle ve liste yazma.","Birkaç cümlelik metin yazma."]},
-  {id:"diktehar", alan:"H", alt:"b", ad:"Dikte: Harf ve Rakam", ac:"Duyduğunuz harfi ya da rakamı yazın", uzun:"Söylenen harfi ya da rakamı kâğıda yazın. Doğrusunu görmek için cevabı açın.", kapak:"“B” harfini yazın", dinle:true, sv:["Tek harfler ve rakamlar.","Zor harfler, iki basamaklı sayılar, heceler.","Çok basamaklı sayılar ve harf grupları."]},
-  {id:"diktesoz", alan:"H", alt:"c", ad:"Dikte: Sözcük", ac:"Duyduğunuz kelimeyi yazın", uzun:"Söylenen kelimeyi kâğıda yazın. Doğrusunu görmek için cevabı açın.", kapak:"“kedi” yazın", dinle:true, sv:["Kısa kelimeler.","İki-üç heceli kelimeler.","Uzun kelimeler."]},
-  {id:"bakarak", alan:"H", alt:"d", ad:"Bakarak Yazma", ac:"Ekrandakini kâğıda aynen yazın", uzun:"Ekrandaki kelimeyi ya da cümleyi kâğıda aynen yazın.", kapak:"kalem", sv:["Kelimeler.","Sözcük grupları ve kısa cümleler.","Uzun cümleler."]},
-  {id:"resimli", alan:"I", ad:"Resimli Anlatım", ac:"Fotoğraftaki olayı anlatın", uzun:"Fotoğrafa bakın ve gördüklerinizi, olanları sesli anlatın. Anlatabildiyseniz işaretleyin.", ik:"image", foto:true, sv:["Basit günlük sahneler.","Birden fazla kişinin olduğu sahneler.","Olayın öncesini ve sonrasını düşünmeyi gerektiren sahneler."]},
-  {id:"cumle", alan:"X", ad:"Cümle Tamamlama", ac:"Cümlenin eksik kelimesini söyleyin", uzun:"Cümlenin eksik kelimesini sesli söyleyin. Cevap başlangıçta gizlidir.", kapak:"Çayı ___ ile içeriz.", sv:["Günlük, tahmin edilebilir kısa cümleler.","Bağlam gerektiren cümleler.","Uzun ve çıkarım gerektiren cümleler."]},
-  {id:"fonolojik", alan:"X", ad:"Ses Temelli Kelime Bulma", ac:"Verilen sesle kelime bulun", uzun:"Verilen ses ipucuna uyan bir kelimeyi sesli söyleyin. Örnek cevaplar gizlidir.", kapak:"K… kedi", sv:["Verilen sesle başlayan kelime.","Ses ve kategori birlikte.","Son ses ve hece ipuçları."]},
+  {id:"senaryo", alan:"F", ad:"Günlük Yaşam Senaryoları", ac:"Duruma uygun cevabı seçin", uzun:"Günlük bir durumu okuyun ve en uygun cevaba dokunun.", kapak:"Misafir geldi. Ne dersiniz?", sv:["Somut günlük durumlar, 2 seçenek.","Ne denir, nereye gidilir? 3 seçenek.","Sosyal durumlar, 4 seçenek."]},
+  {id:"spontaneyazma", alan:"H", alt:"a", ad:"Spontane Yazma", ac:"Yönergeye göre kâğıda yazın", uzun:"Yönergeyi okuyun ve cevabınızı kâğıda yazın. Sonra yazıp yazamadığınızı işaretleyin.", kapak:"Adınızı yazın.", sv:["Tek kelime yazma.","Kısa cümle ve liste yazma.","Birkaç cümlelik metin yazma."]},
+  {id:"diktehar", alan:"H", alt:"b", ad:"Dikte: Harf ve Rakam", ac:"Duyduğunuz harfi ya da rakamı yazın", uzun:"Söylenen harfi ya da rakamı kâğıda yazın. Sonra cevabı açıp yazdığınızla karşılaştırın.", kapak:"“B” harfini yazın", dinle:true, sv:["Tek harfler ve rakamlar.","Zor harfler, iki basamaklı sayılar, heceler.","Çok basamaklı sayılar ve harf grupları."]},
+  {id:"diktesoz", alan:"H", alt:"c", ad:"Dikte: Sözcük", ac:"Duyduğunuz kelimeyi yazın", uzun:"Söylenen kelimeyi kâğıda yazın. Sonra cevabı açıp yazdığınızla karşılaştırın.", kapak:"“kedi” yazın", dinle:true, sv:["Kısa kelimeler.","İki-üç heceli kelimeler.","Uzun kelimeler."]},
+  {id:"bakarak", alan:"H", alt:"d", ad:"Bakarak Yazma", ac:"Ekrandakini kâğıda aynen yazın", uzun:"Ekrandaki kelimeyi ya da cümleyi kâğıda aynen yazın. Sonra yazdığınızı ekrandakiyle karşılaştırın.", kapak:"kalem", sv:["Kelimeler.","Sözcük grupları ve kısa cümleler.","Uzun cümleler."]},
+  {id:"resimli", alan:"I", ad:"Resimli Anlatım", ac:"Fotoğraftaki olayı anlatın", uzun:"Fotoğrafa bakın ve gördüklerinizi, olanları sesli anlatın.", ik:"image", foto:true, sv:["Basit günlük sahneler.","Birden fazla kişinin olduğu sahneler.","Olayın öncesini ve sonrasını düşünmeyi gerektiren sahneler."]},
+  {id:"cumle", alan:"X", ad:"Cümle Tamamlama", ac:"Cümlenin eksik kelimesini söyleyin", uzun:"Cümlenin eksik kelimesini sesli söyleyin.", kapak:"Çayı ___ ile içeriz.", sv:["Günlük, tahmin edilebilir kısa cümleler.","Bağlam gerektiren cümleler.","Uzun ve çıkarım gerektiren cümleler."]},
+  {id:"fonolojik", alan:"X", ad:"Ses Temelli Kelime Bulma", ac:"Verilen sesle kelime bulun", uzun:"Verilen sese uyan bir kelimeyi sesli söyleyin. Birden çok doğru cevap vardır.", kapak:"K… kedi", sv:["Verilen sesle başlayan kelime.","Ses ve kategori birlikte.","Son ses ve hece ipuçları."]},
   {id:"harf", alan:"X", ad:"Harflerden Kelime", ac:"Karışık harfleri sıraya dizin", uzun:"Harflere dokunarak doğru sıraya dizin, sonra kontrol edin.", kapak:"E · L · M · A", sv:["3-4 harfli kelimeler.","5-6 harfli kelimeler.","7 ve daha fazla harfli kelimeler."]},
   {id:"hece", alan:"X", ad:"Hecelerden Kelime", ac:"Heceleri doğru sıraya dizin", uzun:"Hecelere dokunarak doğru sıraya dizin, sonra kontrol edin.", kapak:"TE · LE · FON", sv:["İki heceli kelimeler.","Üç heceli kelimeler.","Dört ve daha fazla heceli kelimeler."]},
-  {id:"zit", alan:"X", ad:"Zıt Anlamlılar", ac:"Karşıt anlamlı kelimeyi bulun", uzun:"Verilen kelimenin zıt anlamlısına dokunun ya da sesli söyleyin.", kapak:"Sıcak ↔ Soğuk", sv:["Çok sık kelimeler, 2 seçenek.","Sık kelimeler, 3 seçenek.","Daha az sık ve soyut kelimeler, 4 seçenek."]},
-  {id:"es", alan:"X", ad:"Eş Anlamlılar", ac:"Aynı anlamlı kelimeyi bulun", uzun:"Verilen kelimeyle aynı anlama gelen kelimeye dokunun ya da sesli söyleyin.", kapak:"Yıl = Sene", sv:["Çok sık kelimeler, 2 seçenek.","Daha az kullanılan kelimeler, 3 seçenek.","Eski ve az bilinen kelimeler, 4 seçenek."]},
-  {id:"soyut", alan:"X", ad:"Soyut Kavramlar ve Duygular", ac:"Duruma uyan duyguyu ya da kavramı bulun", uzun:"Somut bir durum okunur; anlattığı duyguyu ya da kavramı seçin veya sesli söyleyin.", kapak:"Sürpriz hediye → mutlu", sv:["Temel duygular, 2 seçenek.","Daha karmaşık duygular, 3 seçenek.","Soyut kavramlar, 4 seçenek."]}
+  {id:"zit", alan:"X", ad:"Zıt Anlamlılar", ac:"Karşıt anlamlı kelimeyi bulun", uzun:"Verilen kelimenin zıt anlamlısına dokunun.", kapak:"Sıcak ↔ Soğuk", sv:["Çok sık kelimeler, 2 seçenek.","Sık kelimeler, 3 seçenek.","Daha az sık ve soyut kelimeler, 4 seçenek."]},
+  {id:"es", alan:"X", ad:"Eş Anlamlılar", ac:"Aynı anlamlı kelimeyi bulun", uzun:"Verilen kelimeyle aynı anlama gelen kelimeye dokunun.", kapak:"Yıl = Sene", sv:["Çok sık kelimeler, 2 seçenek.","Daha az kullanılan kelimeler, 3 seçenek.","Eski ve az bilinen kelimeler, 4 seçenek."]},
+  {id:"soyut", alan:"X", ad:"Soyut Kavramlar ve Duygular", ac:"Duruma uyan duyguyu ya da kavramı bulun", uzun:"Somut bir durum okunur; anlattığı duyguya ya da kavrama dokunun.", kapak:"Sürpriz hediye → mutlu", sv:["Temel duygular, 2 seçenek.","Daha karmaşık duygular, 3 seçenek.","Soyut kavramlar, 4 seçenek."]}
 ];
 
 /* ---------- Yardımcılar ---------- */
-var S = {view:"testler", karisik:true, kat:null, kayit:[], filtre:"hepsi"};
+var S = {view:"testler", karisik:true, kat:null, filtre:"hepsi"};
 var app = document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function slug(w){
@@ -88,7 +88,9 @@ function heceler(w){
 function ilkKelime(c){return c.replace(/\s*\(.*\)/,"").split(",")[0].trim().split(" ")[0];}
 var ANAHTAR={A:"arı",B:"balık",C:"ceket","Ç":"çiçek",D:"dede",E:"elma",F:"fil",G:"gemi","Ğ":"dağ",H:"halı",I:"ılık","İ":"inek",J:"jilet",K:"kedi",L:"limon",M:"masa",N:"nar",O:"okul","Ö":"ördek",P:"para",R:"radyo",S:"su","Ş":"şapka",T:"top",U:"uçak","Ü":"üzüm",V:"vazo",Y:"yol",Z:"zil"};
 var KATIP={yiyecekler:"Yiyecek ya da içecek",insanlar:"Bir kişi",ev:"Evde kullanılan bir eşya",meslekler:"Bir meslek",kiyafetler:"Giyilen ya da takılan bir şey",hayvanlar:"Bir hayvan",tasitlar:"Bir taşıt",bakim:"Kişisel bakımda kullanılan bir eşya",doga:"Doğada bulunan bir şey",nesneler:"Günlük kullanılan bir eşya"};
-function sesIpucu(c){var w=ilkKelime(c);return [{t:"İlk ses: <b>"+esc(upperTr(w.charAt(0)))+"…</b>"},{t:"İlk hece: <b>"+esc(upperTr(heceler(w)[0]))+"…</b>"}];}
+function sesIpucu(c){var w=ilkKelime(c),hs=heceler(w);
+  if(hs[0].length===1&&hs.length>1) return [{t:"İlk ses: <b>"+esc(upperTr(hs[0]))+"…</b>"},{t:"İlk iki hece: <b>"+esc(upperTr(hs[0]+hs[1]))+"…</b>"}];   // tek harfli ilk hecede iki ipucu aynı olmasın
+  return [{t:"İlk ses: <b>"+esc(upperTr(w.charAt(0)))+"…</b>"},{t:"İlk hece: <b>"+esc(upperTr(heceler(w)[0]))+"…</b>"}];}
 /* Harf, rakam ya da hecenin sesli okunuşu */
 function okunus(x){x=String(x);var k=x.toLocaleLowerCase("tr");
   if(/^\d+$/.test(x)) return sayiYazi(x);
@@ -107,17 +109,17 @@ function ipuclari(it){
     if(it.serbest) return [];
     if(it.foto&&it.kat) return [{t:"Anlamsal ipucu: <b>"+esc(KATIP[it.kat]||"")+"</b>"}].concat(sesIpucu(it.cevap));
     if(it.eylem) return [{t:"Bir eylem; <b>-mak / -mek</b> ile biter"}].concat(sesIpucu(it.cevap));
-    if(it.dizi){var d=it.cevap.split(",").map(function(x){return x.trim();});return [{t:"Birlikte başlayın: <b>"+esc(d.slice(0,2).join(", "))+" …</b>"}];}
+    if(it.dizi){var d=it.cevap.split(",").map(function(x){return x.trim();});return [{t:"Başlangıcı: <b>"+esc(d.slice(0,2).join(", "))+" …</b>"}].concat(d.length>5?[{t:"Devamı: <b>"+esc(d.slice(0,4).join(", "))+" …</b>"}]:[]);}
     if(it.sure){var o=it.cevap.split(",").map(function(x){return x.trim();});return [{t:"Örneğin: <b>"+esc(o[0])+"</b>"},{t:"Bir örnek daha: <b>"+esc(o[1]||o[0])+"</b>"}];}
     if(it.harf){var f=it.cevap.split(",")[0].trim();return [{t:"Örnek bir kelimenin başı: <b>"+esc(heceler(f)[0])+"…</b>"}];}
     if(e.id==="harfrakam") return [{t:"🔊 Sesli okundu; dinleyin ve tekrar edin",ses:5,m:okunus(it.cevap)}].concat(sembolIpucu(it.cevap));
     if(e.id==="sozcukoku") return [{t:"🔊 Sesli okundu; dinleyin ve tekrar edin",ses:5,m:it.cevap.toLocaleLowerCase("tr")}].concat([{t:"Hece hece: <b>"+esc(it.cevap.split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+"</b>"}]);
     if(e.id==="sozcukoku") return [{t:"İlk hece: <b>"+esc(heceler(it.cevap.split(" ")[0])[0])+"…</b>"},{t:"Hece hece: <b>"+esc(it.cevap.split(" ").map(function(w){return heceler(w).join("-");}).join(" "))+"</b>"}];
     if(e.id==="bakarak") return [];
-    if(e.id==="diktehar") return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:/^\d+$/.test(it.cevap)?"Rakamlar tek tek söylendi":(it.cevap.length===1?"Anahtar kelimeyle söylendi (ör. “B, balıktaki B”)":"Harfler tek tek söylendi"),ses:3}];
+    if(e.id==="diktehar") return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:/^\d+$/.test(it.cevap)?"Rakamlar tek tek söylendi":(it.cevap.length===1?"Anahtar kelimeyle söylendi":"Harfler tek tek söylendi"),ses:3}];
     if(e.id==="diktesoz") return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:"Hece hece söylendi",ses:2}];
     if(e.id==="tekrar") return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:"Kelime kelime, ara vererek dinletildi",ses:4}];
-    if(it.dinle&&!it.metin) return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:"Terapist komutu bir kez yaparak gösterebilir"}];
+    if(it.dinle&&!it.metin) return [{t:"Yavaşça tekrar dinletildi",ses:1},{t:"Adım adım, ara vererek dinletildi",ses:6}];
     return sesIpucu(it.cevap);
   }
   if(it.tip==="dizme") return [{t:{harf:"İlk harf",hece:"İlk hece",cumle:"İlk kelime"}[it.tur]+": <b>"+esc(it.parcalar[0])+"</b>"},{t:{harf:"İlk iki harf",hece:"İlk iki hece",cumle:"İlk iki kelime"}[it.tur]+": <b>"+esc(it.parcalar.slice(0,2).join(it.tur==="cumle"?" ":""))+"</b>"}];
@@ -183,7 +185,11 @@ function kelimeVar(w,ws,esik){return ws.some(function(x){return benzer(w,x)>=esi
 function dogruMu(it,duyulan){
   var e=etk(), d=norm(duyulan), dw=d.split(" ").filter(Boolean);
   if(!d) return false;
-  if(it.serbest) return dw.length>=2;                                      // serbest cevap: anlamlı bir şey söyledi mi
+  if(it.serbest) return dw.length>=1;                                      // serbest cevap: bir şey söyleyebildi mi (“Adınız nedir?” tek kelimeyle yanıtlanır)
+  if(it.harf){                                                             // ses temelli kelime bulma: kurala uyan herhangi bir kelime doğrudur
+    var hf=String(it.harf).toLocaleLowerCase("tr"), son=hf.charAt(0)==="…", kk=hf.replace(/…/g,"");
+    return dw.some(function(w){return w.length>=2&&(son?w.slice(-kk.length)===kk:w.indexOf(kk)===0);});
+  }
   if(e.id==="kategorik") return dw.length>=3;                               // sözel akıcılık: en az birkaç kelime
   var c=String(it.cevap||"");
   if(e.id==="harfrakam"&&c.length===1&&isNaN(c)){                           // tek harf: harfin kendisi ya da adı
@@ -194,7 +200,7 @@ function dogruMu(it,duyulan){
   return adaylar.some(function(b){
     var bw=b.split(" ");
     if(it.dizi||bw.length>2){                                               // dizi ve cümle: kelimelerin en az %80'i
-      var t=bw.filter(function(w){return kelimeVar(w,dw,0.75);}).length; return t/bw.length>=0.8;
+      var t=bw.filter(function(w){return kelimeVar(w,dw,0.75);}).length; return t/bw.length>=(it.dizi?0.7:0.8);
     }
     if(benzer(d,b)>=0.8) return true;
     if(bw.every(function(w){return kelimeVar(w,dw,0.8);})) return true;
@@ -343,25 +349,10 @@ function paket(yarim){
   return {o:o,v:{etkinlik:e.id,seviye:S.lv,madde:yarim?ay.length:S.items.length,d:o.D,e:o.E,y:o.Y,yy:o.YY,oz:oz,sure:Math.round(S.aktifMs/1000),ayrinti:ay}};
 }
 function hastaGonder(yarim){
-  var p=paket(yarim); if(yarim&&!p.o.n&&!p.v.ayrinti.length) return;
+  var p=paket(yarim); if(!p.o.n) return;
   window.AfaziPanel&&window.AfaziPanel.sonucGonder(p.v);
   S.bitti=true;
 }
-/* Terapist seansı: puanlanan maddeler hastanın kaydına eklenir (puanlanmayanlar sayılmaz). */
-function seansKaydet(yarim){
-  if(!S.seans||S.bitti||S.view!=="oturum") return false;
-  var p=paket(yarim); S.bitti=true; S.seansKayit=!!p.o.n;
-  if(p.o.n&&window.AfaziPanel) window.AfaziPanel.seansGonder(S.seans.id,p.v);
-  return S.seansKayit;
-}
-function puanPaneli(it){
-  var p=S.puan[S.i]||{}, h='<div class="skor"><div class="sg"><span class="sl">Terapist</span>';
-  ["D","E","Y","YY"].forEach(function(k){h+='<button class="sb'+(p.k===k?" on "+k:"")+'" data-act="puan" data-id="'+k+'" aria-pressed="'+(p.k===k)+'">'+PUANAD[k]+'</button>';});
-  h+='</div><div class="sg"><span class="sl">Yanıt</span>';
-  Object.keys(MOD).forEach(function(k){h+='<button class="sb'+(p.mod===k?" on":"")+'" data-act="mod" data-id="'+k+'" aria-pressed="'+(p.mod===k)+'">'+MOD[k]+'</button>';});
-  return h+'</div><p class="sn">'+(p.k?(p.oto?"Otomatik işaretlendi; isterseniz değiştirin.":"Siz işaretlediniz."):(it.tip==="goster"?"Hastanın cevabına göre işaretleyin.":"Cevap verilince otomatik işaretlenir."))+'</p></div>';
-}
-
 /* Cevabı kişinin kendisinin işaretlediği maddeler için soru ve düğme metinleri */
 function ozEtiket(e,it){
   if(it.serbest&&e.alan==="H") return ["Yazabildiniz mi?","Yazdım","Yazamadım"];
@@ -375,13 +366,15 @@ function ozPaneli(it){
   if(it.tip!=="goster") return '';
   if(sesModu(it)&&!S.kendim) return '';
   var p=S.puan[S.i]||{};
-  if(!it.serbest&&!S.acik&&!p.k) return '';
   var e=etk(), t=ozEtiket(e,it);
+  if(!it.serbest&&e.id!=="bakarak"&&!S.acik&&!p.k) return '';
   return '<div class="oz"><p>'+t[0]+'</p><button class="b lg ozD'+(p.k&&p.k!=="Y"&&p.k!=="YY"?" on":"")+'" data-act="oz" data-id="D">✓ '+t[1]+'</button><button class="b lg ozY'+(p.k==="Y"?" on":"")+'" data-act="oz" data-id="Y">✗ '+t[2]+'</button></div>';
 }
 
 /* ---------- Simgeler ---------- */
 var P = {
+  user:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  users:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c1.8.7 3 2.2 3.6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   arrowR:'<path d="M5 12h14M12 5l7 7-7 7"/>', arrowL:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', play:'<path d="M6 4l14 8-14 8z"/>',
   redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
@@ -402,24 +395,33 @@ function renk(a){var r=RENK[a]||RENK.X;return "--c:"+r[0]+";--cs:"+r[1];}
 var LOGO='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 9c-3.2-4-9-3.3-10.8 1.2C9.9 11 7 14.8 7 19.2c0 3.2 1.6 5.4 4 6.5-.4 5 3 9.3 8.2 9.7V40h9.6v-4.6c5.2-.4 8.6-4.7 8.2-9.7 2.4-1.1 4-3.3 4-6.5 0-4.4-2.9-8.2-6.2-9C32.9 5.7 27.2 5 24 9Z" fill="white" opacity=".95"/><path d="M24 10v27M17 17c2.3 1.4 4.4 1.5 7 .2M31 17c-2.3 1.4-4.4 1.5-7 .2M16 25c2.4-1.2 4.8-.8 8 1M32 25c-2.4-1.2-4.8-.8-8 1" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="10" r="5" fill="#ffd8a8"/></svg>';
 var BIK={A:"chat",B:"sound",C:"redo",D:"image",E:"book",G:"list",F:"pulse",H:"pen",I:"eye",X:"bulb"};
 
+/* ---------- Roller: misafir (kayıt yok), üye (sonuçlar kaydedilir), terapist (üyelerini izler) ---------- */
+function PN(){return window.AfaziPanel||null;}
+function rol(){var p=PN();return p&&p.rol?p.rol():null;}
+function uyeMi(){return rol()==="uye";}
+function puan100(o){return o.beklenen?Math.round(100*o.alinan/o.beklenen):0;}
+function cevapMetni(it){
+  if(it.tip==="dizme") return it.tam;
+  if(it.tip==="coklu") return it.dogrular.join(", ");
+  if(it.tip==="foto") return it.kelime;
+  if(it.serbest) return "";
+  if(etk().id==="harfrakam") return okunus(it.cevap);
+  return String(it.dogru||it.cevap||"");
+}
+
 /* ---------- Ortak parçalar ---------- */
 function cikModal(){
   return '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cikb"><div class="mbox"><h2 class="fd" id="cikb">Çalışmayı bitirmek istiyor musunuz?</h2><p>Şimdiye kadar yaptıklarınız kaydedilecek.</p>'+
     '<div class="ctrl"><button class="b fill lg" data-act="cikVazgec">Hayır, devam et</button><button class="b line lg" data-act="cikEvet">Evet, bitir</button></div></div></div>';
 }
-function seansBar(){
-  if(!S.seans) return '';
-  return '<div class="seansbar"><div class="box"><span>'+ic("pulse")+'Seans: <b>'+esc(S.seans.etiket)+'</b> · Puanladığınız maddeler hastanın kaydına eklenir.</span><button class="b sm fill" data-act="seansBitir">Seansı bitir</button></div></div>';
-}
 function header(){
-  var t=S.view==="tanitim", te=S.view==="testler";
-  if(S.seans&&!S.hastaModu) return '<header class="top"><div class="box"><span class="logo"><span class="mark">'+LOGO+'</span><span><span class="n">AfaziTerapi</span><br><span class="s">Seans</span></span></span><div class="nav">'+(te?'':'<button class="b" data-act="testler">'+ic("list")+'Çalışmalar</button>')+'</div></div></header>'+seansBar();
-  if(S.hastaModu) return '<header class="top hs"><div class="box"><span class="logo"><span class="mark">'+LOGO+'</span><span><span class="n">AfaziTerapi</span></span></span></div></header>';
-  if(S.panel) return window.AfaziPanel.baslik();
-  return '<header class="top"><div class="box"><button class="logo" data-act="home" aria-label="AfaziTerapi tanıtım sayfası"><span class="mark">'+LOGO+'</span>'+
-    '<span><span class="n">AfaziTerapi</span><br><span class="s">Dil ve konuşma çalışmaları</span></span></button>'+
-    '<div class="nav">'+(te?'<button class="b hide-s" data-act="home">'+ic("book")+'Hakkında</button>':'<button class="b" data-act="testler">'+ic("list")+'Çalışmalar</button>')+
-    (S.api?'<button class="b" data-act="hGirisAc">'+ic("chat")+'<span class="hide-s">Hasta </span>girişi</button><button class="b line" data-act="tGirisAc">Giriş yap</button><button class="b fill" data-act="uyeOl">Üye ol</button>':'')+'</div></div></header>';
+  var v=S.view, r=rol(), p=PN(), auth=v==="giris";
+  var nav=(v==="testler"?'':'<button class="b" data-act="testler">'+ic("list")+'<span class="hide-s">Çalışmalar</span></button>');
+  if(r==="uye") nav+='<button class="b '+(v==="sayfam"?"fill":"line")+'" data-act="sayfam">'+ic("user")+'Sayfam</button>';
+  else if(r==="terapist") nav+='<button class="b '+(v==="uyeler"||v==="uye"?"fill":"line")+'" data-act="uyeler">'+ic("users")+'Üyeler</button><button class="b '+(v==="thesap"?"fill":"line")+'" data-act="thesap">'+ic("user")+'<span class="hide-s">Hesabım</span></button>';
+  else if(S.api&&!auth) nav+='<button class="b line" data-act="girisAc">Giriş yap</button><button class="b fill" data-act="uyeOl">Üye ol</button>';
+  return '<header class="top"><div class="box"><button class="logo" data-act="testler" aria-label="AfaziTerapi ana sayfa"><span class="mark">'+LOGO+'</span>'+
+    '<span><span class="n">AfaziTerapi</span><br><span class="s">'+(r==="terapist"?"Terapist":r==="uye"?esc(p.ad()):"Dil ve konuşma çalışmaları")+'</span></span></button><div class="nav">'+nav+'</div></div></header>';
 }
 function cover(e){
   if(e.foto){var f=e.id==="eylem"?firstFoto("eylemler"):e.id==="resimli"?firstFoto("sahneler"):"foto/yiyecekler/cilek-1.jpg"; if(f) return '<img src="'+f+'" alt="">';}
@@ -451,36 +453,35 @@ function vTanitim(){
     '<div class="box intro-in"><div class="intro-t">'+
     '<span class="tagp">'+ic("plus")+'Afazi için dil ve konuşma terapisi desteği</span>'+
     '<h1 class="fd">Her kelimeye<br><span>yeniden bir ses.</span></h1>'+
-    '<p class="lead">AfaziTerapi, inme ya da beyin hasarından sonra konuşmakta, anlamakta, okumakta veya yazmakta zorlanan kişiler için hazırlanmış ücretsiz bir çalışma sitesidir. Terapi seanslarında ve evde, dil ve konuşma terapistinin yönlendirmesiyle kullanılır.</p>'+
+    '<p class="lead">AfaziTerapi, inme ya da beyin hasarından sonra konuşmakta, anlamakta, okumakta veya yazmakta zorlanan kişiler için hazırlanmış ücretsiz bir çalışma sitesidir. Evde kendi başınıza ya da dil ve konuşma terapistinizin verdiği ödevlerle çalışabilirsiniz.</p>'+
     '<div class="acts"><button class="b fill lg" data-act="testler">'+ic("play")+'Başla</button><button class="b line lg" data-act="kaydir" data-id="nasil">'+ic("book")+'Nasıl çalışır?</button></div>'+
-    '<p class="mini">'+ETK.filter(hazir).length+' çalışma · 3 zorluk seviyesi · '+mat+' soru · Serbest çalışma için üyelik gerekmez</p></div>'+
+    '<p class="mini">'+ETK.filter(hazir).length+' çalışma · 3 zorluk seviyesi · '+mat+' soru · Üyelik gerekmez</p></div>'+
     '<div class="intro-v" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>'+
       col.map(function(f,i){return '<span class="phc p'+i+'"><img src="'+f+'" alt=""></span>';}).join("")+
       '<span class="bubble q1">Bu ne?</span><span class="bubble q2">Elma!</span></div></div></section>'+
 
   '<section class="zone z1"><div class="box blk"><div class="two"><div><p class="eye">Bu site ne yapar?</p><h2 class="fd">Dil becerilerini adım adım yeniden çalışmak için</h2></div>'+
     '<div class="txt"><p>Afazide kelimeyi bulmak, söyleneni anlamak, okumak ya da yazmak zorlaşır. Bu beceriler düzenli ve kademeli alıştırmayla güçlenir.</p>'+
-    '<p>AfaziTerapi, dil ve konuşma terapistlerinin seanslarda kullandığı türden çalışmaları dijital olarak sunar: gerçek fotoğraflarla adlandırma, dinleyip anlama, okuma, yazma, cümle kurma ve daha fazlası. Hasta cevabını çoğunlukla sesli verir; yazma çalışmaları dışında yazı yazması gerekmez.</p></div></div></div></section>'+
+    '<p>AfaziTerapi, dil ve konuşma terapistlerinin seanslarda kullandığı türden çalışmaları dijital olarak sunar: gerçek fotoğraflarla adlandırma, dinleyip anlama, okuma, yazma, cümle kurma ve daha fazlası. Cevaplar çoğunlukla sesli verilir; yazma çalışmaları dışında yazı yazmak gerekmez.</p></div></div></div></section>'+
 
   '<section class="zone z2" id="nasil"><div class="box blk"><p class="eye c">Nasıl çalışır?</p><h2 class="fd c">Üç adımda çalışma</h2><ol class="steps">'+
-    '<li style="'+renk("B")+'"><span class="sn2">1</span><b>Çalışmayı seçin</b><p>Başla düğmesine basın ve çalışmak istediğiniz beceriyi seçin: konuşma, anlama, adlandırma, okuma, yazma…</p></li>'+
+    '<li style="'+renk("B")+'"><span class="sn2">1</span><b>Çalışmayı seçin</b><p>Çalışmak istediğiniz beceriyi seçin: konuşma, anlama, adlandırma, okuma, yazma…</p></li>'+
     '<li style="'+renk("E")+'"><span class="sn2">2</span><b>Seviyeyi seçin</b><p>Kolay, Orta veya Zor. Seviyeler yalnızca soru sayısıyla değil, dilsel zorlukla da ayrılır.</p></li>'+
-    '<li style="'+renk("F")+'"><span class="sn2">3</span><b>Adım adım ilerleyin</b><p>Cevap başta gizlidir. Gerekirse ipuçları kolaydan zora açılır. Cevabı görünce doğru bilip bilmediğinizi kendiniz işaretlersiniz.</p></li></ol></div></section>'+
+    '<li style="'+renk("F")+'"><span class="sn2">3</span><b>Adım adım ilerleyin</b><p>Sözlü cevabınızı mikrofona söylersiniz, site doğru olup olmadığını kontrol eder. Gerekirse ipuçları kolaydan zora açılır. Sonunda puanınızı ve tekrar bakmanız gerekenleri görürsünüz.</p></li></ol></div></section>'+
 
   '<section class="zone z3"><div class="box blk"><p class="eye c">Neler var?</p><h2 class="fd c">Konuşmadan yazmaya kadar her beceri</h2></div><div class="marquee" aria-label="Çalışmalar">'+kayan+'</div><div class="blk-alt"></div></section>'+
 
-  '<section class="zone z1"><div class="box blk"><div class="who">'+
-    '<div style="'+renk("A")+'"><span class="wi">'+ic("chat")+'</span><b>Hastalar için</b><p>Büyük yazılar, net fotoğraflar, sade ekran. Her soruda acele etmeden çalışılır.</p></div>'+
-    '<div style="'+renk("D")+'"><span class="wi">'+ic("pulse")+'</span><b>Terapistler için</b><p>Kademeli ipuçları ve otomatik puanlama. Terapist panelinde hastalarınızı ekleyin, ödev atayın, seans ve ev çalışmalarının sonuçlarını grafiklerle izleyin.</p></div>'+
-    '<div style="'+renk("H")+'"><span class="wi">'+ic("home")+'</span><b>Aileler için</b><p>Terapistin önerdiği çalışmaları evde tekrar etmek için kolay kullanım.</p></div></div></div></section>'+
-
-  '<section class="zone z1"><div class="box blk"><p class="eye c">Terapist ve hasta girişi</p><h2 class="fd c">Terapistiniz çalışmalarınızı takip edebilir</h2><ol class="steps">'+
-    '<li style="'+renk("D")+'"><span class="sn2">1</span><b>Terapist hastayı ekler</b><p>Terapist, davet koduyla açtığı hesabından hastayı ad soyad yerine bir rumuzla ekler. Sistem hastaya bir hasta numarası ve bir giriş kodu verir.</p></li>'+
-    '<li style="'+renk("B")+'"><span class="sn2">2</span><b>Ödev atar</b><p>Terapist hastanın hangi çalışmaları hangi seviyede yapacağını seçer. Hasta yalnızca bunları görür.</p></li>'+
-    '<li style="'+renk("E")+'"><span class="sn2">3</span><b>Hasta kodla girer</b><p>Hasta '+(S.api?'<b>Giriş → Hasta</b>':'Giriş')+' bölümüne kodunu yazar ve çalışır. Sonuçlar terapistin paneline gider.</p></li></ol>'+
-    (S.api?'<div class="acts c"><button class="b line lg" data-act="girisler">'+ic("pulse")+'Giriş yap</button></div>':'')+'</div></section>'+
-  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li><li><b>Serbest çalışmada</b> (Başla düğmesiyle, giriş yapmadan) hiçbir veri kaydedilmez; sonuçlar sayfa kapanınca silinir.</li><li><b>Sözlü cevaplar</b> mikrofonla dinlenir ve doğru olup olmadığı kontrol edilir. Bunun için ses, tarayıcının ses tanıma hizmetine (Google ya da Apple) gönderilir; ses kaydı bu sitede saklanmaz.</li><li><b>Terapist ya da hasta girişinde</b> çalışma sonuçları kaydedilir ve hastanın terapistine gösterilir. Hasta için ad soyad değil yalnızca rumuz, yaş ve afazi türü tutulur. Veriler şifreli bağlantıyla Almanya’daki sunucularda saklanır; hasta ya da yasal temsilcisinin açık rızası alınır.</li><li>En iyi sonuç için çalışmaları kısa ve düzenli oturumlar hâlinde, yorulmadan yapın.</li></ul>'+
-    '<button class="b fill lg" data-act="testler">'+ic("play")+'Başla</button></div></div></section>'+
+  '<section class="zone z1"><div class="box blk"><p class="eye c">Üyelik</p><h2 class="fd c">Üye olmadan da çalışabilirsiniz</h2><div class="who">'+
+    '<div style="'+renk("B")+'"><span class="wi">'+ic("play")+'</span><b>Misafir</b><p>Hiçbir kayıt gerekmeden bütün çalışmaları yapabilirsiniz. Sonuçlar kaydedilmez.</p></div>'+
+    '<div style="'+renk("A")+'"><span class="wi">'+ic("user")+'</span><b>Üye</b><p>Bir kullanıcı adı ve şifreyle üye olun. Her çalışmanın tarihi ve puanı kaydedilir; ilerlemenizi “Sayfam” bölümünde görürsünüz. İsterseniz terapistinizin koduyla ona bağlanırsınız.</p></div>'+
+    '<div style="'+renk("D")+'"><span class="wi">'+ic("users")+'</span><b>Terapist</b><p>Kendisine bağlanan üyelerin listesini ve sonuçlarını görür, ödev verir, çalışmalara yorum yazar ve not tutar.</p></div></div>'+
+    (S.api&&!rol()?'<div class="acts c"><button class="b fill lg" data-act="uyeOl">Üye ol</button><button class="b line lg" data-act="girisAc">Giriş yap</button></div>':'')+'</div></section>'+
+  '<section class="zone z2"><div class="box blk"><div class="note2"><b>Bilmeniz gerekenler</b><ul><li>Bu site terapiyi destekler; dil ve konuşma terapistinin değerlendirmesinin ve tedavisinin yerine geçmez.</li>'+
+    '<li><b>Misafir olarak</b> çalışırken hiçbir veri kaydedilmez.</li>'+
+    '<li><b>Üyelerin</b> yalnızca kullanıcı adı ve çalışma sonuçları kaydedilir; ad soyad, e-posta ya da telefon istenmez. Sonuçları üyenin kendisi ve bağlandıysa terapisti görür. Veriler şifreli bağlantıyla Almanya’daki sunucularda saklanır. Üye hesabını ve bütün verilerini istediği an silebilir.</li>'+
+    '<li><b>Sözlü cevaplar</b> mikrofonla dinlenir ve doğru olup olmadığı kontrol edilir. Bunun için ses, tarayıcının ses tanıma hizmetine (Google ya da Apple) gönderilir; ses kaydı bu sitede saklanmaz.</li>'+
+    '<li>Sesli okuma ve mikrofon, telefonunuzun ya da bilgisayarınızın Türkçe ses desteğini kullanır. En iyi sonuç için Chrome ya da Safari kullanın.</li></ul>'+
+    '<button class="b fill lg" data-act="testler">'+ic("play")+'Çalışmalara git</button></div></div></section>'+
   '<footer class="box"><span>AfaziTerapi · Dil ve konuşma terapisi için dijital çalışmalar</span><button class="link" data-act="kaynaklar">Fotoğraf kaynakları ve lisansları</button></footer>';
 }
 function vTestler(){
@@ -493,8 +494,11 @@ function vTestler(){
   var cats=false?'<div class="sect" style="'+renk("D")+'"><div class="sh"><span class="sk">'+ic("image")+'</span><div><h2 class="fd">Resim adlandırma kategorileri</h2><p>Bir kategoriye dokunarak yalnızca o kategorinin fotoğraflarıyla çalışın.</p></div></div><div class="cats">'+
     RESIM.map(function(k){var r=readyAll(k), ilk=ready(k,"kolay")[0], c=(k.kapak&&fotos(k.id,k.kapak)[0])||(ilk&&fotos(k.id,ilk)[0]);
       return '<button class="cat'+(r?'':' wait')+'" data-act="katsec" data-id="'+k.id+'"'+(r?'':' disabled')+'><span class="th">'+(c?'<img src="'+c+'" alt="">':esc(k.ad.charAt(0)))+'</span><span><b>'+esc(k.ad)+'</b><small>'+total(k)+' kelime</small></span></button>';}).join("")+'</div></div>':'';
-  return header()+'<main class="box page"><div class="th2"><p class="eye">Başla</p><h1 class="fd">Hangi beceriyi çalışmak istersiniz?</h1><p class="sub">Bir çalışma seçin, sonra zorluk seviyesini belirleyin.</p></div>'+
-    '<div class="fcs" role="tablist" aria-label="Beceriler">'+chips+'</div>'+list+cats+'</main>';
+  var r=rol(), p=PN();
+  var ust=r==="uye"?p.odevler():(!r&&S.api?'<div class="davet"><span>'+ic("user")+'<b>Üye olmadan da çalışabilirsiniz.</b> Üye olursanız sonuçlarınız kaydedilir ve ilerlemenizi kendi sayfanızda görürsünüz.</span><button class="b fill sm" data-act="uyeOl">Üye ol</button></div>':'');
+  return header()+'<main class="box page"><div class="th2"><h1 class="fd">Hangi beceriyi çalışmak istersiniz?</h1><p class="sub">Bir çalışma seçin, sonra zorluk seviyesini belirleyin. Her çalışmada 30 soru vardır.</p></div>'+ust+
+    '<div class="fcs" role="tablist" aria-label="Beceriler">'+chips+'</div>'+list+
+    '<footer class="alt"><button class="link" data-act="home">AfaziTerapi hakkında</button><button class="link" data-act="kaynaklar">Fotoğraf kaynakları</button></footer></main>';
 }
 var ACIK={A:"Soruları yanıtlama ve sayı, gün, ay gibi dizileri söyleme.",B:"Duyulan komutu, soruyu, kelimeyi ve cümleyi anlama.",C:"Duyulan kelime ve cümleleri aynen tekrar etme.",D:"Nesneleri, eylemleri ve kavramları adlandırma.",E:"Harf, kelime, cümle ve kısa metin okuma.",G:"Doğru ek ve sözcük sırasıyla cümle kurma.",F:"Günlük iletişimde ne söyleneceğini bulma.",H:"Kâğıda kendiliğinden, dikteyle ve bakarak yazma.",I:"Bir sahneyi gözlemleyip anlatma.",X:"Kelime bulma ve anlam ilişkileri için ek alıştırmalar."};
 function vSeviye(){
@@ -507,7 +511,7 @@ function vSeviye(){
   }).join("");
   var hic=!hazir(e);
   var et=e.alan==="X"?"Ek çalışma":kisa(b.ad);
-  return header()+'<main class="box page" style="'+renk(e.alan)+'"><button class="b back2" data-act="testler">'+ic("arrowL")+'Testler</button><div class="split"><div class="side">'+side+'</div><div class="main">'+
+  return header()+'<main class="box page" style="'+renk(e.alan)+'"><button class="b back2" data-act="testler">'+ic("arrowL")+'Çalışmalar</button><div class="split"><div class="side">'+side+'</div><div class="main">'+
     '<p class="eye">'+esc(et)+(k?" · "+esc(k.ad):"")+'</p><h1 class="fd">'+esc(e.ad)+'</h1><p class="sub">'+esc(e.uzun)+'</p>'+
     (e.dinle&&!SES?'<p class="note">Bu tarayıcı sesli okumayı desteklemiyor. Yönergeleri bir yakınınız sesli okuyabilir.</p>':'')+
     '<h2 class="fd">Önce zorluk seviyesini seçin</h2><p class="sub" style="margin-top:0">Her seviyede 30 soru vardır.</p>'+
@@ -624,26 +628,31 @@ function sahne(it){
   return h;
 }
 function vOturum(){
-  var it=S.items[S.i], n=S.items.length, e=etk(), hm=S.hastaModu;
-  var cevapVar=!(it.tip==="goster"&&it.serbest), ipN=cevapVar?ipuclari(it).length:0, son=S.i===n-1;
+  var it=S.items[S.i], n=S.items.length, e=etk(), hm=uyeMi();
+  var cevapVar=!(it.tip==="goster"&&(it.serbest||e.id==="bakarak")), ipN=cevapVar?ipuclari(it).length:0, son=S.i===n-1;
   var ipBtn=ipN?'<button class="qhint" data-act="ipucu"'+(S.acik||S.ipucu>=ipN||S.cozuldu||S.kontrol===true?" disabled":"")+'>'+ic("bulb")+'İpucu'+(ipN>1?' ('+S.ipucu+'/'+ipN+')':'')+'</button>':'';
-  return seansBar()+'<main class="qwrap" style="'+renk(e.alan)+'"><div class="qcard">'+
-    '<div class="qtop"><div class="ql"><span class="qlogo">Afazi<b>Terapi</b></span><button class="qhome" data-act="'+(hm?"hastaOda":"testler")+'">'+ic("home")+'Ana Sayfa</button></div>'+
+  return '<main class="qwrap" style="'+renk(e.alan)+'"><div class="qcard">'+
+    '<div class="qtop"><div class="ql"><span class="qlogo">Afazi<b>Terapi</b></span><button class="qhome" data-act="anaSayfa">'+ic("home")+'Ana Sayfa</button></div>'+
       '<div class="qc"><h1>'+esc(e.ad)+'</h1><p>'+esc(LVAD[S.lv])+' seviye</p></div>'+
       '<div class="qr"><div class="qm"><span>Zorluk: '+LVAD[S.lv]+'</span><span>Soru: '+(S.i+1)+' / '+n+'</span></div><div class="qbar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(S.i+1)+'"><i style="width:'+((S.i+1)/n*100)+'%"></i></div></div></div>'+
     (S.sesYok&&(e.dinle||it.dinle)?'<p class="uyari">Bu cihazda Türkçe okuma sesi bulunamadı. Metni bir yakınınız sesli okusun.</p>':'')+
     '<div class="qbody">'+sahne(it)+'</div>'+
     '<div class="qact">'+mikPaneli(it)+'<div class="qbtns">'+ipBtn+(cevapVar?(function(){var k=cevapBekle();return '<button class="qshow" id="qshow" data-act="cevap"'+(k?' disabled aria-disabled="true"':'')+'>'+(S.acik?"Cevabı gizle":"Cevabı Göster")+ic("eye")+(k?'<span class="qsure" id="qsure">'+k+'</span>':'')+'</button>';})():'')+'</div>'+ozPaneli(it)+'</div>'+
     '<div class="qnav"><button class="qprev" data-act="onceki"'+(S.i===0?" disabled":"")+'>'+ic("arrowL")+'Önceki</button><button class="qnext" data-act="sonraki">'+(son?"Bitir":"Sonraki")+ic("arrowR")+'</button></div>'+
-  '</div>'+(hm&&S.cikSor?cikModal():'')+'</main>';
+  '</div>'+(S.cikSor?cikModal():'')+'</main>';
 }
 function vBitis(){
-  var e=etk(), n=S.items.length, tam=Object.keys(S.tamam).length, o=ozet();
+  var e=etk(), n=S.items.length, o=ozet(), r=rol(), p=PN(), pu=puan100(o);
+  var yan=[]; S.items.forEach(function(it,i){var q=S.puan[i]||{};if((q.k==="Y"||q.k==="YY"||!q.k)&&cevapMetni(it))yan.push('<li><span class="ys">'+esc(maddeOzet(it))+'</span><span class="yc">'+esc(cevapMetni(it))+'</span></li>');});
+  var not=r==="uye"?p.bitisNotu():r==="terapist"?'<p class="sub">Terapist hesabıyla yapılan çalışmalar kaydedilmez.</p>':
+    '<p class="sub">Bu sonuç kaydedilmedi.'+(S.api?' Üye olursanız sonuçlarınız kaydedilir ve ilerlemenizi kendi sayfanızda görürsünüz.</p><button class="b line sm" data-act="uyeOl">Üye ol</button>':'</p>');
   return header()+'<main class="box page" style="'+renk(e.alan)+'"><div class="stage done"><p class="eye">'+esc(e.ad)+' · '+LVAD[S.lv]+' seviye</p><h1 class="fd">Çalışma tamamlandı</h1>'+
-    '<div class="sonuc"><div><p class="bigN">'+(o.D+o.E)+' / '+n+'</p><p class="sub" style="margin:0">doğru'+(o.E?' ('+o.E+' tanesinde ipucu kullandınız)':'')+'</p></div>'+
-    (o.Y+o.YY?'<div><p class="bigN alt">'+(o.Y+o.YY)+'</p><p class="sub" style="margin:0">yanlış ya da boş geçilen</p></div>':'')+'</div>'+
-    '<p class="sub" style="margin:0">'+(S.seans?(S.seansKayit?'Sonuç '+esc(S.seans.etiket)+' kaydına eklendi.':'Hiçbir madde puanlanmadığı için kaydedilmedi.'):'Sonuçlar kaydedilmez; sayfa kapanınca silinir.')+'</p>'+
-    '<div class="ctrl" style="justify-content:flex-start;margin-top:8px"><button class="b fill" data-act="yeniden">'+ic("redo")+'Yeniden başlat</button><button class="b line" data-act="seviye">Başka seviye</button><button class="b line" data-act="testler">'+ic("list")+'Başka çalışma</button></div></div></main>';
+    '<div class="sonuc"><div><p class="bigN">'+pu+'<small> / 100</small></p><p class="sub" style="margin:0">puan</p></div>'+
+    '<div><p class="bigN alt2">'+(o.D+o.E)+'<small> / '+n+'</small></p><p class="sub" style="margin:0">doğru'+(o.E?' ('+o.E+' tanesi yardımla)':'')+'</p></div>'+
+    (o.Y+o.YY?'<div><p class="bigN alt">'+(n-o.D-o.E)+'</p><p class="sub" style="margin:0">yanlış ya da boş</p></div>':'')+'</div>'+
+    '<p class="hintx">Puan: yardımsız doğru tam, ipucuyla ya da sonraki denemede bulunan doğru yarım puan sayılır.</p>'+not+
+    (yan.length?'<div class="tekrar"><h2 class="fd">Tekrar bakmanız iyi olur</h2><ul>'+yan.slice(0,30).join("")+'</ul></div>':'')+
+    '<div class="ctrl" style="justify-content:flex-start;margin-top:8px"><button class="b fill" data-act="yeniden">'+ic("redo")+'Yeniden çalış</button><button class="b line" data-act="seviye">Başka seviye</button><button class="b line" data-act="testler">'+ic("list")+'Başka çalışma</button></div></div></main>';
 }
 function vKaynak(){
   var K=A.fotoKaynak||[], rows=K.map(function(k){return '<tr><td>'+esc(k.dosya)+'</td><td>'+esc(k.yazar||"")+'</td><td>'+esc(k.lisans||"")+'</td><td>'+(k.url?'<a href="'+esc(k.url)+'" target="_blank" rel="noopener">Kaynak</a>':'')+'</td></tr>';}).join("");
@@ -679,26 +688,27 @@ function render(scroll){
   if(scroll){try{window.scrollTo(0,0);}catch(e){}}
   cevapSayaci();
 }
-function go(v){durdur();if(v!=="oturum"&&v!=="bitis")seansKaydet(true);S.view=v;render(true);}
+function go(v){durdur();dinlemeBitir();S.cikSor=false;S.view=v;render(true);}
 function durdur(){if(S.sayac){clearInterval(S.sayac);S.sayac=null;}}
 function sifirla(){durdur();S.acik=false;S.ipucu=0;S.fi=0;S.yanlis={};S.cozuldu=false;S.secili={};S.kontrol=null;S.yer=[];S.deneme=0;S.gosterildi=false;S.metinAcik=false;S.kalan=null;S.soruZaman=Date.now();dinlemeBitir();S.dinliyor=false;S.duyulan="";S.sesMesaj="";S.sesOk=null;S.kendim=false;}
 function basla(l,keep){
   var p=pool(l,null); if(p.length<SORU) return;
-  seansKaydet(true);
   S.kat=null; S.lv=l; S.items=(S.karisik?shuffle(p):p).slice(0,SORU); S.i=0; S.tamam={}; S.puan={}; S.bitti=false; S.basZaman=Date.now(); S.aktifMs=0; S.sonEtk=Date.now(); sifirla();
   if(keep){S.view="oturum";render();} else go("oturum");
 }
 function maddeOzet(it){return String(it.soru||it.metin||it.bosluk||it.oku||it.buyuk||it.dinle||it.kelime||it.cevap||it.tam||"").slice(0,80);}
 function bitir(){
-  var o=ozet(),e=etk();
-  if(S.hastaModu&&!S.bitti){hastaGonder(false); go("hastaBitis"); return;}
-  if(S.seans&&!S.bitti){seansKaydet(false); go("bitis"); return;}
-  if(!S.bitti&&o.n){S.kayit.push({saat:new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}),ad:e.ad,alan:e.alan,alt:e.alt||"",lv:S.lv,beklenen:o.beklenen,alinan:o.alinan,D:o.D,E:o.E,Y:o.Y,YY:o.YY});}
-  S.bitti=true; go("bitis");
+  if(!S.bitti){ if(uyeMi()) hastaGonder(false); S.bitti=true; }
+  go("bitis");
 }
 var ACT={
   home:function(){go("tanitim");},
   testler:function(){go("testler");},
+  anaSayfa:function(){                                  // çalışmanın ortasında çıkış: üyeye sorulur, yaptığı kısım kaydedilir
+    if(uyeMi()&&!S.bitti&&Object.keys(S.puan).length){S.cikSor=true;render();return;}
+    go("testler");},
+  cikVazgec:function(){S.cikSor=false;render();},
+  cikEvet:function(){kapat();hastaGonder(true);go("testler");},
   filtre:function(k){S.filtre=k;render();},
   noop:function(){},
   kaydir:function(id){if(S.view!=="tanitim"){go("tanitim");} var el=document.getElementById(id); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"});},
@@ -727,6 +737,7 @@ var ACT={
     else if(x.ses){var t=it.dinle||it.metin||"";
       if(x.ses===3) t=/^\d+$/.test(t)?t.split("").join(", "):(t.length===1&&ANAHTAR[t]?t+", "+ANAHTAR[t]+" kelimesindeki "+t:t.split("").join(", "));
       else if(x.ses===4) t=t.split(" ").join(" , ");
+      else if(x.ses===6) t=t.replace(/,/g," . ").replace(/ ve /g," . ");
       else if(x.ses===2) t=t.split(" ").map(function(w){return heceler(w).join(" ");}).join(" , ");
       konus(t,0.6);}
     if(it.tip==="coklu"){eleSirasi(it).forEach(function(i){if(elendi(it,i))S.secili[i]=false;});}
@@ -766,7 +777,8 @@ document.addEventListener("keydown",function(ev){
   if(ev.key==="ArrowRight"){ACT.sonraki();}
   else if(ev.key==="ArrowLeft"){ACT.onceki();}
 });
-window.AfaziTest={pool:pool,ETK:ETK,BOLUM:BOLUM,S:S};
-window.AfaziApp={hazir:hazir,hastaGonder:hastaGonder,seansKaydet:seansKaydet,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
-if(window.AfaziPanel) window.AfaziPanel.baslat(); else render();
+window.AfaziTest={pool:pool,ETK:ETK,BOLUM:BOLUM,S:S,ipuclari:ipuclari};
+window.AfaziApp={hazir:hazir,puan100:puan100,rol:rol,hastaGonder:hastaGonder,kapat:kapat,S:S,VIEWS:VIEWS,ACT:ACT,render:render,go:go,ETK:ETK,BOLUM:BOLUM,LV:LV,LVAD:LVAD,renk:renk,ic:ic,esc:esc,sayi:sayi,kisa:kisa,header:header,basla:basla,etkOf:etkOf,LOGO:LOGO,BIK:BIK};
+app.setAttribute("data-acildi","1");
+try{ if(window.AfaziPanel) window.AfaziPanel.baslat(); else render(); }catch(err){ window.AfaziPanel=null; render(); }
 })();

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AfaziTerapi: afazi için ücretsiz dil ve konuşma çalışmaları.">
+<meta name="theme-color" content="#0F766E">
 <title>AfaziTerapi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* Düzen fikri: nane yeşili ile sıcak krem arasında yumuşak bir zemin, üstünde beyaz,
    büyük köşeli, hafif gölgeli kartlar. Tek vurgu rengi koyu turkuaz. Yalnızca açık tema. */
@@ -16,8 +16,8 @@
   --teal50:#F0FDFA; --teal100:#CCFBF1; --teal200:#99F6E4; --teal500:#14B8A6; --teal600:#0D9488; --teal700:#0F766E; --teal800:#115E59; --teal900:#134E4A;
   --peach:#FFD8A8;
   --shadow:0 12px 42px -20px rgba(21,74,78,.28),0 1px 2px rgba(21,74,78,.04);
-  --display:"Plus Jakarta Sans","Nunito Sans",sans-serif;
-  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -578,6 +578,60 @@ small.dn{color:var(--muted);font-weight:600}
   .ql{flex-direction:row;align-items:center}.qlogo{display:none}
   .qnav{padding:12px 14px 16px}.qprev,.qnext{min-height:58px;font-size:19px}
 }
+
+/* ===== Üyelik ve yeni düzen ===== */
+.davet{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--teal200);border-radius:18px;padding:14px 18px;margin:18px 0 6px}
+.davet span{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--soft);flex:1;min-width:240px}
+.davet span b{color:var(--head)}.davet .i{width:22px;height:22px;color:var(--teal700);flex:none}
+.davet span{display:block}.davet span .i{display:inline-block;vertical-align:-5px;margin-right:8px}
+.odevler{margin:18px 0 8px;background:#fff;border:2px solid var(--teal200);border-radius:24px;padding:18px}
+.odevler h2{font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:12px}.odevler h2 .i{width:22px;height:22px;color:var(--teal700)}
+.odev{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;background:var(--cs);border:0;border-left:8px solid var(--c);border-radius:16px;padding:14px 16px;cursor:pointer;margin-top:10px}
+.odev .oi{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--c);display:grid;place-items:center;flex:none}.odev .oi .i{width:24px;height:24px}
+.odev .ot{flex:1;min-width:0}.odev .ot b{display:block;font-size:19px;color:var(--head)}.odev .ot span{font-size:15px;color:var(--soft);font-weight:600}
+.odev .ob{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;flex:none}.odev .ob .i{width:18px;height:18px}
+@media(max-width:520px){.odev{flex-wrap:wrap}.odev .ob{width:100%;justify-content:center}}
+footer.alt{flex-direction:row;gap:20px;flex-wrap:wrap;margin-top:26px;padding-bottom:10px}
+.done .bigN small{font-size:.45em;color:var(--muted);font-weight:700}
+.bigN.alt2{color:var(--head)}
+.stage.done{align-items:flex-start}
+.tekrar{width:100%;margin-top:6px}.tekrar h2{font-size:19px;margin-bottom:8px}
+.tekrar ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tekrar li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--line2);border-radius:12px;padding:9px 14px;font-size:16px}
+.tekrar .ys{color:var(--soft);font-weight:600}.tekrar .yc{color:#05603A;font-weight:800}
+.sub.kars{margin:0;font-weight:700}.sub.kars.iyi{color:#05603A}
+.auth-h{font-size:28px;margin-bottom:14px}
+.altnot{text-align:center;color:var(--muted);font-weight:600;margin-top:14px}.altnot.kucuk{font-size:14px;margin-top:4px}
+.altnot .link{min-height:0;padding:0}
+.ctrl.sol{justify-content:flex-start;align-items:center}
+.pn-form textarea,.yform textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%;resize:vertical}
+.pn-form textarea:focus,.yform textarea:focus{outline:3px solid var(--teal200);border-color:var(--teal700)}
+.yform{display:grid;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.yform small{color:var(--muted);font-weight:600}
+.yorum{background:#F0F9FF;border-left:5px solid #0EA5E9;border-radius:12px;padding:10px 14px;margin-top:10px}
+.yorum span{font-size:13px;font-weight:800;color:#075985}.yorum p{margin-top:2px;color:var(--ink);font-weight:600}
+.yrow td{background:#F0F9FF;white-space:normal!important;color:#0C4A6E;font-size:15px}
+.tkod{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.tkod span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.tkod b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;letter-spacing:.06em;color:var(--teal800)}
+.top .nav{flex-wrap:nowrap;align-items:center}
+.top .nav .b{white-space:nowrap}
+.top .nav .b .i{width:18px;height:18px}
+@media (max-width:560px){.top .nav{gap:6px}.top .nav .b{padding:8px 11px;font-size:14px}.logo .n{font-size:17px}}
+.pn-t td small{color:var(--muted)}
+
+.glist{list-style:none;margin:0;padding:0}
+.glist li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line2)}
+.glist li:first-child{border-top:0}
+.glist .dot{flex:none;margin:0}
+.gt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gt2>b{font-size:17px;color:var(--head)}.gt2>span{font-size:14.5px;color:var(--muted);font-weight:600}
+.gt2 .gy{background:#F0F9FF;border-left:4px solid #0EA5E9;border-radius:8px;padding:6px 10px;color:#0C4A6E!important;margin-top:4px}
+.gp2{flex:none;display:flex;flex-direction:column;align-items:center;min-width:58px;border-radius:14px;padding:6px 8px;background:var(--line2)}
+.gp2 b{font-size:22px;font-weight:900;color:var(--head);line-height:1.1;font-variant-numeric:tabular-nums}.gp2 small{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.gp2.iyi{background:#D1FADF}.gp2.iyi b{color:#05603A}.gp2.orta{background:#FEF0C7}.gp2.orta b{color:#93370D}.gp2.dusuk{background:#FEE4E2}.gp2.dusuk b{color:#B42318}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr!important;gap:10px}.kpi{padding:12px 14px}.kpi b{font-size:26px}.kpi b.sm{font-size:17px}.pn-card{padding:18px 16px}.chart .gt{font-size:20px}}
+.note2 li b{font:inherit;font-weight:800;color:var(--head);display:inline}
 /* Hasta */
 .top.hs .box{justify-content:center}
 .hasta-g{text-align:center;padding:36px 28px}
@@ -614,16 +668,18 @@ small.dn{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><p style="text-align:center;margin-top:20vh;font-family:system-ui,sans-serif;color:#475569">AfaziTerapi yükleniyor…</p></div>
+<noscript><p style="text-align:center;font-family:system-ui,sans-serif">Bu site için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+<script src="boot.js?v=1794861284"></script>
 
-<script src="veri/resim-adlandirma.js"></script>
-<script src="veri/fotolar.js"></script>
-<script src="veri/cumle-tamamlama.js"></script>
-<script src="veri/etkinlikler.js"></script>
-<script src="veri/form-a-b-c.js"></script>
-<script src="veri/form-d-e.js"></script>
-<script src="veri/form-g-h-i.js"></script>
-<script src="panel.js?v=1794418006"></script>
-<script src="app.js?v=1794418006"></script>
+<script src="veri/resim-adlandirma.js?v=1794861284"></script>
+<script src="veri/fotolar.js?v=1794861284"></script>
+<script src="veri/cumle-tamamlama.js?v=1794861284"></script>
+<script src="veri/etkinlikler.js?v=1794861284"></script>
+<script src="veri/form-a-b-c.js?v=1794861284"></script>
+<script src="veri/form-d-e.js?v=1794861284"></script>
+<script src="veri/form-g-h-i.js?v=1794861284"></script>
+<script src="panel.js?v=1794861284"></script>
+<script src="app.js?v=1794861284"></script>
 </body>
 </html>
