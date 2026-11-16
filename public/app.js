@@ -6,14 +6,16 @@
 "use strict";
 var A = window.AFAZI || {}, F = A.form || {}, V = A.veri || {};
 var RESIM = A.resim || [], CUMLE = A.cumle || {kolay:[],orta:[],zor:[]}, FOTO = A.fotolar || {};
-/* Pexels fotoğrafları (veri/fotolar-pexels.js): listeye URL olarak eklenir, yeni kelimeler kelime listelerine katılır. */
+/* Fotoğraflı çalışmalar (veri/fotolar-pexels.js): fotoğraflar Pexels'ten gösterilir; kelime listeleri yalnızca fotoğrafı olan kelimelerden oluşur. */
 (function(){
-  var px=A.pexels||{}, ek=A.ekKelime||{}, K=A.fotoKaynak=A.fotoKaynak||[];
-  function ekle(hedef,l,ws){if(!ws||!ws.length)return;var v=hedef[l];if(Array.isArray(v))hedef[l]=v.concat(ws);else hedef[l]=(v?v+", ":"")+ws.join(", ");}
-  Object.keys(px).forEach(function(k){var q=String(px[k]).split("|"),id=q[0],u=q[1]==="x"?"https://images.pexels.com/photos/"+id+"/pexels-photo.jpg":"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+"."+(q[1]||"jpeg");
-    FOTO[k]={n:1,u:u+"?auto=compress&cs=tinysrgb&h=650&w=940"}; K.push({dosya:k,yazar:"Pexels",lisans:"Pexels Lisansı",url:"https://www.pexels.com/photo/"+id+"/"});});
-  RESIM.forEach(function(k){var e=(ek.resim||{})[k.id];if(e)["kolay","orta","zor"].forEach(function(l){ekle(k,l,e[l]);});});
-  if(F.eylem&&ek.eylem)["kolay","orta","zor"].forEach(function(l){ekle(F.eylem,l,ek.eylem[l]);});
+  var px=A.pexels||{}, L=A.fotoListe, K=A.fotoKaynak=A.fotoKaynak||[];
+  Object.keys(px).forEach(function(k){var u=[].concat(px[k]).map(function(s){var q=String(s).split("|"),id=q[0];
+      K.push({dosya:k,yazar:"Pexels",lisans:"Pexels Lisansı",url:"https://www.pexels.com/photo/"+id+"/"});
+      return (q[1]==="x"?"https://images.pexels.com/photos/"+id+"/pexels-photo.jpg":"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+"."+(q[1]||"jpeg"))+"?auto=compress&cs=tinysrgb&h=650&w=940";});
+    FOTO[k]={n:u.length,u:u};});
+  if(!L) return;
+  RESIM.forEach(function(k){var e=L.resim[k.id]||{};["kolay","orta","zor"].forEach(function(l){k[l]=e[l]||[];});});
+  F.eylem=L.eylem; F.resimliSahne=L.sahne;
 })();
 var LV = ["kolay","orta","zor"], LVAD = {kolay:"Kolay",orta:"Orta",zor:"Zor"};
 var LVS = {kolay:"Kısa, somut ve çok tanıdık", orta:"Biraz daha uzun ve bağlamlı", zor:"Daha uzun, soyut ve karmaşık"};
@@ -151,7 +153,7 @@ function bolumOf(k){return BOLUM.filter(function(b){return b.k===k;})[0];}
 /* Fotoğraflar: her kelimenin fotoğrafı foto/<klasör>/<kelime-adı>-1.jpg yolunda beklenir. Dosya oraya konunca başka hiçbir
  * değişiklik gerekmez. Bir kelimenin birden çok fotoğrafı varsa (-2.jpg, -3.jpg …) sayısı veri/fotolar.js içinde n ile yazılır.
  * Dosyası henüz konmamış fotoğrafın yerinde, hangi dosyanın beklendiğini gösteren bir yer tutucu görünür. */
-function fotos(klasor,w){var k=klasor+"/"+slug(w),f=FOTO[k],n=f?f.n:1,a=[];if(f&&f.u)return [f.u];for(var i=1;i<=n;i++)a.push("foto/"+k+"-"+i+".jpg");return a;}
+function fotos(klasor,w){var k=klasor+"/"+slug(w),f=FOTO[k],n=f?f.n:1,a=[];if(f&&f.u)return f.u.slice();for(var i=1;i<=n;i++)a.push("foto/"+k+"-"+i+".jpg");return a;}
 function fotoVar(src){src=String(src);if(src.indexOf("http")===0)return true;return !!FOTO[src.replace(/^foto\//,"").replace(/-\d+\.jpg$/,"")];}
 var FOTOYOK={};
 function yerTutucu(src){return '<span class="phold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>'+(String(src).indexOf("http")===0?"Fotoğraf yüklenemedi":"Fotoğraf eklenecek")+'</b><small>'+esc(String(src).indexOf("http")===0?"İnternet bağlantınızı kontrol edin":src)+'</small></span>';}
@@ -309,7 +311,7 @@ function pool(l,katId,id){
   case "bakarak": return F.bakarak[l].map(function(q){return goster({buyuk:q,cevap:q,yonerge:"Kâğıda aynen yazın.",yaz:true,kucuk:q.length>8});});
   case "resim":
     (katId?[katOf(katId)]:RESIM).forEach(function(k){ready(k,l).forEach(function(w){out.push(goster({cevap:w,foto:fotos(k.id,w),kat:k.id}));});}); return out;
-  case "eylem": return liste(F.eylem[l]).map(function(w){return goster({cevap:w,foto:fotos("eylemler",w),eylem:true});});
+  case "eylem": return liste(F.eylem[l]).map(function(s){var p=ayir(s);return goster({cevap:p[0],foto:fotos("eylemler",p[1]||p[0]),eylem:true});});
   case "resimli": return F.resimliSahne[l].map(ayir).map(function(p){return goster({foto:fotos("sahneler",p[0]),metin:p[1],serbest:true,sahne:true});});
   case "nesne": case "eslestirme":
     var hv=fotoHavuz(l), tum=fotoHavuz("kolay").concat(fotoHavuz("orta"),fotoHavuz("zor"));
@@ -461,10 +463,12 @@ function cover(e){
   if(e.kapak) return '<span class="quote">'+boslu(e.kapak)+'</span>';
   return '<span class="big">'+ic(e.ik||BIK[e.alan])+'</span>';
 }
-function firstFoto(k){for(var key in FOTO){if(key.indexOf(k+"/")===0)return FOTO[key].u||("foto/"+key+"-1.jpg");}return null;}
+function firstFoto(k){for(var key in FOTO){if(key.indexOf(k+"/")===0)return (FOTO[key].u&&FOTO[key].u[0])||("foto/"+key+"-1.jpg");}return null;}
+var KAPAKF={nesne:"hayvanlar/kedi",resim:"yiyecekler/cilek",eylem:"eylemler/kosmak",eslestirme:"tasitlar/bisiklet",resimli:"sahneler/market-1"};
 function etkSatir(e){
   var n=SORU, on=hazir(e), kod=e.alan==="X"?"Ek":e.alan+(e.alt?"."+e.alt:"");
-  var body='<span class="ei">'+ic(e.ik||BIK[e.alan])+'</span><span class="et"><span class="en">'+esc(e.ad)+'</span><span class="ed">'+esc(e.ac)+'</span></span>'+
+  var kf=on&&KAPAKF[e.id]&&FOTO[KAPAKF[e.id]], ku=kf&&kf.u&&kf.u[0].replace(/h=650&w=940/,"fit=crop&h=160&w=160");
+  var body='<span class="ei'+(ku?" ph":"")+'">'+(ku?'<img src="'+ku+'" alt="" loading="lazy">':ic(e.ik||BIK[e.alan]))+'</span><span class="et"><span class="en">'+esc(e.ad)+'</span><span class="ed">'+esc(e.ac)+'</span></span>'+
     '<span class="em"><span>'+(on?"Her seviyede "+n+" soru":"Fotoğraflar hazırlanıyor")+'</span></span>'+(on?'<span class="ego">'+ic("arrowR")+'</span>':'');
   return on?'<button class="row" style="'+renk(e.alan)+'" data-act="etk" data-id="'+e.id+'">'+body+'</button>':'<div class="row off" style="'+renk(e.alan)+'">'+body+'</div>';
 }
@@ -473,7 +477,7 @@ function kisa(ad){return ad.replace(/ Değerlendirme(si)?$/,"").replace(/^İşit
 /* ---------- Ekranlar ---------- */
 function vTanitim(){
   var mat=ETK.reduce(function(n,e){return n+sayi(e);},0);
-  var col=[["hayvanlar","kedi"],["tasitlar","otobus"],["yiyecekler","elma"],["meslekler","doktor"]].map(function(x){var f=FOTO[x[0]+"/"+x[1]];return f?(f.u||"foto/"+x[0]+"/"+x[1]+"-1.jpg"):null;}).filter(Boolean);
+  var col=[["hayvanlar","kedi"],["tasitlar","otobus"],["yiyecekler","elma"],["meslekler","doktor"]].map(function(x){var f=FOTO[x[0]+"/"+x[1]];return f?((f.u&&f.u[0])||"foto/"+x[0]+"/"+x[1]+"-1.jpg"):null;}).filter(Boolean);
   if(col.length<4) col=["elma-1","muz-1","cilek-2","havuc-1"].map(function(f){return "foto/yiyecekler/"+f+".jpg";});
   var gruplar=[["A","B","C"],["D","E","G"],["F","H","I","X"]];
   var kayan=gruplar.map(function(g,ri){
@@ -529,7 +533,7 @@ function vTestler(){
       return '<button class="cat'+(r?'':' wait')+'" data-act="katsec" data-id="'+k.id+'"'+(r?'':' disabled')+'><span class="th">'+(c?'<img src="'+c+'" alt="">':esc(k.ad.charAt(0)))+'</span><span><b>'+esc(k.ad)+'</b><small>'+total(k)+' kelime</small></span></button>';}).join("")+'</div></div>':'';
   var r=rol(), p=PN();
   var ust=r==="uye"?p.odevler():(!r&&S.api?'<div class="davet"><span>'+ic("user")+'<b>Üye olmadan da çalışabilirsiniz.</b> Üye olursanız sonuçlarınız kaydedilir ve ilerlemenizi kendi sayfanızda görürsünüz.</span><button class="b fill sm" data-act="uyeOl">Üye ol</button></div>':'');
-  return header()+'<main class="box page"><div class="th2"><h1 class="fd">Hangi beceriyi çalışmak istersiniz?</h1><p class="sub">Bir çalışma seçin, sonra zorluk seviyesini belirleyin. Her çalışmada 30 soru vardır.</p></div>'+ust+
+  return header()+'<main class="box page"><div class="th2"><span class="chip0"><i></i>'+ETK.length+' çalışma · 3 seviye · her seviyede '+SORU+' soru</span><h1 class="fd">Hangi beceriyi çalışmak istersiniz?</h1><p class="sub">Bir çalışma seçin, sonra zorluk seviyesini belirleyin. Her çalışmada 30 soru vardır.</p></div>'+ust+
     '<div class="fcs" role="tablist" aria-label="Beceriler">'+chips+'</div>'+list+
     '<footer class="alt"><button class="link" data-act="home">AfaziTerapi hakkında</button><button class="link" data-act="kaynaklar">Fotoğraf kaynakları</button></footer></main>';
 }
