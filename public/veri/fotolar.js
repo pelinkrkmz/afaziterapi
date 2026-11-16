@@ -6,6 +6,16 @@
  */
 window.AFAZI = window.AFAZI || {};
 AFAZI.fotolar = {
+  "sahneler/dogum-gunu": {n:1},
+  "sahneler/trafik-kazasi": {n:1},
+  "sahneler/deprem": {n:1},
+  "sahneler/aksam-yemegi": {n:1},
+  "sahneler/mezuniyet": {n:1},
+  "sahneler/market-alisverisi": {n:1},
+  "sahneler/tatil-hazirligi": {n:1},
+  "sahneler/araba-yikama": {n:1},
+  "sahneler/mutfakta-cocuklar": {n:1},
+  "sahneler/sinifta": {n:1},
   "yiyecekler/ahududu": {n:1},
   "yiyecekler/antep-fistigi": {n:1},
   "yiyecekler/armut": {n:1},
