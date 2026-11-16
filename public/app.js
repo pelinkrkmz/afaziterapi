@@ -9,7 +9,10 @@ var RESIM = A.resim || [], CUMLE = A.cumle || {kolay:[],orta:[],zor:[]}, FOTO = 
 /* Fotoğraflı çalışmalar (veri/fotolar-pexels.js): fotoğraflar Pexels'ten gösterilir; kelime listeleri yalnızca fotoğrafı olan kelimelerden oluşur. */
 (function(){
   var px=A.pexels||{}, L=A.fotoListe, K=A.fotoKaynak=A.fotoKaynak||[];
-  Object.keys(px).forEach(function(k){var u=[].concat(px[k]).map(function(s){var q=String(s).split("|"),id=q[0];
+  var W=A.wmKaynak||{};
+  Object.keys(px).forEach(function(k){var u=[].concat(px[k]).map(function(s){s=String(s);
+      if(s.indexOf("http")===0){var w=W[s]||{};K.push({dosya:k,yazar:w.y||"Wikimedia Commons",lisans:w.l||"",url:w.s||s});return s;}
+      var q=s.split("|"),id=q[0];
       K.push({dosya:k,yazar:"Pexels",lisans:"Pexels Lisansı",url:"https://www.pexels.com/photo/"+id+"/"});
       return (q[1]==="x"?"https://images.pexels.com/photos/"+id+"/pexels-photo.jpg":"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+"."+(q[1]||"jpeg"))+"?auto=compress&cs=tinysrgb&h=650&w=940";});
     FOTO[k]={n:u.length,u:u};});
@@ -159,7 +162,7 @@ var FOTOYOK={};
 function yerTutucu(src){return '<span class="phold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>'+(String(src).indexOf("http")===0?"Fotoğraf yüklenemedi":"Fotoğraf eklenecek")+'</b><small>'+esc(String(src).indexOf("http")===0?"İnternet bağlantınızı kontrol edin":src)+'</small></span>';}
 function fimg(src){return FOTOYOK[src]?yerTutucu(src):'<img src="'+esc(src)+'" alt="">';}
 document.addEventListener("error",function(ev){var t=ev.target;                      // yüklenemeyen fotoğrafın yerine yer tutucu
-  if(!t||t.tagName!=="IMG") return; var src=t.getAttribute("src")||""; if(src.indexOf("foto/")!==0&&src.indexOf("https://images.pexels.com/")!==0) return;
+  if(!t||t.tagName!=="IMG") return; var src=t.getAttribute("src")||""; if(src.indexOf("foto/")!==0&&src.indexOf("https://")!==0) return;
   FOTOYOK[src]=1; var d=document.createElement("span"); d.innerHTML=yerTutucu(src); if(t.parentNode) t.parentNode.replaceChild(d.firstChild,t);},true);
 function words(k,l){return liste(k[l]);}
 function ready(k,l){return words(k,l);}

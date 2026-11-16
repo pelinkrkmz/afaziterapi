@@ -1,373 +1,392 @@
 ﻿dosya;kelime / sahne;çalışma;seviye;durum
-public/foto/yiyecekler/elma-1.jpg;elma;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;PEXELS
-public/foto/yiyecekler/muz-1.jpg;muz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;PEXELS
-public/foto/yiyecekler/ekmek-1.jpg;ekmek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;PEXELS
-public/foto/yiyecekler/cay-1.jpg;çay;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;PEXELS
-public/foto/yiyecekler/domates-1.jpg;domates;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;PEXELS
+public/foto/yiyecekler/elma-1.jpg;elma;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/muz-1.jpg;muz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/ekmek-1.jpg;ekmek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/cay-1.jpg;çay;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/domates-1.jpg;domates;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
 public/foto/yiyecekler/armut-1.jpg;armut;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;VAR
 public/foto/yiyecekler/salatalik-1.jpg;salatalık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;VAR
 public/foto/yiyecekler/biber-1.jpg;biber;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;VAR
-public/foto/yiyecekler/portakal-1.jpg;portakal;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
-public/foto/yiyecekler/cilek-1.jpg;çilek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
-public/foto/yiyecekler/yumurta-1.jpg;yumurta;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
-public/foto/yiyecekler/patates-1.jpg;patates;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
-public/foto/yiyecekler/kahve-1.jpg;kahve;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
-public/foto/yiyecekler/corba-1.jpg;çorba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;PEXELS
+public/foto/yiyecekler/peynir-1.jpg;peynir;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/havuc-1.jpg;havuç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);kolay;İNTERNET
+public/foto/yiyecekler/portakal-1.jpg;portakal;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/cilek-1.jpg;çilek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/yumurta-1.jpg;yumurta;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/patates-1.jpg;patates;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/kahve-1.jpg;kahve;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/corba-1.jpg;çorba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
 public/foto/yiyecekler/lahana-1.jpg;lahana;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;VAR
 public/foto/yiyecekler/kabak-1.jpg;kabak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;VAR
 public/foto/yiyecekler/kavun-1.jpg;kavun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;VAR
 public/foto/yiyecekler/ceviz-1.jpg;ceviz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;VAR
-public/foto/yiyecekler/ananas-1.jpg;ananas;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;PEXELS
-public/foto/yiyecekler/karpuz-1.jpg;karpuz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;PEXELS
-public/foto/yiyecekler/patlican-1.jpg;patlıcan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;PEXELS
-public/foto/yiyecekler/avokado-1.jpg;avokado;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;PEXELS
-public/foto/yiyecekler/mandalina-1.jpg;mandalina;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;PEXELS
+public/foto/yiyecekler/bal-1.jpg;bal;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/zeytin-1.jpg;zeytin;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/seftali-1.jpg;şeftali;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/makarna-1.jpg;makarna;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);orta;İNTERNET
+public/foto/yiyecekler/ananas-1.jpg;ananas;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;İNTERNET
+public/foto/yiyecekler/karpuz-1.jpg;karpuz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;İNTERNET
+public/foto/yiyecekler/patlican-1.jpg;patlıcan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;İNTERNET
+public/foto/yiyecekler/avokado-1.jpg;avokado;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;İNTERNET
+public/foto/yiyecekler/mandalina-1.jpg;mandalina;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;İNTERNET
 public/foto/yiyecekler/zencefil-1.jpg;zencefil;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;VAR
 public/foto/yiyecekler/ahududu-1.jpg;ahududu;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;VAR
 public/foto/yiyecekler/bogurtlen-1.jpg;böğürtlen;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;VAR
 public/foto/yiyecekler/antep-fistigi-1.jpg;antep fıstığı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Yiyecekler ve İçecekler);zor;VAR
-public/foto/insanlar/bebek-1.jpg;bebek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;PEXELS
-public/foto/insanlar/cocuk-1.jpg;çocuk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;PEXELS
-public/foto/insanlar/yasli-adam-1.jpg;yaşlı adam;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;PEXELS
-public/foto/insanlar/anne-1.jpg;anne;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;PEXELS
-public/foto/insanlar/baba-1.jpg;baba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;PEXELS
-public/foto/insanlar/gelin-1.jpg;gelin;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;PEXELS
-public/foto/insanlar/adam-1.jpg;adam;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;PEXELS
-public/foto/insanlar/yasli-kadin-1.jpg;yaşlı kadın;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;PEXELS
-public/foto/insanlar/aile-1.jpg;aile;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;PEXELS
-public/foto/insanlar/damat-1.jpg;damat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;PEXELS
-public/foto/insanlar/ikizler-1.jpg;ikizler;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;PEXELS
-public/foto/insanlar/hamile-kadin-1.jpg;hamile kadın;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;PEXELS
-public/foto/ev/sandalye-1.jpg;sandalye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/masa-1.jpg;masa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/lamba-1.jpg;lamba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/tabak-1.jpg;tabak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/bardak-1.jpg;bardak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/catal-1.jpg;çatal;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/kasik-1.jpg;kaşık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/bicak-1.jpg;bıçak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/tencere-1.jpg;tencere;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;PEXELS
-public/foto/ev/buzdolabi-1.jpg;buzdolabı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/supurge-1.jpg;süpürge;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/utu-1.jpg;ütü;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/tava-1.jpg;tava;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/caydanlik-1.jpg;çaydanlık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/yatak-1.jpg;yatak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/sepet-1.jpg;sepet;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/musluk-1.jpg;musluk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/vazo-1.jpg;vazo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/mum-1.jpg;mum;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;PEXELS
-public/foto/ev/mikser-1.jpg;mikser;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/ev/petek-1.jpg;petek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/ev/avize-1.jpg;avize;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/ev/kapi-1.jpg;kapı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/ev/cati-1.jpg;çatı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/ev/merdiven-1.jpg;merdiven;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;PEXELS
-public/foto/meslekler/doktor-1.jpg;doktor;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;PEXELS
-public/foto/meslekler/asci-1.jpg;aşçı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;PEXELS
-public/foto/meslekler/ogretmen-1.jpg;öğretmen;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;PEXELS
-public/foto/meslekler/hemsire-1.jpg;hemşire;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;PEXELS
-public/foto/meslekler/itfaiyeci-1.jpg;itfaiyeci;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;PEXELS
-public/foto/meslekler/polis-1.jpg;polis;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;PEXELS
-public/foto/meslekler/berber-1.jpg;berber;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;PEXELS
-public/foto/meslekler/mimar-1.jpg;mimar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/meslekler/veteriner-1.jpg;veteriner;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/meslekler/eczaci-1.jpg;eczacı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/meslekler/dis-hekimi-1.jpg;diş hekimi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/meslekler/muzisyen-1.jpg;müzisyen;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/meslekler/dansci-1.jpg;dansçı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;PEXELS
-public/foto/kiyafetler/ayakkabi-1.jpg;ayakkabı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/sapka-1.jpg;şapka;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/palto-1.jpg;palto;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/gomlek-1.jpg;gömlek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/tisort-1.jpg;tişört;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/pantolon-1.jpg;pantolon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/elbise-1.jpg;elbise;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/corap-1.jpg;çorap;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;PEXELS
-public/foto/kiyafetler/eldiven-1.jpg;eldiven;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;PEXELS
-public/foto/kiyafetler/atki-1.jpg;atkı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;PEXELS
-public/foto/kiyafetler/bot-1.jpg;bot;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;PEXELS
-public/foto/kiyafetler/canta-1.jpg;çanta;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;PEXELS
-public/foto/kiyafetler/yuzuk-1.jpg;yüzük;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;PEXELS
-public/foto/kiyafetler/kolye-1.jpg;kolye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;PEXELS
-public/foto/kiyafetler/kemer-1.jpg;kemer;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;PEXELS
-public/foto/kiyafetler/kravat-1.jpg;kravat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;PEXELS
-public/foto/hayvanlar/kedi-1.jpg;kedi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;PEXELS
-public/foto/hayvanlar/kopek-1.jpg;köpek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;PEXELS
-public/foto/hayvanlar/kus-1.jpg;kuş;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;PEXELS
-public/foto/hayvanlar/balik-1.jpg;balık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;PEXELS
-public/foto/hayvanlar/koyun-1.jpg;koyun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;PEXELS
-public/foto/hayvanlar/inek-1.jpg;inek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/at-1.jpg;at;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/tavuk-1.jpg;tavuk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/ordek-1.jpg;ördek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/ari-1.jpg;arı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/kelebek-1.jpg;kelebek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/karinca-1.jpg;karınca;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/tavsan-1.jpg;tavşan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;PEXELS
-public/foto/hayvanlar/zurafa-1.jpg;zürafa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/keci-1.jpg;keçi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/kaplumbaga-1.jpg;kaplumbağa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/fil-1.jpg;fil;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/maymun-1.jpg;maymun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/aslan-1.jpg;aslan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/kaplan-1.jpg;kaplan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/deve-1.jpg;deve;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/kurt-1.jpg;kurt;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/hayvanlar/tilki-1.jpg;tilki;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;PEXELS
-public/foto/tasitlar/araba-1.jpg;araba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;PEXELS
-public/foto/tasitlar/otobus-1.jpg;otobüs;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;PEXELS
-public/foto/tasitlar/bisiklet-1.jpg;bisiklet;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;PEXELS
-public/foto/tasitlar/taksi-1.jpg;taksi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;PEXELS
-public/foto/tasitlar/tren-1.jpg;tren;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/ucak-1.jpg;uçak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/gemi-1.jpg;gemi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/ambulans-1.jpg;ambulans;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/itfaiye-araci-1.jpg;itfaiye aracı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/polis-arabasi-1.jpg;polis arabası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;PEXELS
-public/foto/tasitlar/helikopter-1.jpg;helikopter;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;PEXELS
-public/foto/tasitlar/traktor-1.jpg;traktör;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;PEXELS
-public/foto/tasitlar/kamyon-1.jpg;kamyon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;PEXELS
-public/foto/tasitlar/kano-1.jpg;kano;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;PEXELS
-public/foto/tasitlar/yelkenli-1.jpg;yelkenli;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;PEXELS
-public/foto/bakim/dis-fircasi-1.jpg;diş fırçası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;PEXELS
-public/foto/bakim/sabun-1.jpg;sabun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;PEXELS
-public/foto/bakim/tarak-1.jpg;tarak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;PEXELS
-public/foto/bakim/ruj-1.jpg;ruj;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;PEXELS
-public/foto/bakim/tiras-bicagi-1.jpg;tıraş bıçağı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;PEXELS
-public/foto/bakim/sampuan-1.jpg;şampuan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/havlu-1.jpg;havlu;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/ayna-1.jpg;ayna;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/oje-1.jpg;oje;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/makas-1.jpg;makas;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/tuvalet-kagidi-1.jpg;tuvalet kâğıdı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/sunger-1.jpg;sünger;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;PEXELS
-public/foto/bakim/tirnak-makasi-1.jpg;tırnak makası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;PEXELS
-public/foto/bakim/tiras-makinesi-1.jpg;tıraş makinesi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;PEXELS
-public/foto/bakim/sac-kurutma-makinesi-1.jpg;saç kurutma makinesi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;PEXELS
-public/foto/bakim/parfum-1.jpg;parfüm;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;PEXELS
-public/foto/doga/agac-1.jpg;ağaç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;PEXELS
-public/foto/doga/cicek-1.jpg;çiçek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;PEXELS
-public/foto/doga/gunes-1.jpg;güneş;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;PEXELS
-public/foto/doga/bulut-1.jpg;bulut;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;PEXELS
-public/foto/doga/yildiz-1.jpg;yıldız;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;PEXELS
-public/foto/doga/deniz-1.jpg;deniz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/dag-1.jpg;dağ;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/orman-1.jpg;orman;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/nehir-1.jpg;nehir;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/yaprak-1.jpg;yaprak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/kar-1.jpg;kar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/kaktus-1.jpg;kaktüs;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;PEXELS
-public/foto/doga/gokkusagi-1.jpg;gökkuşağı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/selale-1.jpg;şelale;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/col-1.jpg;çöl;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/buzul-1.jpg;buzul;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/ay-1.jpg;ay;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/simsek-1.jpg;şimşek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/sis-1.jpg;sis;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/doga/gol-1.jpg;göl;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;PEXELS
-public/foto/nesneler/telefon-1.jpg;telefon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/saat-1.jpg;saat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/anahtar-1.jpg;anahtar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/kitap-1.jpg;kitap;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/gazete-1.jpg;gazete;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/mektup-1.jpg;mektup;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;PEXELS
-public/foto/nesneler/semsiye-1.jpg;şemsiye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/gozluk-1.jpg;gözlük;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/cuzdan-1.jpg;cüzdan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/bilgisayar-1.jpg;bilgisayar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/radyo-1.jpg;radyo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/cekic-1.jpg;çekiç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;PEXELS
-public/foto/nesneler/buyutec-1.jpg;büyüteç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/pusula-1.jpg;pusula;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/daktilo-1.jpg;daktilo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/valiz-1.jpg;valiz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/mikroskop-1.jpg;mikroskop;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/takvim-1.jpg;takvim;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/kamera-1.jpg;kamera;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/nesneler/kulaklik-1.jpg;kulaklık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;PEXELS
-public/foto/eylemler/kosmak-1.jpg;koşmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/yurumek-1.jpg;yürümek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/oturmak-1.jpg;oturmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/uyumak-1.jpg;uyumak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/gulmek-1.jpg;gülmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/aglamak-1.jpg;ağlamak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/konusmak-1.jpg;konuşmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/yuzmek-1.jpg;yüzmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/supurmek-1.jpg;süpürmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/sarilmak-1.jpg;sarılmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/giyinmek-1.jpg;giyinmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/saklanmak-1.jpg;saklanmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/dokunmak-1.jpg;dokunmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/dinlenmek-1.jpg;dinlenmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/uyanmak-1.jpg;uyanmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/dinlemek-1.jpg;dinlemek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/cicek-koklamak-1.jpg;çiçek koklamak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/koli-tasimak-1.jpg;koli taşımak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/cop-atmak-1.jpg;çöp atmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/hediye-vermek-1.jpg;hediye vermek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/resim-yapmak-1.jpg;resim yapmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/sac-kesmek-1.jpg;saç kesmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/oje-surmek-1.jpg;oje sürmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/kagit-kesmek-1.jpg;kâğıt kesmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/civi-cakmak-1.jpg;çivi çakmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/ders-anlatmak-1.jpg;ders anlatmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/yemek-yemek-2-1.jpg;yemek yemek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/kapi-acmak-2-1.jpg;kapı açmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/telefonla-gorusmek-2-1.jpg;telefonla görüşmek;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/cicek-sulamak-2-1.jpg;çiçek sulamak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/sac-taramak-2-1.jpg;saç taramak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/kitap-okumak-2-1.jpg;kitap okumak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/alisveris-yapmak-2-1.jpg;alışveriş yapmak;Eylem Adlandırma;kolay;PEXELS
-public/foto/eylemler/yemek-yemek-1.jpg;yemek yemek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/su-icmek-1.jpg;su içmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/kitap-okumak-1.jpg;kitap okumak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/yazi-yazmak-1.jpg;yazı yazmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/dans-etmek-1.jpg;dans etmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/yemek-pisirmek-1.jpg;yemek pişirmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/dis-fircalamak-1.jpg;diş fırçalamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/kapi-acmak-1.jpg;kapı açmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/alisveris-yapmak-1.jpg;alışveriş yapmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/araba-kullanmak-1.jpg;araba kullanmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/telefonla-gorusmek-1.jpg;telefonla görüşmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/utu-yapmak-1.jpg;ütü yapmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/bulasik-yikamak-1.jpg;bulaşık yıkamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/sac-taramak-1.jpg;saç taramak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/cay-doldurmak-1.jpg;çay doldurmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/cicek-sulamak-1.jpg;çiçek sulamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/el-sallamak-1.jpg;el sallamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/camasir-yikamak-1.jpg;çamaşır yıkamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/sarki-soylemek-1.jpg;şarkı söylemek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/top-oynamak-1.jpg;top oynamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/bisiklet-surmek-1.jpg;bisiklet sürmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/kapi-calmak-1.jpg;kapı çalmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/merdiven-cikmak-1.jpg;merdiven çıkmak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/otobuse-binmek-1.jpg;otobüse binmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/para-odemek-1.jpg;para ödemek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/ates-olcmek-1.jpg;ateş ölçmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/gulmek-2-1.jpg;gülmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/aglamak-2-1.jpg;ağlamak;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/supurmek-2-1.jpg;süpürmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/fotograf-cekmek-2-1.jpg;fotoğraf çekmek;Eylem Adlandırma;orta;PEXELS
-public/foto/eylemler/tirmanmak-1.jpg;tırmanmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/sasirmak-1.jpg;şaşırmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/korkmak-1.jpg;korkmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/sevinmek-1.jpg;sevinmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/tartismak-1.jpg;tartışmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/alkislamak-1.jpg;alkışlamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/tokalasmak-1.jpg;tokalaşmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/buyutecle-bakmak-1.jpg;büyüteçle bakmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/muayene-etmek-1.jpg;muayene etmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/cizim-yapmak-1.jpg;çizim yapmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/balik-tutmak-1.jpg;balık tutmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/orgu-ormek-1.jpg;örgü örmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/satranc-oynamak-1.jpg;satranç oynamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/gitar-calmak-1.jpg;gitar çalmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/fotograf-cekmek-1.jpg;fotoğraf çekmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/hamur-yogurmak-1.jpg;hamur yoğurmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/bavul-hazirlamak-1.jpg;bavul hazırlamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/tamir-yapmak-1.jpg;tamir yapmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/duvar-boyamak-1.jpg;duvar boyamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/dikis-dikmek-1.jpg;dikiş dikmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/kurek-cekmek-1.jpg;kürek çekmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/cadir-kurmak-1.jpg;çadır kurmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/kapi-kapatmak-1.jpg;kapı kapatmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/ayakkabi-baglamak-1.jpg;ayakkabı bağlamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/el-yikamak-1.jpg;el yıkamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/kosmak-2-1.jpg;koşmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/su-icmek-2-1.jpg;su içmek;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/araba-kullanmak-2-1.jpg;araba kullanmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/utu-yapmak-2-1.jpg;ütü yapmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/camasir-yikamak-2-1.jpg;çamaşır yıkamak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/cay-doldurmak-2-1.jpg;çay doldurmak;Eylem Adlandırma;zor;PEXELS
-public/foto/eylemler/dans-etmek-2-1.jpg;dans etmek;Eylem Adlandırma;zor;PEXELS
-public/foto/sahneler/kosmak-1.jpg;kosmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/yurumek-1.jpg;yurumek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/oturmak-1.jpg;oturmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/uyumak-1.jpg;uyumak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/yemek-yemek-1.jpg;yemek yemek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/su-icmek-1.jpg;su icmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/kitap-okumak-1.jpg;kitap okumak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/yazi-yazmak-1.jpg;yazi yazmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/gulmek-1.jpg;gulmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/aglamak-1.jpg;aglamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/konusmak-1.jpg;konusmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/dans-etmek-1.jpg;dans etmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/yuzmek-1.jpg;yuzmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/yemek-pisirmek-1.jpg;yemek pisirmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/dis-fircalamak-1.jpg;dis fircalamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/kapi-acmak-1.jpg;kapi acmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/alisveris-yapmak-1.jpg;alisveris yapmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/araba-kullanmak-1.jpg;araba kullanmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/telefonla-gorusmek-1.jpg;telefonla gorusmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/utu-yapmak-1.jpg;utu yapmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/supurmek-1.jpg;supurmek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/bulasik-yikamak-1.jpg;bulasik yikamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/sac-taramak-1.jpg;sac taramak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/cay-doldurmak-1.jpg;cay doldurmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/balik-tutmak-1.jpg;balik tutmak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/cicek-sulamak-1.jpg;cicek sulamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/el-sallamak-1.jpg;el sallamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/camasir-yikamak-1.jpg;camasir yikamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/orgu-ormek-1.jpg;orgu ormek;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/satranc-oynamak-1.jpg;satranc oynamak;Resimli Anlatım;kolay;PEXELS
-public/foto/sahneler/market-1-1.jpg;market 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/market-2-1.jpg;market 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/market-3-1.jpg;market 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/hastane-1-1.jpg;hastane 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/hastane-2-1.jpg;hastane 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/hastane-3-1.jpg;hastane 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/restoran-1-1.jpg;restoran 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/restoran-2-1.jpg;restoran 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/restoran-3-1.jpg;restoran 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/toplu-tasima-1-1.jpg;toplu tasima 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/toplu-tasima-2-1.jpg;toplu tasima 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/toplu-tasima-3-1.jpg;toplu tasima 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/telefon-1-1.jpg;telefon 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/telefon-2-1.jpg;telefon 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/telefon-3-1.jpg;telefon 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/ev-yasami-1-1.jpg;ev yasami 1;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/ev-yasami-2-1.jpg;ev yasami 2;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/ev-yasami-3-1.jpg;ev yasami 3;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/gitar-calmak-1.jpg;gitar calmak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/fotograf-cekmek-1.jpg;fotograf cekmek;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/hamur-yogurmak-1.jpg;hamur yogurmak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/bavul-hazirlamak-1.jpg;bavul hazirlamak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/tamir-yapmak-1.jpg;tamir yapmak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/duvar-boyamak-1.jpg;duvar boyamak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/dikis-dikmek-1.jpg;dikis dikmek;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/tirmanmak-1.jpg;tirmanmak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/kurek-cekmek-1.jpg;kurek cekmek;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/cadir-kurmak-1.jpg;cadir kurmak;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/kutuphane-1.jpg;kutuphane;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/eczane-1.jpg;eczane;Resimli Anlatım;orta;PEXELS
-public/foto/sahneler/tartismak-sahne-1.jpg;tartismak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/korkmak-sahne-1.jpg;korkmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/sevinmek-sahne-1.jpg;sevinmek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/sasirmak-sahne-1.jpg;sasirmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/aglamak-sahne-1.jpg;aglamak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/beklemek-sahne-1.jpg;beklemek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/yardim-etmek-sahne-1.jpg;yardim etmek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/tokalasmak-sahne-1.jpg;tokalasmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/alkislamak-sahne-1.jpg;alkislamak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/sarilmak-sahne-1.jpg;sarilmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/para-odemek-sahne-1.jpg;para odemek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/ates-olcmek-sahne-1.jpg;ates olcmek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/kaygilanmak-sahne-1.jpg;kaygilanmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/pisman-olmak-sahne-1.jpg;pisman olmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/gec-kalmak-sahne-1.jpg;gec kalmak sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/dusunmek-sahne-1.jpg;dusunmek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/gulmek-sahne-1.jpg;gulmek sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/hamile-kadin-sahne-1.jpg;hamile kadin sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/arkadas-sahne-1.jpg;arkadas sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/kardes-sahne-1.jpg;kardes sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/damat-sahne-1.jpg;damat sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/gelinlik-sahne-1.jpg;gelinlik sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/ambulans-sahne-1.jpg;ambulans sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/itfaiye-araci-sahne-1.jpg;itfaiye araci sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/polis-arabasi-sahne-1.jpg;polis arabasi sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/doktor-sahne-1.jpg;doktor sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/dis-hekimi-sahne-1.jpg;dis hekimi sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/veteriner-sahne-1.jpg;veteriner sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/itfaiyeci-sahne-1.jpg;itfaiyeci sahne;Resimli Anlatım;zor;PEXELS
-public/foto/sahneler/ogretmen-sahne-1.jpg;ogretmen sahne;Resimli Anlatım;zor;PEXELS
+public/foto/insanlar/bebek-1.jpg;bebek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;İNTERNET
+public/foto/insanlar/cocuk-1.jpg;çocuk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;İNTERNET
+public/foto/insanlar/yasli-adam-1.jpg;yaşlı adam;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;İNTERNET
+public/foto/insanlar/anne-1.jpg;anne;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;İNTERNET
+public/foto/insanlar/baba-1.jpg;baba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);kolay;İNTERNET
+public/foto/insanlar/gelin-1.jpg;gelin;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;İNTERNET
+public/foto/insanlar/adam-1.jpg;adam;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;İNTERNET
+public/foto/insanlar/yasli-kadin-1.jpg;yaşlı kadın;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;İNTERNET
+public/foto/insanlar/aile-1.jpg;aile;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);orta;İNTERNET
+public/foto/insanlar/damat-1.jpg;damat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;İNTERNET
+public/foto/insanlar/ikizler-1.jpg;ikizler;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;İNTERNET
+public/foto/insanlar/hamile-kadin-1.jpg;hamile kadın;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (İnsanlar ve Yaş Grupları);zor;İNTERNET
+public/foto/ev/sandalye-1.jpg;sandalye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/masa-1.jpg;masa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/lamba-1.jpg;lamba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/tabak-1.jpg;tabak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/bardak-1.jpg;bardak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/catal-1.jpg;çatal;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/kasik-1.jpg;kaşık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/bicak-1.jpg;bıçak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/tencere-1.jpg;tencere;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/pencere-1.jpg;pencere;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);kolay;İNTERNET
+public/foto/ev/buzdolabi-1.jpg;buzdolabı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/supurge-1.jpg;süpürge;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/utu-1.jpg;ütü;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/tava-1.jpg;tava;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/caydanlik-1.jpg;çaydanlık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/yatak-1.jpg;yatak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/sepet-1.jpg;sepet;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/musluk-1.jpg;musluk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/vazo-1.jpg;vazo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/mum-1.jpg;mum;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/kase-1.jpg;kâse;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);orta;İNTERNET
+public/foto/ev/mikser-1.jpg;mikser;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/ev/petek-1.jpg;petek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/ev/avize-1.jpg;avize;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/ev/kapi-1.jpg;kapı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/ev/cati-1.jpg;çatı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/ev/merdiven-1.jpg;merdiven;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Ev ve Mutfak Eşyaları);zor;İNTERNET
+public/foto/meslekler/doktor-1.jpg;doktor;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;İNTERNET
+public/foto/meslekler/asci-1.jpg;aşçı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;İNTERNET
+public/foto/meslekler/ogretmen-1.jpg;öğretmen;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;İNTERNET
+public/foto/meslekler/hemsire-1.jpg;hemşire;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);kolay;İNTERNET
+public/foto/meslekler/itfaiyeci-1.jpg;itfaiyeci;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;İNTERNET
+public/foto/meslekler/polis-1.jpg;polis;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;İNTERNET
+public/foto/meslekler/berber-1.jpg;berber;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);orta;İNTERNET
+public/foto/meslekler/mimar-1.jpg;mimar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/veteriner-1.jpg;veteriner;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/eczaci-1.jpg;eczacı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/dis-hekimi-1.jpg;diş hekimi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/muzisyen-1.jpg;müzisyen;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/dansci-1.jpg;dansçı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/meslekler/terzi-1.jpg;terzi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Meslekler);zor;İNTERNET
+public/foto/kiyafetler/ayakkabi-1.jpg;ayakkabı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/sapka-1.jpg;şapka;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/palto-1.jpg;palto;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/gomlek-1.jpg;gömlek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/tisort-1.jpg;tişört;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/pantolon-1.jpg;pantolon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/elbise-1.jpg;elbise;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/corap-1.jpg;çorap;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/terlik-1.jpg;terlik;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);kolay;İNTERNET
+public/foto/kiyafetler/eldiven-1.jpg;eldiven;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/atki-1.jpg;atkı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/bot-1.jpg;bot;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/canta-1.jpg;çanta;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/yuzuk-1.jpg;yüzük;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/mayo-1.jpg;mayo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);orta;İNTERNET
+public/foto/kiyafetler/kolye-1.jpg;kolye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;İNTERNET
+public/foto/kiyafetler/kemer-1.jpg;kemer;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;İNTERNET
+public/foto/kiyafetler/kravat-1.jpg;kravat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kıyafetler ve Aksesuarlar);zor;İNTERNET
+public/foto/hayvanlar/kedi-1.jpg;kedi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;İNTERNET
+public/foto/hayvanlar/kopek-1.jpg;köpek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;İNTERNET
+public/foto/hayvanlar/kus-1.jpg;kuş;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;İNTERNET
+public/foto/hayvanlar/balik-1.jpg;balık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;İNTERNET
+public/foto/hayvanlar/koyun-1.jpg;koyun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);kolay;İNTERNET
+public/foto/hayvanlar/inek-1.jpg;inek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/at-1.jpg;at;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/tavuk-1.jpg;tavuk;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/ordek-1.jpg;ördek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/ari-1.jpg;arı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/kelebek-1.jpg;kelebek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/karinca-1.jpg;karınca;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/tavsan-1.jpg;tavşan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);orta;İNTERNET
+public/foto/hayvanlar/zurafa-1.jpg;zürafa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/keci-1.jpg;keçi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/kaplumbaga-1.jpg;kaplumbağa;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/fil-1.jpg;fil;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/maymun-1.jpg;maymun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/aslan-1.jpg;aslan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/kaplan-1.jpg;kaplan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/deve-1.jpg;deve;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/kurt-1.jpg;kurt;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/hayvanlar/tilki-1.jpg;tilki;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Hayvanlar);zor;İNTERNET
+public/foto/tasitlar/araba-1.jpg;araba;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;İNTERNET
+public/foto/tasitlar/otobus-1.jpg;otobüs;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;İNTERNET
+public/foto/tasitlar/bisiklet-1.jpg;bisiklet;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;İNTERNET
+public/foto/tasitlar/taksi-1.jpg;taksi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);kolay;İNTERNET
+public/foto/tasitlar/tren-1.jpg;tren;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/ucak-1.jpg;uçak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/gemi-1.jpg;gemi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/ambulans-1.jpg;ambulans;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/itfaiye-araci-1.jpg;itfaiye aracı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/polis-arabasi-1.jpg;polis arabası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/tramvay-1.jpg;tramvay;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/motosiklet-1.jpg;motosiklet;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);orta;İNTERNET
+public/foto/tasitlar/helikopter-1.jpg;helikopter;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/traktor-1.jpg;traktör;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/kamyon-1.jpg;kamyon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/kano-1.jpg;kano;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/yelkenli-1.jpg;yelkenli;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/vinc-1.jpg;vinç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/tasitlar/teleferik-1.jpg;teleferik;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Taşıtlar);zor;İNTERNET
+public/foto/bakim/dis-fircasi-1.jpg;diş fırçası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;İNTERNET
+public/foto/bakim/sabun-1.jpg;sabun;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;İNTERNET
+public/foto/bakim/tarak-1.jpg;tarak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;İNTERNET
+public/foto/bakim/ruj-1.jpg;ruj;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;İNTERNET
+public/foto/bakim/tiras-bicagi-1.jpg;tıraş bıçağı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);kolay;İNTERNET
+public/foto/bakim/sampuan-1.jpg;şampuan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/havlu-1.jpg;havlu;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/ayna-1.jpg;ayna;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/oje-1.jpg;oje;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/makas-1.jpg;makas;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/tuvalet-kagidi-1.jpg;tuvalet kâğıdı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/sunger-1.jpg;sünger;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);orta;İNTERNET
+public/foto/bakim/tirnak-makasi-1.jpg;tırnak makası;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;İNTERNET
+public/foto/bakim/tiras-makinesi-1.jpg;tıraş makinesi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;İNTERNET
+public/foto/bakim/sac-kurutma-makinesi-1.jpg;saç kurutma makinesi;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;İNTERNET
+public/foto/bakim/parfum-1.jpg;parfüm;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Kişisel Bakım Eşyaları);zor;İNTERNET
+public/foto/doga/agac-1.jpg;ağaç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;İNTERNET
+public/foto/doga/cicek-1.jpg;çiçek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;İNTERNET
+public/foto/doga/gunes-1.jpg;güneş;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;İNTERNET
+public/foto/doga/bulut-1.jpg;bulut;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;İNTERNET
+public/foto/doga/yildiz-1.jpg;yıldız;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);kolay;İNTERNET
+public/foto/doga/deniz-1.jpg;deniz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/dag-1.jpg;dağ;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/orman-1.jpg;orman;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/nehir-1.jpg;nehir;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/yaprak-1.jpg;yaprak;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/kar-1.jpg;kar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/kaktus-1.jpg;kaktüs;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);orta;İNTERNET
+public/foto/doga/gokkusagi-1.jpg;gökkuşağı;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/selale-1.jpg;şelale;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/col-1.jpg;çöl;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/buzul-1.jpg;buzul;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/ay-1.jpg;ay;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/simsek-1.jpg;şimşek;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/sis-1.jpg;sis;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/doga/gol-1.jpg;göl;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Doğa ve Çevre);zor;İNTERNET
+public/foto/nesneler/telefon-1.jpg;telefon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/saat-1.jpg;saat;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/anahtar-1.jpg;anahtar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/kitap-1.jpg;kitap;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/gazete-1.jpg;gazete;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/mektup-1.jpg;mektup;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/televizyon-1.jpg;televizyon;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);kolay;İNTERNET
+public/foto/nesneler/semsiye-1.jpg;şemsiye;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/gozluk-1.jpg;gözlük;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/cuzdan-1.jpg;cüzdan;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/bilgisayar-1.jpg;bilgisayar;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/radyo-1.jpg;radyo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/cekic-1.jpg;çekiç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/pil-1.jpg;pil;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);orta;İNTERNET
+public/foto/nesneler/buyutec-1.jpg;büyüteç;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/pusula-1.jpg;pusula;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/daktilo-1.jpg;daktilo;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/valiz-1.jpg;valiz;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/mikroskop-1.jpg;mikroskop;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/takvim-1.jpg;takvim;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/kamera-1.jpg;kamera;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/kulaklik-1.jpg;kulaklık;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/tornavida-1.jpg;tornavida;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/nesneler/durbun-1.jpg;dürbün;Resim Adlandırma, Nesneleri Anlama, Sözcük-Resim Eşleme (Günlük Kullanılan Nesneler);zor;İNTERNET
+public/foto/eylemler/kosmak-1.jpg;koşmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/yurumek-1.jpg;yürümek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/oturmak-1.jpg;oturmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/uyumak-1.jpg;uyumak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/gulmek-1.jpg;gülmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/aglamak-1.jpg;ağlamak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/konusmak-1.jpg;konuşmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/yuzmek-1.jpg;yüzmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/supurmek-1.jpg;süpürmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/sarilmak-1.jpg;sarılmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/giyinmek-1.jpg;giyinmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/saklanmak-1.jpg;saklanmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/dokunmak-1.jpg;dokunmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/dinlenmek-1.jpg;dinlenmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/uyanmak-1.jpg;uyanmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/dinlemek-1.jpg;dinlemek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/cicek-koklamak-1.jpg;çiçek koklamak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/koli-tasimak-1.jpg;koli taşımak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/cop-atmak-1.jpg;çöp atmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/hediye-vermek-1.jpg;hediye vermek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/resim-yapmak-1.jpg;resim yapmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/sac-kesmek-1.jpg;saç kesmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/oje-surmek-1.jpg;oje sürmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/kagit-kesmek-1.jpg;kâğıt kesmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/civi-cakmak-1.jpg;çivi çakmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/ders-anlatmak-1.jpg;ders anlatmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/yemek-yemek-2-1.jpg;yemek yemek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/kapi-acmak-2-1.jpg;kapı açmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/telefonla-gorusmek-2-1.jpg;telefonla görüşmek;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/cicek-sulamak-2-1.jpg;çiçek sulamak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/sac-taramak-2-1.jpg;saç taramak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/kitap-okumak-2-1.jpg;kitap okumak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/alisveris-yapmak-2-1.jpg;alışveriş yapmak;Eylem Adlandırma;kolay;İNTERNET
+public/foto/eylemler/yemek-yemek-1.jpg;yemek yemek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/su-icmek-1.jpg;su içmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/kitap-okumak-1.jpg;kitap okumak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/yazi-yazmak-1.jpg;yazı yazmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/dans-etmek-1.jpg;dans etmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/yemek-pisirmek-1.jpg;yemek pişirmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/dis-fircalamak-1.jpg;diş fırçalamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/kapi-acmak-1.jpg;kapı açmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/alisveris-yapmak-1.jpg;alışveriş yapmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/araba-kullanmak-1.jpg;araba kullanmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/telefonla-gorusmek-1.jpg;telefonla görüşmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/utu-yapmak-1.jpg;ütü yapmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/bulasik-yikamak-1.jpg;bulaşık yıkamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/sac-taramak-1.jpg;saç taramak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/cay-doldurmak-1.jpg;çay doldurmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/cicek-sulamak-1.jpg;çiçek sulamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/el-sallamak-1.jpg;el sallamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/camasir-yikamak-1.jpg;çamaşır yıkamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/sarki-soylemek-1.jpg;şarkı söylemek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/top-oynamak-1.jpg;top oynamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/bisiklet-surmek-1.jpg;bisiklet sürmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/kapi-calmak-1.jpg;kapı çalmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/merdiven-cikmak-1.jpg;merdiven çıkmak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/otobuse-binmek-1.jpg;otobüse binmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/para-odemek-1.jpg;para ödemek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/ates-olcmek-1.jpg;ateş ölçmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/gulmek-2-1.jpg;gülmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/aglamak-2-1.jpg;ağlamak;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/supurmek-2-1.jpg;süpürmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/fotograf-cekmek-2-1.jpg;fotoğraf çekmek;Eylem Adlandırma;orta;İNTERNET
+public/foto/eylemler/tirmanmak-1.jpg;tırmanmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/sasirmak-1.jpg;şaşırmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/korkmak-1.jpg;korkmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/sevinmek-1.jpg;sevinmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/tartismak-1.jpg;tartışmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/alkislamak-1.jpg;alkışlamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/tokalasmak-1.jpg;tokalaşmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/buyutecle-bakmak-1.jpg;büyüteçle bakmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/muayene-etmek-1.jpg;muayene etmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/cizim-yapmak-1.jpg;çizim yapmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/balik-tutmak-1.jpg;balık tutmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/orgu-ormek-1.jpg;örgü örmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/satranc-oynamak-1.jpg;satranç oynamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/gitar-calmak-1.jpg;gitar çalmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/fotograf-cekmek-1.jpg;fotoğraf çekmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/hamur-yogurmak-1.jpg;hamur yoğurmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/bavul-hazirlamak-1.jpg;bavul hazırlamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/tamir-yapmak-1.jpg;tamir yapmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/duvar-boyamak-1.jpg;duvar boyamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/dikis-dikmek-1.jpg;dikiş dikmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/kurek-cekmek-1.jpg;kürek çekmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/cadir-kurmak-1.jpg;çadır kurmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/kapi-kapatmak-1.jpg;kapı kapatmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/ayakkabi-baglamak-1.jpg;ayakkabı bağlamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/el-yikamak-1.jpg;el yıkamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/kosmak-2-1.jpg;koşmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/su-icmek-2-1.jpg;su içmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/araba-kullanmak-2-1.jpg;araba kullanmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/utu-yapmak-2-1.jpg;ütü yapmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/camasir-yikamak-2-1.jpg;çamaşır yıkamak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/cay-doldurmak-2-1.jpg;çay doldurmak;Eylem Adlandırma;zor;İNTERNET
+public/foto/eylemler/dans-etmek-2-1.jpg;dans etmek;Eylem Adlandırma;zor;İNTERNET
+public/foto/sahneler/kosmak-1.jpg;kosmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/yurumek-1.jpg;yurumek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/oturmak-1.jpg;oturmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/uyumak-1.jpg;uyumak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/yemek-yemek-1.jpg;yemek yemek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/su-icmek-1.jpg;su icmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/kitap-okumak-1.jpg;kitap okumak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/yazi-yazmak-1.jpg;yazi yazmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/gulmek-1.jpg;gulmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/aglamak-1.jpg;aglamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/konusmak-1.jpg;konusmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/dans-etmek-1.jpg;dans etmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/yuzmek-1.jpg;yuzmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/yemek-pisirmek-1.jpg;yemek pisirmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/dis-fircalamak-1.jpg;dis fircalamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/kapi-acmak-1.jpg;kapi acmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/alisveris-yapmak-1.jpg;alisveris yapmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/araba-kullanmak-1.jpg;araba kullanmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/telefonla-gorusmek-1.jpg;telefonla gorusmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/utu-yapmak-1.jpg;utu yapmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/supurmek-1.jpg;supurmek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/bulasik-yikamak-1.jpg;bulasik yikamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/sac-taramak-1.jpg;sac taramak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/cay-doldurmak-1.jpg;cay doldurmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/balik-tutmak-1.jpg;balik tutmak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/cicek-sulamak-1.jpg;cicek sulamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/el-sallamak-1.jpg;el sallamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/camasir-yikamak-1.jpg;camasir yikamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/orgu-ormek-1.jpg;orgu ormek;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/satranc-oynamak-1.jpg;satranc oynamak;Resimli Anlatım;kolay;İNTERNET
+public/foto/sahneler/market-1-1.jpg;market 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/market-2-1.jpg;market 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/market-3-1.jpg;market 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/hastane-1-1.jpg;hastane 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/hastane-2-1.jpg;hastane 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/hastane-3-1.jpg;hastane 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/restoran-1-1.jpg;restoran 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/restoran-2-1.jpg;restoran 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/restoran-3-1.jpg;restoran 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/toplu-tasima-1-1.jpg;toplu tasima 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/toplu-tasima-2-1.jpg;toplu tasima 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/toplu-tasima-3-1.jpg;toplu tasima 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/telefon-1-1.jpg;telefon 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/telefon-2-1.jpg;telefon 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/telefon-3-1.jpg;telefon 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/ev-yasami-1-1.jpg;ev yasami 1;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/ev-yasami-2-1.jpg;ev yasami 2;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/ev-yasami-3-1.jpg;ev yasami 3;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/gitar-calmak-1.jpg;gitar calmak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/fotograf-cekmek-1.jpg;fotograf cekmek;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/hamur-yogurmak-1.jpg;hamur yogurmak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/bavul-hazirlamak-1.jpg;bavul hazirlamak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/tamir-yapmak-1.jpg;tamir yapmak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/duvar-boyamak-1.jpg;duvar boyamak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/dikis-dikmek-1.jpg;dikis dikmek;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/tirmanmak-1.jpg;tirmanmak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/kurek-cekmek-1.jpg;kurek cekmek;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/cadir-kurmak-1.jpg;cadir kurmak;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/kutuphane-1.jpg;kutuphane;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/eczane-1.jpg;eczane;Resimli Anlatım;orta;İNTERNET
+public/foto/sahneler/tartismak-sahne-1.jpg;tartismak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/korkmak-sahne-1.jpg;korkmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/sevinmek-sahne-1.jpg;sevinmek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/sasirmak-sahne-1.jpg;sasirmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/aglamak-sahne-1.jpg;aglamak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/beklemek-sahne-1.jpg;beklemek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/yardim-etmek-sahne-1.jpg;yardim etmek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/tokalasmak-sahne-1.jpg;tokalasmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/alkislamak-sahne-1.jpg;alkislamak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/sarilmak-sahne-1.jpg;sarilmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/para-odemek-sahne-1.jpg;para odemek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/ates-olcmek-sahne-1.jpg;ates olcmek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/kaygilanmak-sahne-1.jpg;kaygilanmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/pisman-olmak-sahne-1.jpg;pisman olmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/gec-kalmak-sahne-1.jpg;gec kalmak sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/dusunmek-sahne-1.jpg;dusunmek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/gulmek-sahne-1.jpg;gulmek sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/hamile-kadin-sahne-1.jpg;hamile kadin sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/arkadas-sahne-1.jpg;arkadas sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/kardes-sahne-1.jpg;kardes sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/damat-sahne-1.jpg;damat sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/gelinlik-sahne-1.jpg;gelinlik sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/ambulans-sahne-1.jpg;ambulans sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/itfaiye-araci-sahne-1.jpg;itfaiye araci sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/polis-arabasi-sahne-1.jpg;polis arabasi sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/doktor-sahne-1.jpg;doktor sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/dis-hekimi-sahne-1.jpg;dis hekimi sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/veteriner-sahne-1.jpg;veteriner sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/itfaiyeci-sahne-1.jpg;itfaiyeci sahne;Resimli Anlatım;zor;İNTERNET
+public/foto/sahneler/ogretmen-sahne-1.jpg;ogretmen sahne;Resimli Anlatım;zor;İNTERNET
